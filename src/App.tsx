@@ -18,7 +18,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<ProjectIndex />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/persona" element={<About />} />
           <Route path="/project/:id" element={<Project />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

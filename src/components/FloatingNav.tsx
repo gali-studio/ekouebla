@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Mail, Instagram, Linkedin, Dribbble } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -13,8 +13,8 @@ const FloatingNav = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   const navItems = [
-    { name: "Work", path: "/" },
-    { name: "About", path: "/about" },
+    { name: "Travaux", path: "/" },
+    { name: "Persona", path: "/persona" },
   ];
 
   const isActive = (path: string) => {
@@ -23,9 +23,7 @@ const FloatingNav = () => {
   };
 
   const socialLinks = [
-    { name: "Instagram", icon: Instagram, url: "https://instagram.com" },
-    { name: "LinkedIn", icon: Linkedin, url: "https://linkedin.com" },
-    { name: "Dribbble", icon: Dribbble, url: "https://dribbble.com" },
+    { name: "LinkedIn", icon: Linkedin, url: "https://www.linkedin.com/in/gauthierekouebla/" },
   ];
 
   return (
@@ -70,11 +68,11 @@ const FloatingNav = () => {
                   Say Hi!
                 </p>
                 <a 
-                  href="mailto:hello@jordanstudio.com"
+                  href="mailto:gauthier@ekouebla.com"
                   className="flex items-center gap-2 text-sm hover:opacity-70 transition-opacity"
                 >
                   <Mail size={14} />
-                  hello@jordanstudio.com
+                  gauthier@ekouebla.com
                 </a>
               </div>
 
