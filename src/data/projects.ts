@@ -1,3 +1,5 @@
+import fantasiaCover from "@/assets/fantasia-cover.webp";
+import fantasia1 from "@/assets/fantasia1.webp";
 import floralImg from "@/assets/kasturi-roy-floral.jpg";
 import varoomImg from "@/assets/nik-varoom.jpg";
 import synthwaveImg from "@/assets/nik-synthwave.jpg";
@@ -22,16 +24,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "chromatic-dreams",
-    title: "Chromatic Dreams",
-    tags: ["illustration", "digital art", "abstract"],
-    description: "A series of digital illustrations exploring the interaction between geometric shapes and vibrant colors. The project emerged from a desire to translate emotions into abstract visual compositions, where each piece represents a different emotional state through specific chromatic palettes.",
-    year: "2024",
+    id: "fantasia",
+    title: "Fantasía",
+    tags: ["Idea", "digitalart", "abstract"],
+    description: "Fantasía explore la naissance de l'idée comme processus organique et douloureux. L'idée est le premier geste viable. La pensée qui a survécu à elle-même.",
+    year: "2020",
     client: "Personal Project",
     images: [
-      spheresImg,
-      "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80",
-      "https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=800&q=80"
+      fantasiaCover,
+      fantasia1
     ],
     color: "#FF6B6B",
     aspectRatio: "portrait"
