@@ -59,7 +59,7 @@ const About = () => {
         <section className="min-h-[60vh] max-h-[70vh] flex flex-col justify-center px-6 pt-24 pb-8">
           <div className="max-w-[95%]">
             <ScrollRevealText 
-              text="Chaque pixel compte. Directeur artistique et consultant en stratégie de marque basé à Abidjan. 14 ans d'expérience en branding, identité visuelle et communication en Afrique de l'Ouest. Une approche minimaliste, une obsession pour la cohérence. Digital painter à mes heures perdues."
+              text="Directeur créatif et consultant en stratégie de marque basé à Abidjan. Chaque pixel compte."
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] font-display"
             />
           </div>
