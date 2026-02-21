@@ -1,5 +1,6 @@
 import fantasiaCover from "@/assets/fantasia-cover.webp";
 import fantasia1 from "@/assets/fantasia1.webp";
+import fantasia2 from "@/assets/fantasia2.webp";
 import floralImg from "@/assets/kasturi-roy-floral.jpg";
 import varoomImg from "@/assets/nik-varoom.jpg";
 import synthwaveImg from "@/assets/nik-synthwave.jpg";
@@ -32,7 +33,8 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [
       fantasiaCover,
-      fantasia1
+      fantasia1,
+      fantasia2
     ],
     color: "#FF6B6B",
     aspectRatio: "portrait"
