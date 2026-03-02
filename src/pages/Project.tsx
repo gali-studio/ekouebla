@@ -42,19 +42,8 @@ const Project = () => {
       <main className="min-h-screen bg-background page-transition">
         <Navbar />
 
-        {/* Hero Image */}
-        <section className="pt-20 px-4 md:px-6">
-          <div className="w-full h-[40vh] md:h-[80vh] overflow-hidden rounded-2xl md:rounded-3xl fade-in-up">
-            <img
-              src={project.images[0]}
-              alt={project.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </section>
-
         {/* Project Info */}
-        <section className="py-8 px-6">
+        <section className="pt-24 pb-8 px-6">
           <div className="max-w-4xl">
             <div className="mb-6 fade-in-up fade-in-up-delay-1">
               <h1 className="text-display mb-3">{project.title}</h1>
@@ -96,19 +85,19 @@ const Project = () => {
           </div>
         </section>
 
-        {/* Gallery */}
-        <section className="py-6 px-6">
-          <div className="space-y-4">
-            {project.images.slice(1).map((image, index) => (
+        {/* Gallery - Full Height Images */}
+        <section className="py-6 px-0">
+          <div className="space-y-0">
+            {project.images.map((image, index) => (
               <div
                 key={index}
-                className="w-full overflow-hidden rounded-3xl fade-in-up"
+                className="w-full h-screen overflow-hidden fade-in-up"
                 style={{ animationDelay: `${(index + 4) * 100}ms` }}
               >
                 <img
                   src={image}
-                  alt={`${project.title} - ${index + 2}`}
-                  className="w-full h-auto object-cover"
+                  alt={`${project.title} - ${index + 1}`}
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
               </div>
