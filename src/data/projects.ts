@@ -13,6 +13,15 @@ import workCelestino6 from "@/assets/work-celestino-6.jpg";
 import workCelestino7 from "@/assets/work-celestino-7.jpg";
 import workCelestino8 from "@/assets/work-celestino-8.png";
 import workCelestino9 from "@/assets/work-celestino-9.png";
+import workCip from "@/assets/work-cip.jpg";
+import workCip1 from "@/assets/work-cip-1.jpg";
+import workCip2 from "@/assets/work-cip-2.png";
+import workCip3 from "@/assets/work-cip-3.jpg";
+import workCip4 from "@/assets/work-cip-4.png";
+import workCip5 from "@/assets/work-cip-5.png";
+import workCip6 from "@/assets/work-cip-6.jpg";
+import workCip7 from "@/assets/work-cip-7.jpg";
+import workCip8 from "@/assets/work-cip-8.jpg";
 
 export interface Project {
   id: string;
@@ -102,6 +111,17 @@ export const projects: Project[] = [
     client: "Celestino Cigars",
     images: [workCelestino, workCelestino8, workCelestino3, workCelestino4, workCelestino5, workCelestino6, workCelestino7, workCelestino9, workCelestino2],
     color: "#A11D1D",
+    aspectRatio: "square"
+  },
+  {
+    id: "cip",
+    title: "CIP",
+    tags: ["branding", "identity", "industrial"],
+    description: "CIP — Compagnie Ivoirienne de Polymères — incarne la promesse « L'avenir prend forme ». Le monogramme, sculpté à partir d'hexagones évoquant la structure chimique des polymères et l'oreille de l'éléphant, articule héritage ivoirien et rigueur industrielle. Une palette tricolore — bleu nuit, orange, vert — orchestre une identité robuste, déclinée du badge à l'uniforme.",
+    year: "2024",
+    client: "Compagnie Ivoirienne de Polymères",
+    images: [workCip, workCip1, workCip2, workCip3, workCip4, workCip5, workCip6, workCip7, workCip8],
+    color: "#1B2A4E",
     aspectRatio: "square"
   }
 ];
