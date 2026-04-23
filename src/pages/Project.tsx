@@ -86,7 +86,7 @@ const Project = () => {
         </section>
 
         {/* Gallery */}
-        {project.id === "celestino" ? (
+        {project.id === "celestino" || project.id === "cip" ? (
           <section className="py-6 px-0">
             <div className="grid grid-cols-3 gap-0">
               {project.images.map((image, index) => (
