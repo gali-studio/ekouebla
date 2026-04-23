@@ -85,25 +85,46 @@ const Project = () => {
           </div>
         </section>
 
-        {/* Gallery - Full Height Images */}
-        <section className="py-6 px-0">
-          <div className="space-y-0">
-            {project.images.map((image, index) => (
-              <div
-                key={index}
-                className="w-full h-screen overflow-hidden fade-in-up"
-                style={{ animationDelay: `${(index + 4) * 100}ms` }}
-              >
-                <img
-                  src={image}
-                  alt={`${project.title} - ${index + 1}`}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Gallery */}
+        {project.id === "celestino" ? (
+          <section className="py-6 px-0">
+            <div className="grid grid-cols-3 gap-0">
+              {project.images.map((image, index) => (
+                <div
+                  key={index}
+                  className="aspect-square w-full overflow-hidden fade-in-up"
+                  style={{ animationDelay: `${(index + 4) * 100}ms` }}
+                >
+                  <img
+                    src={image}
+                    alt={`${project.title} - ${index + 1}`}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="py-6 px-0">
+            <div className="space-y-0">
+              {project.images.map((image, index) => (
+                <div
+                  key={index}
+                  className="w-full h-screen overflow-hidden fade-in-up"
+                  style={{ animationDelay: `${(index + 4) * 100}ms` }}
+                >
+                  <img
+                    src={image}
+                    alt={`${project.title} - ${index + 1}`}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Navigation */}
         <section className="py-12 px-6 border-t border-border">
