@@ -4,6 +4,15 @@ import workAscension from "@/assets/work-ascension.png";
 import workMedi from "@/assets/work-medi.png";
 import workTar from "@/assets/work-tar.png";
 import workXes from "@/assets/work-xes.png";
+import workCelestino from "@/assets/work-celestino.jpg";
+import workCelestino2 from "@/assets/work-celestino-2.jpg";
+import workCelestino3 from "@/assets/work-celestino-3.png";
+import workCelestino4 from "@/assets/work-celestino-4.jpg";
+import workCelestino5 from "@/assets/work-celestino-5.jpg";
+import workCelestino6 from "@/assets/work-celestino-6.jpg";
+import workCelestino7 from "@/assets/work-celestino-7.jpg";
+import workCelestino8 from "@/assets/work-celestino-8.png";
+import workCelestino9 from "@/assets/work-celestino-9.png";
 
 export interface Project {
   id: string;
@@ -83,6 +92,17 @@ export const projects: Project[] = [
     images: [workXes],
     color: "#1E3A8A",
     aspectRatio: "portrait"
+  },
+  {
+    id: "celestino",
+    title: "Celestino",
+    tags: ["branding", "packaging", "luxury"],
+    description: "Celestino est une identité de marque pour un cigare premium « Made in Nicaragua ». Entre héritage et gravitas, le projet articule un monogramme sculpté, une typographie ornementale et une palette dramatique — rouge volcanique, noir profond, or — pour incarner la rareté et la combustion lente du rituel.",
+    year: "2019",
+    client: "Celestino Cigars",
+    images: [workCelestino, workCelestino8, workCelestino3, workCelestino4, workCelestino5, workCelestino6, workCelestino7, workCelestino9, workCelestino2],
+    color: "#A11D1D",
+    aspectRatio: "square"
   }
 ];
 
