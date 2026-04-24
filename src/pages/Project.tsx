@@ -88,7 +88,7 @@ const Project = () => {
         {/* Gallery — grid feed (3 cols) for projects with >2 images, otherwise full-screen stack */}
         {project.images.length > 2 ? (
           <section className="py-6 px-0">
-            <div className="grid grid-cols-3 gap-0">
+            <div className="grid grid-cols-2 gap-0">
               {project.images.map((image, index) => (
                 <div
                   key={index}

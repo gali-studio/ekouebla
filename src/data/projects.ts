@@ -138,7 +138,7 @@ export const projects: Project[] = [
     id: "live-4-christ",
     title: "Live 4 Christ",
     tags: ["branding", "apparel", "identity"],
-    description: "Live 4 Christ — « Since the Genesis » — est une identité streetwear née de la foi. Le monogramme L4C, construit en pixels-blocs, traduit la grille comme métaphore biblique : la création, la crucifixion, la résurrection, l'ascension. Une palette élémentaire — noir, blanc, rouge, vert, bleu — orchestre une marque qui se porte comme un témoignage.",
+    description: "Live 4 Christ — le minimalisme à la quête de la foi. Une identité conçue pour parler à tous sans rien imposer : le monogramme L4C, système géométrique plutôt que symbole ostentatoire, articule sept blocs horizontaux (les sept jours de la Création) et trois blocs verticaux (la Sainte Trinité) en un rectangle stable, lisible comme marque streetwear contemporaine et, pour qui en connaît les clés, comme manifeste spirituel.",
     year: "2023",
     client: "Live 4 Christ",
     images: [workL4c, workL4c1, workL4c2, workL4c3, workL4c4, workL4c5, workL4c6, workL4c7, workL4c8, workL4c9],
