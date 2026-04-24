@@ -85,8 +85,8 @@ const Project = () => {
           </div>
         </section>
 
-        {/* Gallery */}
-        {project.id === "celestino" || project.id === "cip" ? (
+        {/* Gallery — grid feed (3 cols) for projects with >2 images, otherwise full-screen stack */}
+        {project.images.length > 2 ? (
           <section className="py-6 px-0">
             <div className="grid grid-cols-3 gap-0">
               {project.images.map((image, index) => (
