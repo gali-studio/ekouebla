@@ -45,8 +45,8 @@ const ProjectIndex = () => {
         
         {/* Project Grid */}
         <section ref={sectionRef} className="pt-32 md:pt-24 pb-24 px-6">
-          {/* Mobile: Pinterest-style 2-column grid with equal sizes */}
-          <div className="grid grid-cols-2 gap-3 md:hidden">
+          {/* Mobile: single column */}
+          <div className="grid grid-cols-1 gap-4 md:hidden">
             {filteredProjects.map((project, index) => (
               <Link
                 key={project.id}
