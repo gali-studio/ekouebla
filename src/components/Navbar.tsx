@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
-import { getCategories } from "@/data/projects";
 
 interface NavbarProps {
   selectedCategory?: string;
   onCategoryChange?: (category: string) => void;
 }
 
-const Navbar = ({ selectedCategory, onCategoryChange }: NavbarProps) => {
+const Navbar = ({}: NavbarProps = {}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const location = useLocation();
