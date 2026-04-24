@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
+import logo from "@/assets/logo.svg";
 
 interface NavbarProps {
   selectedCategory?: string;
@@ -45,8 +46,9 @@ const Navbar = ({}: NavbarProps = {}) => {
             {/* Logo */}
             <Link
               to="/"
-              className="text-lg font-medium tracking-tight hover:opacity-70 transition-opacity duration-300"
+              className="flex items-center gap-2 text-lg font-medium tracking-tight hover:opacity-70 transition-opacity duration-300"
             >
+              <img src={logo} alt="Logo" className="h-6 w-auto dark:invert" />
               Gauthier Ekoue-Bla
             </Link>
 
