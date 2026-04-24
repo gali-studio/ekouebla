@@ -2,8 +2,10 @@ import workFantasia from "@/assets/work-fantasia.jpg";
 import workKekeli from "@/assets/work-kekeli.jpg";
 import workAscension from "@/assets/work-ascension.png";
 import workMedi from "@/assets/work-medi.jpg";
-import workTar from "@/assets/work-tar.png";
+import workTar from "@/assets/work-tar.jpg";
 import workXes from "@/assets/work-xes.jpg";
+import workGnamienNkou from "@/assets/work-gnamien-nkou.jpg";
+import workWaves from "@/assets/work-waves.jpg";
 
 export interface Project {
   id: string;
@@ -82,6 +84,28 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workXes],
     color: "#1E3A8A",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "gnamien-nkou",
+    title: "Gnamien Nkou",
+    tags: ["digitalart", "surreal", "cosmic"],
+    description: "Gnamien Nkou — « l'œil de Dieu » en akan — capture la Terre comme une pupille cosmique. Une méditation sur le regard divin posé sur le monde, où l'humanité tient dans une iris turquoise.",
+    year: "2023",
+    client: "Personal Project",
+    images: [workGnamienNkou],
+    color: "#0D9488",
+    aspectRatio: "portrait"
+  },
+  {
+    id: "waves",
+    title: "Waves",
+    tags: ["digitalart", "surreal", "motion"],
+    description: "Waves replie l'horizon sur lui-même. Le surfeur glisse à l'intérieur d'un soleil enroulé, là où la vague devient orbite. Une étude du mouvement comme cycle infini.",
+    year: "2024",
+    client: "Personal Project",
+    images: [workWaves],
+    color: "#C2691A",
     aspectRatio: "portrait"
   }
 ];
