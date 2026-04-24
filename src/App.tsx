@@ -7,6 +7,8 @@ import ProjectIndex from "./pages/ProjectIndex";
 import About from "./pages/About";
 import Project from "./pages/Project";
 import NotFound from "./pages/NotFound";
+import ContentProtection from "./components/ContentProtection";
+import CookieBanner from "./components/CookieBanner";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +17,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <ContentProtection />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<ProjectIndex />} />
@@ -23,6 +26,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <CookieBanner />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
