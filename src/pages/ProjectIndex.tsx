@@ -45,8 +45,8 @@ const ProjectIndex = () => {
         
         {/* Project Grid */}
         <section ref={sectionRef} className="pt-32 md:pt-24 pb-24 px-6">
-          {/* Mobile: Pinterest-style 2-column grid with equal sizes */}
-          <div className="grid grid-cols-2 gap-3 md:hidden">
+          {/* Mobile: single column */}
+          <div className="grid grid-cols-1 gap-4 md:hidden">
             {filteredProjects.map((project, index) => (
               <Link
                 key={project.id}
@@ -67,12 +67,12 @@ const ProjectIndex = () => {
                   />
                 </div>
 
-                <div className="pt-2 pb-3">
-                  <h3 className="text-xs font-medium group-hover:opacity-70 transition-opacity duration-300 line-clamp-1">
+                <div className="pt-3 pb-4">
+                  <h3 className="text-sm font-medium group-hover:opacity-70 transition-opacity duration-300">
                     {project.title}
                   </h3>
-                  <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-1">
-                    {project.tags.slice(0, 2).map((tag) => `#${tag}`).join(" ")}
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {project.tags.map((tag) => `#${tag}`).join(" ")}
                   </p>
                 </div>
               </Link>
