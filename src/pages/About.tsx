@@ -75,8 +75,24 @@ const About = () => {
               </h3>
               <ul className="space-y-1">
                 {clients.map((client) => (
-                  <li key={client.name} className="text-sm flex justify-between gap-4">
-                    <span>{client.name}</span>
+                  <li key={client.name + client.year} className="text-sm flex justify-between gap-4">
+                    <span>
+                      {client.url ? (
+                        <a
+                          href={client.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold hover:opacity-70 transition-opacity"
+                        >
+                          {client.name}
+                        </a>
+                      ) : (
+                        <span className="font-bold">{client.name}</span>
+                      )}
+                      {client.location && (
+                        <span className="text-muted-foreground"> ({client.location})</span>
+                      )}
+                    </span>
                     <span className="text-muted-foreground">{client.year}</span>
                   </li>
                 ))}
