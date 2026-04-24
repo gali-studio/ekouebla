@@ -2,8 +2,10 @@ import workFantasia from "@/assets/work-fantasia.jpg";
 import workKekeli from "@/assets/work-kekeli.jpg";
 import workAscension from "@/assets/work-ascension.png";
 import workMedi from "@/assets/work-medi.jpg";
-import workTar from "@/assets/work-tar.png";
+import workTar from "@/assets/work-tar.jpg";
 import workXes from "@/assets/work-xes.jpg";
+import workGnamienNkou from "@/assets/work-gnamien-nkou.jpg";
+import workWaves from "@/assets/work-waves.jpg";
 
 export interface Project {
   id: string;
