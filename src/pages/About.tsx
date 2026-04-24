@@ -21,17 +21,17 @@ const About = () => {
     }
   }, [location]);
 
-  const clients = [
-    { name: "Gali Studio (Côte d'Ivoire)", year: "2022" },
-    { name: "JCDecaux (Afrique de l'Ouest & Centrale)", year: "2019" },
-    { name: "Jumia Group (Afrique de l'Ouest)", year: "2018" },
-    { name: "Présidence de la République du Togo", year: "2017" },
-    { name: "Agence Panoramique Créative (Togo)", year: "2016" },
-    { name: "Agence WebAlliance (Togo)", year: "2015" },
-    { name: "Agence Point'Com (Bénin)", year: "2015" },
-    { name: "Radio KNTB (Togo)", year: "2014" },
-    { name: "TV RTDS (Togo)", year: "2014" },
-    { name: "Togo Telecom (Togo)", year: "2013" },
+  const clients: { name: string; location: string; year: string; url?: string }[] = [
+    { name: "Gali Studio", location: "Côte d'Ivoire", year: "2022", url: "https://galistudioci.com/" },
+    { name: "JCDecaux", location: "Afrique de l'Ouest & Centrale", year: "2019", url: "https://www.jcdecauxafrica.com/" },
+    { name: "Jumia Group", location: "Afrique de l'Ouest", year: "2018", url: "https://group.jumia.com/" },
+    { name: "Présidence de la République du Togo", location: "", year: "2017", url: "https://presidence.gouv.tg/" },
+    { name: "Agence Panoramique Créative", location: "Togo", year: "2016", url: "https://web.facebook.com/PanoramiqueCrea" },
+    { name: "Agence WebAlliance", location: "Togo", year: "2015" },
+    { name: "Agence Point'Com", location: "Bénin", year: "2015", url: "https://web.facebook.com/AgencePointCom229" },
+    { name: "Radio KNTB", location: "Togo", year: "2014" },
+    { name: "TV RTDS", location: "Togo", year: "2014" },
+    { name: "Togo Telecom", location: "Togo", year: "2013", url: "https://yas.tg/" },
   ];
 
   const services = [
