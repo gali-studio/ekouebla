@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
 
 interface NavbarProps {
@@ -10,7 +10,6 @@ interface NavbarProps {
 const Navbar = ({}: NavbarProps = {}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDark, setIsDark] = useState(false);
-  const location = useLocation();
   
   useEffect(() => {
     const handleScroll = () => {
