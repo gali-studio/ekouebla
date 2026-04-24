@@ -22,6 +22,16 @@ import workCip5 from "@/assets/work-cip-5.png";
 import workCip6 from "@/assets/work-cip-6.jpg";
 import workCip7 from "@/assets/work-cip-7.jpg";
 import workCip8 from "@/assets/work-cip-8.jpg";
+import workL4c from "@/assets/work-l4c.jpg";
+import workL4c1 from "@/assets/work-l4c-1.jpg";
+import workL4c2 from "@/assets/work-l4c-2.jpg";
+import workL4c3 from "@/assets/work-l4c-3.jpg";
+import workL4c4 from "@/assets/work-l4c-4.jpg";
+import workL4c5 from "@/assets/work-l4c-5.jpg";
+import workL4c6 from "@/assets/work-l4c-6.jpg";
+import workL4c7 from "@/assets/work-l4c-7.jpg";
+import workL4c8 from "@/assets/work-l4c-8.jpg";
+import workL4c9 from "@/assets/work-l4c-9.jpg";
 
 export interface Project {
   id: string;
@@ -122,6 +132,17 @@ export const projects: Project[] = [
     client: "Compagnie Ivoirienne de Polymères",
     images: [workCip, workCip1, workCip2, workCip3, workCip4, workCip5, workCip6, workCip7, workCip8],
     color: "#1B2A4E",
+    aspectRatio: "square"
+  },
+  {
+    id: "live-4-christ",
+    title: "Live 4 Christ",
+    tags: ["branding", "apparel", "identity"],
+    description: "Live 4 Christ — « Since the Genesis » — est une identité streetwear née de la foi. Le monogramme L4C, construit en pixels-blocs, traduit la grille comme métaphore biblique : la création, la crucifixion, la résurrection, l'ascension. Une palette élémentaire — noir, blanc, rouge, vert, bleu — orchestre une marque qui se porte comme un témoignage.",
+    year: "2023",
+    client: "Live 4 Christ",
+    images: [workL4c, workL4c1, workL4c2, workL4c3, workL4c4, workL4c5, workL4c6, workL4c7, workL4c8, workL4c9],
+    color: "#000000",
     aspectRatio: "square"
   }
 ];
