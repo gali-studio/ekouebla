@@ -13,10 +13,6 @@ const Navbar = ({ selectedCategory, onCategoryChange }: NavbarProps) => {
   const [isDark, setIsDark] = useState(false);
   const location = useLocation();
   
-  const isHomePage = location.pathname === "/";
-  
-  const categories = ["everything", ...getCategories().slice(0, 4)];
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -56,25 +52,6 @@ const Navbar = ({ selectedCategory, onCategoryChange }: NavbarProps) => {
               Gauthier Ekoue-Bla
             </Link>
 
-            {/* Center: Category Filters (Desktop only, only on Home page) */}
-            {isHomePage && onCategoryChange && (
-              <div className="hidden md:flex items-center gap-2">
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    onClick={() => onCategoryChange(category)}
-                    className={`px-4 py-1.5 text-sm rounded-full transition-all duration-300 ${
-                      selectedCategory === category
-                        ? "bg-foreground text-background"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-            )}
-
             {/* Right side: Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -87,28 +64,6 @@ const Navbar = ({ selectedCategory, onCategoryChange }: NavbarProps) => {
         </div>
       </nav>
 
-      {/* Mobile: Scrollable Categories below header (only on Home page) */}
-      {isHomePage && onCategoryChange && (
-        <div className="fixed top-16 left-0 right-0 z-40 bg-background/95 backdrop-blur-sm md:hidden">
-          <div className="overflow-x-auto scrollbar-hide">
-            <div className="flex gap-2 px-6 py-3 w-max">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => onCategoryChange(category)}
-                  className={`px-4 py-2 text-sm rounded-full whitespace-nowrap transition-all duration-300 ${
-                    selectedCategory === category
-                      ? "bg-foreground text-background"
-                      : "bg-muted text-muted-foreground"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 };

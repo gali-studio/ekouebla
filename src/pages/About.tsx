@@ -22,16 +22,16 @@ const About = () => {
   }, [location]);
 
   const clients = [
-    "Gali Studio",
-    "JCDecaux",
-    "Jumia Group",
-    "Présidence du Togo",
-    "Agence Panoramique Créative",
-    "Agence WebAlliance",
-    "Agence Point'Com",
-    "Radio KNTB",
-    "TV RTDS",
-    "Togo Telecom",
+    { name: "Gali Studio (Côte d'Ivoire)", year: "2022" },
+    { name: "JCDecaux (Afrique de l'Ouest & Centrale)", year: "2019" },
+    { name: "Jumia Group (Afrique de l'Ouest)", year: "2018" },
+    { name: "Présidence de la République du Togo", year: "2017" },
+    { name: "Agence Panoramique Créative (Togo)", year: "2016" },
+    { name: "Agence WebAlliance (Togo)", year: "2015" },
+    { name: "Agence Point'Com (Bénin)", year: "2015" },
+    { name: "Radio KNTB (Togo)", year: "2014" },
+    { name: "TV RTDS (Togo)", year: "2014" },
+    { name: "Togo Telecom (Togo)", year: "2013" },
   ];
 
   const services = [
@@ -75,8 +75,9 @@ const About = () => {
               </h3>
               <ul className="space-y-1">
                 {clients.map((client) => (
-                  <li key={client} className="text-sm">
-                    {client}
+                  <li key={client.name} className="text-sm flex justify-between gap-4">
+                    <span>{client.name}</span>
+                    <span className="text-muted-foreground">{client.year}</span>
                   </li>
                 ))}
               </ul>
