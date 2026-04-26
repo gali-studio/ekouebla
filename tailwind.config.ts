@@ -64,6 +64,13 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        hall: {
+          DEFAULT: "hsl(var(--hall))",
+          foreground: "hsl(var(--hall-foreground))",
+        },
+        plinth: "hsl(var(--plinth))",
+        rule: "hsl(var(--rule))",
+        hairline: "hsl(var(--hairline))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
