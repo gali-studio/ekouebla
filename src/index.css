@@ -104,6 +104,25 @@
     @apply scale-105;
   }
 
+  /* Gallery primitives */
+  .eyebrow {
+    @apply text-[10px] uppercase tracking-[0.28em] text-muted-foreground;
+  }
+  .display-serif {
+    @apply font-serif font-light tracking-tight;
+  }
+  .rule-h {
+    @apply h-px w-full bg-hairline;
+  }
+  .museum-btn {
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.24em] border border-foreground bg-foreground text-background hover:bg-background hover:text-foreground transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .museum-btn-ghost {
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.24em] border border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-colors duration-300;
+  }
+  .hall-frame {
+    @apply relative bg-hall;
+  }
   .fade-in-up {
     animation: fadeInUp 0.8s ease-out forwards;
     opacity: 0;
