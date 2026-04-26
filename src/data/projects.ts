@@ -17,7 +17,24 @@ export interface Project {
   images: string[];
   color: string;
   aspectRatio: 'portrait' | 'landscape' | 'square';
+  // Données galerie / boutique
+  series: string;
+  medium: string;
+  dimensions: string;
+  edition: string;
+  priceEUR: number;
+  priceXOF: number;
+  status: 'available' | 'sold' | 'reserved';
 }
+
+const COMMON = {
+  medium: "Impression d'art pigmentaire — papier Hahnemühle FineArt",
+  dimensions: "200 × 200 cm",
+  edition: "Édition limitée — 1/5",
+  priceEUR: 1000,
+  priceXOF: 690000,
+  status: "available" as const,
+};
 
 export const projects: Project[] = [
   {
