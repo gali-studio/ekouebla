@@ -13,7 +13,9 @@ const FloatingNav = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   const navItems = [
-    { name: "Travaux", path: "/" },
+    { name: "Galerie", path: "/" },
+    { name: "Collections", path: "/collections" },
+    { name: "Expositions", path: "/expositions" },
     { name: "Persona", path: "/persona" },
   ];
 
@@ -33,7 +35,7 @@ const FloatingNav = () => {
           <Link
             key={item.name}
             to={item.path}
-            className={`px-5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
+            className={`px-4 py-2 text-xs font-medium rounded-full transition-all duration-300 ${
               isActive(item.path)
                 ? "bg-background text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -47,7 +49,7 @@ const FloatingNav = () => {
         <Popover open={contactOpen} onOpenChange={setContactOpen}>
           <PopoverTrigger asChild>
             <button
-              className={`px-5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
+              className={`px-4 py-2 text-xs font-medium rounded-full transition-all duration-300 ${
                 contactOpen
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"

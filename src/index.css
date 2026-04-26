@@ -33,6 +33,14 @@
     --input: 0 0% 90%;
     --ring: 0 0% 5%;
     --radius: 0rem;
+
+    /* Gallery surfaces */
+    --hall: 0 0% 7%;
+    --hall-foreground: 0 0% 96%;
+    --plinth: 0 0% 12%;
+    --rule: 0 0% 85%;
+    --hairline: 0 0% 80%;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -63,6 +71,12 @@
     --border: 0 0% 20%;
     --input: 0 0% 20%;
     --ring: 0 0% 83%;
+
+    --hall: 0 0% 4%;
+    --hall-foreground: 0 0% 98%;
+    --plinth: 0 0% 10%;
+    --rule: 0 0% 22%;
+    --hairline: 0 0% 18%;
   }
 }
 
@@ -90,6 +104,25 @@
     @apply scale-105;
   }
 
+  /* Gallery primitives */
+  .eyebrow {
+    @apply text-[10px] uppercase tracking-[0.28em] text-muted-foreground;
+  }
+  .display-serif {
+    @apply font-serif font-light tracking-tight;
+  }
+  .rule-h {
+    @apply h-px w-full bg-hairline;
+  }
+  .museum-btn {
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.24em] border border-foreground bg-foreground text-background hover:bg-background hover:text-foreground transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .museum-btn-ghost {
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.24em] border border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-colors duration-300;
+  }
+  .hall-frame {
+    @apply relative bg-hall;
+  }
   .fade-in-up {
     animation: fadeInUp 0.8s ease-out forwards;
     opacity: 0;

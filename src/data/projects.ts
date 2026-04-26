@@ -17,7 +17,24 @@ export interface Project {
   images: string[];
   color: string;
   aspectRatio: 'portrait' | 'landscape' | 'square';
+  // Données galerie / boutique
+  series: string;
+  medium: string;
+  dimensions: string;
+  edition: string;
+  priceEUR: number;
+  priceXOF: number;
+  status: 'available' | 'sold' | 'reserved';
 }
+
+const COMMON = {
+  medium: "Impression d'art pigmentaire — papier Hahnemühle FineArt",
+  dimensions: "200 × 200 cm",
+  edition: "Édition limitée — 1/5",
+  priceEUR: 1000,
+  priceXOF: 690000,
+  status: "available" as const,
+};
 
 export const projects: Project[] = [
   {
@@ -29,7 +46,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workFantasia],
     color: "#B0202A",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Genèses",
+    ...COMMON,
   },
   {
     id: "kekeli",
@@ -40,7 +59,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workKekeli],
     color: "#E8A33D",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Terres & Mers",
+    ...COMMON,
   },
   {
     id: "ascension",
@@ -51,7 +72,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workAscension],
     color: "#1B2A4E",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Élévations",
+    ...COMMON,
   },
   {
     id: "medi",
@@ -62,7 +85,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workMedi],
     color: "#D6322A",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Champs Chromatiques",
+    ...COMMON,
   },
   {
     id: "tar",
@@ -73,7 +98,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workTar],
     color: "#1A1A1A",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Manifestes",
+    ...COMMON,
   },
   {
     id: "xes",
@@ -84,7 +111,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workXes],
     color: "#1E3A8A",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Signes",
+    ...COMMON,
   },
   {
     id: "gnamien-nkou",
@@ -95,7 +124,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workGnamienNkou],
     color: "#0D9488",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Cosmogonies",
+    ...COMMON,
   },
   {
     id: "waves",
@@ -106,7 +137,9 @@ export const projects: Project[] = [
     client: "Personal Project",
     images: [workWaves],
     color: "#C2691A",
-    aspectRatio: "portrait"
+    aspectRatio: "portrait",
+    series: "Cycles",
+    ...COMMON,
   }
 ];
 
@@ -119,3 +152,12 @@ export const getCategories = (): string[] => {
   const allTags = projects.flatMap(project => project.tags);
   return [...new Set(allTags)];
 };
+
+// Get unique series
+export const getSeries = (): string[] => {
+  return [...new Set(projects.map(p => p.series))];
+};
+
+// Format price helpers
+export const formatEUR = (n: number) => `${n.toLocaleString("fr-FR")} €`;
+export const formatXOF = (n: number) => `${n.toLocaleString("fr-FR")} F CFA`;
