@@ -13,7 +13,9 @@ const FloatingNav = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   const navItems = [
-    { name: "Travaux", path: "/" },
+    { name: "Galerie", path: "/" },
+    { name: "Collections", path: "/collections" },
+    { name: "Expositions", path: "/expositions" },
     { name: "Persona", path: "/persona" },
   ];
 
