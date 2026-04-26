@@ -17,7 +17,7 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   const priceId =
     lineItem?.price?.metadata?.lovable_external_id || lineItem?.price?.id || null;
 
-  await getSupabase().from("orders").insert({
+  await (getSupabase().from("orders") as any).insert({
     stripe_session_id: session.id,
     stripe_payment_intent_id: session.payment_intent || null,
     customer_email: session.customer_details?.email || session.customer_email || null,
