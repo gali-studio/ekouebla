@@ -33,6 +33,14 @@
     --input: 0 0% 90%;
     --ring: 0 0% 5%;
     --radius: 0rem;
+
+    /* Gallery surfaces */
+    --hall: 0 0% 7%;
+    --hall-foreground: 0 0% 96%;
+    --plinth: 0 0% 12%;
+    --rule: 0 0% 85%;
+    --hairline: 0 0% 80%;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -63,6 +71,12 @@
     --border: 0 0% 20%;
     --input: 0 0% 20%;
     --ring: 0 0% 83%;
+
+    --hall: 0 0% 4%;
+    --hall-foreground: 0 0% 98%;
+    --plinth: 0 0% 10%;
+    --rule: 0 0% 22%;
+    --hairline: 0 0% 18%;
   }
 }
 
