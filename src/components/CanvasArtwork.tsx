@@ -127,6 +127,14 @@ const CanvasArtwork = ({
       width * 0.9, height * 0.85
     );
     ctx.stroke();
+
+    /* Varnish layer — subtle top-to-bottom gloss */
+    const varnish = ctx.createLinearGradient(0, 0, 0, height);
+    varnish.addColorStop(0, "rgba(255,255,255,0.06)");
+    varnish.addColorStop(0.5, "rgba(255,255,255,0.02)");
+    varnish.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = varnish;
+    ctx.fillRect(0, 0, width, height);
   }, [palette, seed, width, height]);
 
   return (
