@@ -22,7 +22,7 @@ const ScrollReveal = ({ children, stagger = 0, className = "", as: Tag = "div" }
             const target = e.target as HTMLElement;
             if (stagger > 0) {
               Array.from(target.children).forEach((c, i) => {
-                setTimeout(() => (c as HTMLElement).classList.add("is-visible"), i * stagger);
+                setTimeout(() => (c as HTMLElement).classList.add("is-visible"), i * (stagger || 100));
               });
             } else {
               target.classList.add("is-visible");
@@ -31,7 +31,7 @@ const ScrollReveal = ({ children, stagger = 0, className = "", as: Tag = "div" }
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.15 }
     );
     io.observe(el);
     return () => io.disconnect();
