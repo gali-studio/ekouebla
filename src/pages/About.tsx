@@ -92,7 +92,7 @@ const About = () => {
                 className="font-serif italic mt-10"
                 style={{ fontSize: 28, color: "hsl(var(--gold))", fontWeight: 300 }}
               >
-                G. Ékouébla
+                Gauthier Ekoue-Bla
               </p>
             </div>
           </div>

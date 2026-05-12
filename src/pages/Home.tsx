@@ -243,7 +243,7 @@ const Home = () => {
                 Un atelier qui pense<br />avant de dessiner.
               </h2>
               <p className="ui-text text-lg max-w-2xl">
-                Depuis Abidjan, Gauthier Ékouébla conçoit des identités, des œuvres
+                Depuis Abidjan, Gauthier Ekoue-Bla conçoit des identités, des œuvres
                 et des expériences digitales pour des marques exigeantes. Une
                 approche méticuleuse — chaque pixel compte — au service d'images
                 qui durent.
