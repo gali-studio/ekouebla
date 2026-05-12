@@ -2,9 +2,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Home from "./pages/Home";
 import ProjectIndex from "./pages/ProjectIndex";
 import About from "./pages/About";
+import Services from "./pages/Services";
 import Project from "./pages/Project";
 import Collections from "./pages/Collections";
 import Expositions from "./pages/Expositions";
@@ -13,6 +15,7 @@ import CheckoutReturn from "./pages/CheckoutReturn";
 import NotFound from "./pages/NotFound";
 import ContentProtection from "./components/ContentProtection";
 import CookieBanner from "./components/CookieBanner";
+import CursorDot from "./components/CursorDot";
 
 const queryClient = new QueryClient();
 
@@ -22,15 +25,19 @@ const App = () => (
       <Toaster />
       <Sonner />
       <ContentProtection />
+      <CursorDot />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<ProjectIndex />} />
-          <Route path="/persona" element={<About />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/work" element={<ProjectIndex />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/collections" element={<Collections />} />
           <Route path="/expositions" element={<Expositions />} />
-          <Route path="/contact" element={<Contact />} />
           <Route path="/project/:id" element={<Project />} />
           <Route path="/checkout/return" element={<CheckoutReturn />} />
+          <Route path="/persona" element={<Navigate to="/about" replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
