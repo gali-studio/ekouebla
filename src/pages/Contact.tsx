@@ -18,7 +18,7 @@ const inputBase: React.CSSProperties = {
   borderBottom: "1px solid hsl(var(--hairline))",
   padding: "16px 0",
   width: "100%",
-  fontFamily: "Jost, sans-serif",
+  fontFamily: "Elms Sans, sans-serif",
   fontSize: 16,
   fontWeight: 300,
   color: "hsl(var(--body))",
@@ -27,7 +27,7 @@ const inputBase: React.CSSProperties = {
 };
 
 const labelStyle: React.CSSProperties = {
-  fontFamily: "Jost, sans-serif",
+  fontFamily: "Elms Sans, sans-serif",
   fontSize: 10,
   letterSpacing: "0.22em",
   textTransform: "uppercase",
@@ -90,7 +90,7 @@ const Contact = () => {
               <p
                 className="mt-8 max-w-md"
                 style={{
-                  fontFamily: "Jost, sans-serif", fontSize: 16, fontWeight: 300,
+                  fontFamily: "Elms Sans, sans-serif", fontSize: 16, fontWeight: 300,
                   lineHeight: 1.8, color: "hsl(var(--body))",
                 }}
               >
@@ -128,7 +128,7 @@ const Contact = () => {
                       rel="noreferrer"
                       className="story-link"
                       style={{
-                        fontFamily: "Jost, sans-serif", fontSize: 10,
+                        fontFamily: "Elms Sans, sans-serif", fontSize: 10,
                         letterSpacing: "0.22em", textTransform: "uppercase",
                         fontWeight: 300, color: "hsl(var(--ink))",
                       }}
@@ -203,7 +203,7 @@ const Contact = () => {
                     background: "hsl(var(--ink))",
                     color: "#fff",
                     padding: "16px 40px",
-                    fontFamily: "Jost, sans-serif",
+                    fontFamily: "Elms Sans, sans-serif",
                     fontWeight: 500,
                     fontSize: 11,
                     letterSpacing: "0.18em",
