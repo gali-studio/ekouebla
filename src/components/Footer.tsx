@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const eyebrowDark: React.CSSProperties = {
-  fontFamily: "Jost, sans-serif",
+  fontFamily: "Elms Sans, sans-serif",
   fontSize: 10,
   fontWeight: 400,
   letterSpacing: "0.22em",
@@ -14,7 +14,7 @@ const eyebrowDark: React.CSSProperties = {
 };
 
 const linkStyle: React.CSSProperties = {
-  fontFamily: "Jost, sans-serif",
+  fontFamily: "Elms Sans, sans-serif",
   fontSize: 12,
   fontWeight: 300,
   color: "rgba(245,242,238,0.5)",
@@ -57,7 +57,7 @@ const Footer = () => {
               <span
                 className="inline-block"
                 style={{
-                  fontFamily: "Jost, sans-serif",
+                  fontFamily: "Elms Sans, sans-serif",
                   fontSize: 9,
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
@@ -141,7 +141,7 @@ const Footer = () => {
         <div
           className="liore-container py-6 flex flex-col md:flex-row items-center justify-between gap-3"
           style={{
-            fontFamily: "Jost, sans-serif",
+            fontFamily: "Elms Sans, sans-serif",
             fontSize: 11,
             fontWeight: 300,
             color: "rgba(245,242,238,0.35)",

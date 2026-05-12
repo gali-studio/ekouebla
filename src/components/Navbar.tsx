@@ -85,7 +85,7 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-6 shrink-0">
             <Link to="/work" className="loire-ghost-btn">Galerie</Link>
             <div className="flex items-center gap-1 text-[11px] font-light tracking-[0.18em]"
-                 style={{ fontFamily: "Jost, sans-serif" }}>
+                 style={{ fontFamily: "Elms Sans, sans-serif" }}>
               <button
                 onClick={() => setLang("FR")}
                 className="transition-opacity duration-300"

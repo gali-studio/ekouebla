@@ -50,7 +50,7 @@ const About = () => {
                 <p
                   className="mt-3"
                   style={{
-                    fontFamily: "Jost, sans-serif", fontSize: 10,
+                    fontFamily: "Elms Sans, sans-serif", fontSize: 10,
                     color: "hsl(var(--muted-ink))", letterSpacing: "0.18em",
                     textTransform: "uppercase",
                   }}
@@ -125,7 +125,7 @@ const About = () => {
                   <p
                     className="mt-3"
                     style={{
-                      fontFamily: "Jost, sans-serif", fontSize: 11, fontWeight: 300,
+                      fontFamily: "Elms Sans, sans-serif", fontSize: 11, fontWeight: 300,
                       letterSpacing: "0.18em", textTransform: "uppercase",
                       color: "hsl(var(--muted-ink))",
                     }}
@@ -191,7 +191,7 @@ const About = () => {
                     <p
                       className="mt-2"
                       style={{
-                        fontFamily: "Jost, sans-serif", fontSize: 12, fontWeight: 300,
+                        fontFamily: "Elms Sans, sans-serif", fontSize: 12, fontWeight: 300,
                         color: "hsl(var(--body))", lineHeight: 1.6,
                       }}
                     >
