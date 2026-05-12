@@ -3,6 +3,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import CanvasArtwork from "@/components/CanvasArtwork";
+import WorkCard from "@/components/WorkCard";
+import Marquee from "@/components/Marquee";
+import { loireWorks } from "@/data/loireWorks";
 import { projects, formatEUR } from "@/data/projects";
 
 const PALETTES = {
