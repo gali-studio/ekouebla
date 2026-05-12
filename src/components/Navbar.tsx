@@ -63,7 +63,7 @@ const Navbar = () => {
             className="font-serif text-base md:text-lg shrink-0"
             style={{ letterSpacing: "0.3em", fontWeight: 300, color: "hsl(var(--ink))" }}
           >
-            G.ÉKOUÉBLA
+            GAUTHIER EKOUE-BLA
           </Link>
 
           {/* Center nav (desktop) */}
@@ -122,7 +122,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20 liore-container">
           <Link to="/" onClick={() => setOpen(false)} className="font-serif text-base"
                 style={{ letterSpacing: "0.3em", fontWeight: 300 }}>
-            G.ÉKOUÉBLA
+            GAUTHIER EKOUE-BLA
           </Link>
           <button onClick={() => setOpen(false)} aria-label="Fermer le menu" className="p-2 -mr-2">
             <X size={22} />
