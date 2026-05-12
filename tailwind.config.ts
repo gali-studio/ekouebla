@@ -26,18 +26,16 @@ export default {
         sans: ["Jost", "system-ui", "sans-serif"],
         display: ["Cormorant Garamond", "Georgia", "serif"],
       },
-      colors: {
-        ink: "hsl(var(--ink))",
-        body: "hsl(var(--body))",
-        gold: "hsl(var(--gold))",
-        surface: "hsl(var(--surface))",
-      },
       fontSize: {
         "display": ["clamp(3rem, 8vw, 7rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
         "headline": ["clamp(2rem, 5vw, 4rem)", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
         "subheadline": ["clamp(1.25rem, 2vw, 1.75rem)", { lineHeight: "1.4" }],
       },
       colors: {
+        ink: "hsl(var(--ink))",
+        body: "hsl(var(--body))",
+        gold: "hsl(var(--gold))",
+        surface: "hsl(var(--surface))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
