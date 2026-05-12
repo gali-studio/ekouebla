@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { projects, getSeries, formatEUR } from "@/data/projects";
 import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import Footer from "@/components/Footer";
 
 const Collections = () => {
   const series = ["Toutes", ...getSeries()];
@@ -72,7 +72,7 @@ const Collections = () => {
           </div>
         </section>
       </main>
-      <FloatingNav />
+      <Footer />
     </>
   );
 };

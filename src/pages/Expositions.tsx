@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import Footer from "@/components/Footer";
 
 interface Show {
   title: string;
@@ -82,7 +82,7 @@ const Expositions = () => {
           </div>
         </section>
       </main>
-      <FloatingNav />
+      <Footer />
     </>
   );
 };

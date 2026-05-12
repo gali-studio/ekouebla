@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { projects, formatEUR, formatXOF } from "@/data/projects";
 import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import Footer from "@/components/Footer";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const ProjectIndex = () => {
@@ -216,7 +216,7 @@ const ProjectIndex = () => {
           </div>
         </section>
       </main>
-      <FloatingNav />
+      <Footer />
     </>
   );
 };

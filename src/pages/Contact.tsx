@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import Footer from "@/components/Footer";
 import { Mail, MapPin, Linkedin } from "lucide-react";
 
 const Contact = () => {
@@ -87,7 +87,7 @@ const Contact = () => {
           </div>
         </section>
       </main>
-      <FloatingNav />
+      <Footer />
     </>
   );
 };
