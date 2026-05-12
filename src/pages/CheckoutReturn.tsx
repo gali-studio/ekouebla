@@ -1,6 +1,6 @@
 import { useSearchParams, Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import Footer from "@/components/Footer";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 
 export default function CheckoutReturn() {
@@ -37,7 +37,7 @@ export default function CheckoutReturn() {
           )}
         </section>
       </main>
-      <FloatingNav />
+      <Footer />
     </>
   );
 }
