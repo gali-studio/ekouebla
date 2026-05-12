@@ -18,6 +18,9 @@ import NotFound from "./pages/NotFound";
 import ContentProtection from "./components/ContentProtection";
 import CookieBanner from "./components/CookieBanner";
 import CursorDot from "./components/CursorDot";
+import ScrollProgress from "./components/ScrollProgress";
+import BackToTop from "./components/BackToTop";
+import PageTitle from "./components/PageTitle";
 
 const queryClient = new QueryClient();
 
@@ -28,7 +31,10 @@ const App = () => (
       <Sonner />
       <ContentProtection />
       <CursorDot />
+      <ScrollProgress />
+      <BackToTop />
       <BrowserRouter>
+        <PageTitle />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />

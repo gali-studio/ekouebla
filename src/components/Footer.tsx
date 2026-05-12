@@ -1,40 +1,154 @@
 import { Link } from "react-router-dom";
 
+const eyebrowDark: React.CSSProperties = {
+  fontFamily: "Jost, sans-serif",
+  fontSize: 10,
+  fontWeight: 400,
+  letterSpacing: "0.22em",
+  textTransform: "uppercase",
+  color: "rgba(245,242,238,0.45)",
+  borderLeft: "2px solid hsl(var(--gold))",
+  paddingLeft: 12,
+  display: "inline-block",
+  marginBottom: 18,
+};
+
+const linkStyle: React.CSSProperties = {
+  fontFamily: "Jost, sans-serif",
+  fontSize: 12,
+  fontWeight: 300,
+  color: "rgba(245,242,238,0.5)",
+  transition: "color 250ms ease",
+};
+
 const Footer = () => {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-background border-t border-hairline mt-0">
+    <footer
+      style={{
+        background: "hsl(var(--ink))",
+        color: "rgba(245,242,238,0.6)",
+        borderTop: "1px solid rgba(245,242,238,0.08)",
+      }}
+    >
       <div className="liore-container py-20 md:py-28">
-        <p className="eyebrow mb-10">Studio · Abidjan</p>
-        <h2 className="display-section mb-10 max-w-4xl">
-          Créer du sens.<br />Marquer les esprits.
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-12 border-t border-hairline">
-          <div>
-            <p className="eyebrow mb-3">Écrire</p>
-            <a href="mailto:gauthier@ekouebla.com" className="font-serif text-xl">gauthier@ekouebla.com</a>
+        <div className="grid grid-cols-12 gap-10">
+          {/* Brand */}
+          <div className="col-span-12 md:col-span-4">
+            <p
+              className="font-serif"
+              style={{
+                color: "#fff",
+                fontSize: 24,
+                fontWeight: 300,
+                letterSpacing: "0.3em",
+                lineHeight: 1.1,
+              }}
+            >
+              GAUTHIER EKOUE-BLA
+            </p>
+            <p
+              className="font-serif italic mt-5"
+              style={{ fontSize: 16, color: "rgba(245,242,238,0.5)" }}
+            >
+              Créer du sens. Marquer les esprits.
+            </p>
+            <div className="mt-8">
+              <span
+                className="inline-block"
+                style={{
+                  fontFamily: "Jost, sans-serif",
+                  fontSize: 9,
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  padding: "6px 12px",
+                  background: "rgba(184,147,90,0.15)",
+                  border: "1px solid hsl(var(--gold))",
+                  color: "hsl(var(--gold))",
+                }}
+              >
+                ● Disponible pour projets
+              </span>
+            </div>
           </div>
-          <div>
-            <p className="eyebrow mb-3">Atelier</p>
-            <p className="font-serif text-xl">Abidjan, Côte d'Ivoire</p>
+
+          {/* Navigation */}
+          <div className="col-span-6 md:col-span-3">
+            <p style={eyebrowDark}>Navigation</p>
+            <ul className="space-y-2">
+              {[
+                { name: "Travaux", to: "/work" },
+                { name: "À propos", to: "/about" },
+                { name: "Services", to: "/services" },
+                { name: "Contact", to: "/contact" },
+                { name: "Galerie", to: "/gallery" },
+              ].map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    style={linkStyle}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(245,242,238,0.5)")}
+                  >
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <p className="eyebrow mb-3">Suivre</p>
-            <ul className="space-y-1 ui-text">
-              <li><a href="https://instagram.com/" target="_blank" rel="noreferrer" className="hover:opacity-60 transition">Instagram</a></li>
-              <li><a href="https://www.linkedin.com/in/gauthierekouebla/" target="_blank" rel="noreferrer" className="hover:opacity-60 transition">LinkedIn</a></li>
-              <li><a href="https://www.behance.net/" target="_blank" rel="noreferrer" className="hover:opacity-60 transition">Behance</a></li>
+
+          {/* Services */}
+          <div className="col-span-6 md:col-span-3">
+            <p style={eyebrowDark}>Services</p>
+            <ul className="space-y-2">
+              {["Branding", "Digital", "Art", "Conseil"].map((s) => (
+                <li key={s}>
+                  <Link
+                    to="/services"
+                    style={linkStyle}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(245,242,238,0.5)")}
+                  >
+                    {s}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Suivre */}
+          <div className="col-span-12 md:col-span-2">
+            <p style={eyebrowDark}>Suivre</p>
+            <ul className="space-y-2">
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/gauthierekouebla/"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={linkStyle}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(245,242,238,0.5)")}
+                >
+                  LinkedIn
+                </a>
+              </li>
             </ul>
           </div>
         </div>
       </div>
-      <div className="border-t border-hairline">
-        <div className="liore-container py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-          <p>© {year} Gauthier Ékouébla — Tous droits réservés</p>
-          <div className="flex gap-6">
-            <Link to="/about" className="hover:text-ink transition">À propos</Link>
-            <Link to="/contact" className="hover:text-ink transition">Contact</Link>
-          </div>
+
+      <div style={{ borderTop: "1px solid rgba(245,242,238,0.08)" }}>
+        <div
+          className="liore-container py-6 flex flex-col md:flex-row items-center justify-between gap-3"
+          style={{
+            fontFamily: "Jost, sans-serif",
+            fontSize: 11,
+            fontWeight: 300,
+            color: "rgba(245,242,238,0.35)",
+          }}
+        >
+          <p>© {year} Gauthier Ekoue-Bla. Tous droits réservés.</p>
+          <p>Abidjan · Côte d'Ivoire</p>
         </div>
       </div>
     </footer>
