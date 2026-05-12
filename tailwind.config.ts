@@ -22,9 +22,9 @@ export default {
         "3xl": "1920px",
       },
       fontFamily: {
-        serif: ["Cormorant Garamond", "Georgia", "serif"],
-        sans: ["Jost", "system-ui", "sans-serif"],
-        display: ["Cormorant Garamond", "Georgia", "serif"],
+        serif: ["Elms Sans", "sans-serif"],
+        sans: ["Elms Sans", "sans-serif"],
+        display: ["Elms Sans", "sans-serif"],
       },
       fontSize: {
         "display": ["clamp(3rem, 8vw, 7rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
