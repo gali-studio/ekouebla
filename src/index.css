@@ -242,6 +242,105 @@
   to   { opacity: 1; }
 }
 
+/* Marquee — infinite horizontal strip */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid hsl(var(--hairline));
+  border-bottom: 1px solid hsl(var(--hairline));
+  padding: 16px 0;
+  background: hsl(var(--background));
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+.marquee-track > span { padding-right: 3rem; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Filter pills */
+.filter-pill {
+  display: inline-flex; align-items: center;
+  padding: 10px 20px;
+  font-family: "Jost", sans-serif; font-weight: 400; font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  border: 1px solid hsl(var(--hairline));
+  background: transparent; color: hsl(var(--ink));
+  transition: all 250ms ease;
+}
+.filter-pill:hover { border-color: hsl(var(--ink)); }
+.filter-pill[data-active="true"] {
+  background: hsl(var(--ink)); color: hsl(var(--background)); border-color: hsl(var(--ink));
+}
+
+/* Work card */
+.work-card { display: block; overflow: hidden; position: relative; }
+.work-card .canvas-wrap { overflow: hidden; }
+.work-card canvas { transition: transform 500ms ease; }
+.work-card:hover canvas { transform: scale(1.04); }
+.work-card .overlay {
+  position: absolute; inset: 0;
+  background: rgba(15,14,12,0); pointer-events: none;
+  transition: background 500ms ease;
+}
+.work-card:hover .overlay { background: rgba(15,14,12,0.2); }
+.work-card .arrow-badge {
+  position: absolute; right: 16px; bottom: 16px;
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  color: #fff; opacity: 0; transform: translateY(8px);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.work-card:hover .arrow-badge { opacity: 1; transform: translateY(0); }
+
+/* Loire museum product right panel */
+.loire-info-panel {
+  background: hsl(var(--ink));
+  color: hsl(36 22% 95%);
+  position: relative;
+}
+.loire-info-panel::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, hsl(var(--gold)) 0%, hsl(var(--gold) / 0.2) 100%);
+}
+.loire-info-panel .eyebrow { color: hsl(36 22% 80%); }
+.loire-info-panel .hairline-dark { height: 1px; width: 100%; background: rgba(255,255,255,0.10); }
+
+.btn-gold {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 16px 36px;
+  font-family: "Jost", sans-serif; font-weight: 500; font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: hsl(var(--gold)); color: hsl(var(--ink));
+  border: 1px solid hsl(var(--gold));
+  transition: filter 300ms ease, background 300ms ease;
+}
+.btn-gold:hover { filter: brightness(1.08); }
+.btn-gold:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-ghost-dark {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 16px 36px;
+  font-family: "Jost", sans-serif; font-weight: 500; font-size: 11px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: transparent; color: hsl(36 22% 95%);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: background 300ms ease, border-color 300ms ease;
+}
+.btn-ghost-dark:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.3); }
+
+.loire-icon-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "Jost", sans-serif; font-size: 10px; font-weight: 400;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: hsl(36 22% 70%);
+  transition: color 250ms ease;
+}
+.loire-icon-link:hover { color: hsl(var(--gold)); }
+
 /* Custom cursor */
 .cursor-dot, .cursor-ring {
   position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
