@@ -176,36 +176,58 @@ const Home = () => {
 
         <hr className="hairline" />
 
-        {/* SELECTED WORKS */}
-        <section className="section-y bg-surface">
+        {/* ═══ FEATURED WORK — Loire asymmetric grid ═══ */}
+        <section className="section-y" style={{ background: "hsl(var(--background))" }}>
           <div className="liore-container">
-            <div className="flex items-end justify-between mb-16 gap-8">
-              <div>
-                <p className="eyebrow mb-6">Œuvres sélectionnées</p>
-                <h2 className="display-section">Quelques pièces<br />récentes.</h2>
-              </div>
-              <Link to="/work" className="nav-link hidden md:inline">→ Toute la galerie</Link>
+            <div className="flex items-end justify-between mb-12 md:mb-16 gap-6">
+              <p className="eyebrow">Travaux sélectionnés</p>
+              <Link
+                to="/work"
+                className="ui-text uppercase"
+                style={{
+                  fontSize: 11,
+                  fontWeight: 400,
+                  letterSpacing: "0.18em",
+                  color: "hsl(var(--ink))",
+                  borderBottom: "1px solid hsl(var(--ink))",
+                  paddingBottom: 2,
+                }}
+              >
+                Voir tout →
+              </Link>
             </div>
-            <ScrollReveal stagger={140} className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12">
-              {featured.map((p) => (
-                <Link key={p.id} to={`/project/${p.id}`} className="project-card group">
-                  <div className="aspect-[4/5] overflow-hidden bg-muted">
-                    <img src={p.images[0]} alt={p.title} className="w-full h-full object-cover" loading="lazy" />
-                  </div>
-                  <div className="pt-5">
-                    <p className="eyebrow mb-2">{p.series} · {p.year}</p>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="display-card">{p.title}</p>
-                      <p className="ui-text text-sm text-muted-foreground">{formatEUR(p.priceEUR)}</p>
-                    </div>
-                  </div>
-                </Link>
-              ))}
+
+            <ScrollReveal stagger={120} className="grid grid-cols-12 gap-6 md:gap-10">
+              {/* Row 1 */}
+              <div className="col-span-12 md:col-span-8">
+                <WorkCard work={loireWorks[0]} size="large" />
+              </div>
+              <div className="col-span-12 md:col-span-4 md:mt-24">
+                <WorkCard work={loireWorks[1]} size="small" />
+              </div>
+              {/* Row 2 */}
+              <div className="col-span-12 md:col-span-4 md:mt-24">
+                <WorkCard work={loireWorks[2]} size="small" />
+              </div>
+              <div className="col-span-12 md:col-span-8">
+                <WorkCard work={loireWorks[3]} size="large" />
+              </div>
             </ScrollReveal>
           </div>
         </section>
 
-        <hr className="hairline" />
+        {/* Marquee strip */}
+        <Marquee
+          items={[
+            "Stratégie de marque",
+            "Design graphique",
+            "Direction artistique",
+            "Identité visuelle",
+            "Art original",
+            "Peinture",
+            "Digital",
+          ]}
+        />
 
         {/* STUDIO INTRO */}
         <section className="section-y">
