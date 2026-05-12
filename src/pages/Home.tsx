@@ -2,7 +2,14 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import CanvasArtwork from "@/components/CanvasArtwork";
 import { projects, formatEUR } from "@/data/projects";
+
+const PALETTES = {
+  warm: ["#1a0f07", "#c48050", "#f5edd8"] as [string, string, string],
+  blue: ["#060c1a", "#2d6ccc", "#a8d0f8"] as [string, string, string],
+  gold: ["#0d0a04", "#c9a020", "#f8f0c0"] as [string, string, string],
+};
 
 const Home = () => {
   const featured = projects.slice(0, 3);
@@ -11,35 +18,159 @@ const Home = () => {
     <>
       <Navbar />
       <main className="bg-background page-transition">
-        {/* HERO */}
-        <section className="min-h-screen flex flex-col justify-end pb-24 pt-40">
-          <div className="liore-container">
-            <ScrollReveal stagger={120}>
-              <div>
-                <p className="eyebrow mb-10">Designer & Artist — Abidjan, Côte d'Ivoire</p>
-              </div>
-              <div>
-                <h1 className="display-hero">
-                  Créer du sens.<br />
-                  <span className="italic" style={{ color: "hsl(var(--gold))" }}>Marquer</span> les esprits.
+        {/* ═══ HERO ═══ */}
+        <section className="relative min-h-screen flex items-center pt-28 pb-24 overflow-hidden">
+          <div className="liore-container w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+              {/* LEFT — text block (7/12) */}
+              <div className="lg:col-span-7">
+                <p className="eyebrow mb-10 hero-fade-left" style={{ animationDelay: "0ms" }}>
+                  Designer & Artist — Abidjan, Côte d'Ivoire
+                </p>
+
+                <h1 style={{ lineHeight: 0.92, letterSpacing: "-0.02em" }}>
+                  <span
+                    className="block hero-reveal font-serif"
+                    style={{
+                      fontWeight: 300,
+                      fontSize: "clamp(72px, 9vw, 130px)",
+                      color: "hsl(var(--ink))",
+                      animationDelay: "200ms",
+                    }}
+                  >
+                    Créer du sens.
+                  </span>
+                  <span
+                    className="block hero-reveal font-serif italic"
+                    style={{
+                      fontWeight: 300,
+                      fontSize: "clamp(72px, 9vw, 130px)",
+                      color: "hsl(var(--gold))",
+                      animationDelay: "400ms",
+                    }}
+                  >
+                    Marquer les esprits.
+                  </span>
                 </h1>
-              </div>
-              <div>
-                <div className="mt-12 max-w-xl">
-                  <p className="ui-text text-base">
-                    Studio créatif au croisement de l'art, de la stratégie de marque
-                    et du design digital. Avec startups, marques lifestyle et
-                    entreprises B2B — en Afrique et à l'international.
-                  </p>
+
+                <p
+                  className="ui-text mt-10 hero-fade-up"
+                  style={{
+                    fontSize: "16px",
+                    lineHeight: 1.75,
+                    color: "hsl(var(--body))",
+                    maxWidth: "440px",
+                    animationDelay: "700ms",
+                  }}
+                >
+                  Studio créatif à l'intersection de l'art, de la stratégie de
+                  marque et du design digital. Abidjan — International.
+                </p>
+
+                <div
+                  className="mt-12 flex flex-wrap items-center hero-fade-up"
+                  style={{ gap: "16px", animationDelay: "900ms" }}
+                >
+                  <Link to="/work" className="btn-primary">Voir les travaux</Link>
+                  <Link to="/contact" className="btn-ghost">Prendre contact</Link>
                 </div>
               </div>
-              <div>
-                <div className="mt-12 flex flex-wrap items-center gap-4">
-                  <Link to="/work" className="btn-primary">Voir le travail</Link>
-                  <Link to="/contact" className="btn-ghost">Travailler ensemble</Link>
+
+              {/* RIGHT — staggered artwork composition (5/12) */}
+              <div className="lg:col-span-5 relative h-[520px] sm:h-[600px] lg:h-[640px]">
+                {/* Large image — top right, translated DOWN */}
+                <div
+                  className="absolute right-0 top-0 w-[62%] hero-fade-up"
+                  style={{
+                    aspectRatio: "4 / 5",
+                    transform: "translateY(60px)",
+                    animationDelay: "500ms",
+                  }}
+                >
+                  <div className="relative w-full h-full overflow-hidden group" data-cursor="hover">
+                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
+                      <CanvasArtwork palette={PALETTES.warm} seed={11} alt="Étude — palette chaude" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Medium image — bottom left, translated UP */}
+                <div
+                  className="absolute left-0 bottom-0 w-[52%] hero-fade-up"
+                  style={{
+                    aspectRatio: "1 / 1",
+                    transform: "translateY(-20px)",
+                    animationDelay: "750ms",
+                  }}
+                >
+                  <div className="relative w-full h-full overflow-hidden group" data-cursor="hover">
+                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
+                      <CanvasArtwork palette={PALETTES.blue} seed={29} alt="Étude — palette bleue" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Decorative rotated quote */}
+                <div
+                  className="absolute hero-fade-up pointer-events-none"
+                  style={{
+                    right: "-8px",
+                    bottom: "8%",
+                    transform: "rotate(-90deg)",
+                    transformOrigin: "right bottom",
+                    animationDelay: "1100ms",
+                  }}
+                >
+                  <span
+                    className="font-serif italic whitespace-nowrap"
+                    style={{
+                      fontSize: "14px",
+                      fontWeight: 400,
+                      letterSpacing: "0.04em",
+                      color: "hsl(var(--muted-ink))",
+                    }}
+                  >
+                    — l'art comme stratégie
+                  </span>
+                </div>
+
+                {/* Subtle accent canvas — gold palette mini */}
+                <div
+                  className="absolute left-[40%] top-[18%] w-[18%] hero-fade-up hidden sm:block"
+                  style={{
+                    aspectRatio: "3 / 4",
+                    animationDelay: "950ms",
+                    opacity: 0.85,
+                  }}
+                >
+                  <div className="w-full h-full overflow-hidden">
+                    <CanvasArtwork palette={PALETTES.gold} seed={47} alt="Étude — palette dorée" />
+                  </div>
                 </div>
               </div>
-            </ScrollReveal>
+            </div>
+          </div>
+
+          {/* Scroll indicator */}
+          <div
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 hero-fade-up"
+            style={{ animationDelay: "1300ms" }}
+          >
+            <div
+              className="scroll-bounce"
+              style={{ width: "1px", height: "48px", background: "hsl(var(--hairline))" }}
+            />
+            <span
+              className="ui-text uppercase"
+              style={{
+                fontSize: "9px",
+                fontWeight: 400,
+                letterSpacing: "0.28em",
+                color: "hsl(var(--muted-ink))",
+              }}
+            >
+              Scroll
+            </span>
           </div>
         </section>
 
