@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { getProjectById, projects, formatEUR, formatXOF } from "@/data/projects";
 import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import Footer from "@/components/Footer";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { useStripeCheckout } from "@/hooks/useStripeCheckout";
 import { PROJECT_PRICE_IDS } from "@/lib/stripe";
@@ -30,7 +30,7 @@ const Project = () => {
             </Link>
           </div>
         </main>
-        <FloatingNav />
+        <Footer />
       </>
     );
   }
@@ -218,7 +218,7 @@ const Project = () => {
         </div>
       )}
 
-      <FloatingNav />
+      <Footer />
     </>
   );
 };

@@ -1,211 +1,206 @@
 @tailwind base;
-
-/* Hide scrollbar for category carousel */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
 @tailwind components;
 @tailwind utilities;
 
+/* Hide scrollbar utility */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 5%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 5%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 5%;
-    --primary: 0 0% 5%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 5%;
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 5%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 0% 5%;
+    /* === LIORÉ palette (HSL) === */
+    --background: 36 22% 95%;       /* #F5F2EE */
+    --surface: 40 14% 91%;          /* #EDEBE6 */
+    --foreground: 36 14% 5%;        /* #0F0E0C ink */
+    --ink: 36 14% 5%;
+    --body: 42 7% 21%;              /* #3A3832 */
+    --muted-ink: 38 6% 53%;         /* #8C8880 */
+    --hairline: 36 13% 83%;         /* #D8D4CE */
+    --gold: 32 33% 54%;             /* #B8935A */
+
+    /* shadcn semantic mapping */
+    --card: 36 22% 95%;
+    --card-foreground: 36 14% 5%;
+    --popover: 36 22% 95%;
+    --popover-foreground: 36 14% 5%;
+    --primary: 36 14% 5%;
+    --primary-foreground: 36 22% 95%;
+    --secondary: 40 14% 91%;
+    --secondary-foreground: 36 14% 5%;
+    --muted: 40 14% 91%;
+    --muted-foreground: 38 6% 53%;
+    --accent: 36 14% 5%;
+    --accent-foreground: 36 22% 95%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 36 22% 95%;
+    --border: 36 13% 83%;
+    --input: 36 13% 83%;
+    --ring: 36 14% 5%;
     --radius: 0rem;
 
-    /* Gallery surfaces */
-    --hall: 0 0% 7%;
-    --hall-foreground: 0 0% 96%;
-    --plinth: 0 0% 12%;
-    --rule: 0 0% 85%;
-    --hairline: 0 0% 80%;
+    /* Legacy gallery tokens (kept) */
+    --hall: 36 14% 5%;
+    --hall-foreground: 36 22% 95%;
+    --plinth: 36 14% 12%;
+    --rule: 36 13% 83%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 0 0% 5%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 5%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 0 0% 83%;
-
-    --hall: 0 0% 4%;
-    --hall-foreground: 0 0% 98%;
-    --plinth: 0 0% 10%;
-    --rule: 0 0% 22%;
-    --hairline: 0 0% 18%;
+    --sidebar-background: 36 22% 95%;
+    --sidebar-foreground: 42 7% 21%;
+    --sidebar-primary: 36 14% 5%;
+    --sidebar-primary-foreground: 36 22% 95%;
+    --sidebar-accent: 40 14% 91%;
+    --sidebar-accent-foreground: 36 14% 5%;
+    --sidebar-border: 36 13% 83%;
+    --sidebar-ring: 36 14% 5%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
+  * { @apply border-border; border-radius: 0 !important; }
+  html { scroll-behavior: smooth; }
   body {
-    @apply bg-background text-foreground antialiased font-sans;
+    @apply bg-background antialiased;
+    font-family: "Jost", system-ui, sans-serif;
+    font-weight: 300;
+    color: hsl(var(--body));
+    line-height: 1.75;
+    font-size: 16px;
   }
-
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 300;
+    color: hsl(var(--ink));
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  ::selection { background: hsl(var(--ink)); color: hsl(var(--background)); }
 }
 
 @layer components {
-  .project-card {
-    @apply block overflow-hidden;
-  }
+  /* Type scale (Lioré) */
+  .display-hero { font-family: "Cormorant Garamond", serif; font-weight: 300; font-size: clamp(56px, 8vw, 120px); line-height: 1.02; letter-spacing: -0.02em; }
+  .display-section { font-family: "Cormorant Garamond", serif; font-weight: 300; font-style: italic; font-size: clamp(36px, 5vw, 72px); line-height: 1.08; }
+  .display-card { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: clamp(20px, 2.5vw, 32px); line-height: 1.15; }
+  .display-serif { font-family: "Cormorant Garamond", serif; font-weight: 300; }
+  .ui-text { font-family: "Jost", sans-serif; font-weight: 300; }
 
-  .project-card img {
-    @apply transition-transform duration-700 ease-out;
-  }
-
-  .project-card:hover img {
-    @apply scale-105;
-  }
-
-  /* Gallery primitives */
   .eyebrow {
-    @apply text-[10px] uppercase tracking-[0.28em] text-muted-foreground;
-  }
-  .display-serif {
-    @apply font-serif font-light tracking-tight;
-  }
-  .rule-h {
-    @apply h-px w-full bg-hairline;
-  }
-  .museum-btn {
-    @apply inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.24em] border border-foreground bg-foreground text-background hover:bg-background hover:text-foreground transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed;
-  }
-  .museum-btn-ghost {
-    @apply inline-flex items-center justify-center px-8 py-4 text-xs uppercase tracking-[0.24em] border border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-colors duration-300;
-  }
-  .hall-frame {
-    @apply relative bg-hall;
-  }
-  .fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-    opacity: 0;
+    display: inline-block;
+    font-family: "Jost", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-ink));
+    border-left: 2px solid hsl(var(--gold));
+    padding-left: 12px;
+    line-height: 1.4;
   }
 
+  .nav-link {
+    font-family: "Jost", sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: hsl(var(--ink));
+    transition: opacity 250ms ease;
+  }
+  .nav-link:hover { opacity: 0.55; }
+  .nav-link.active { opacity: 1; border-bottom: 1px solid hsl(var(--gold)); padding-bottom: 2px; }
+
+  .hairline { height: 1px; width: 100%; background: hsl(var(--hairline)); border: 0; }
+
+  /* Buttons */
+  .btn-primary {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 36px;
+    font-family: "Jost", sans-serif; font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    background: hsl(var(--ink)); color: hsl(var(--background));
+    border: 1px solid hsl(var(--ink));
+    overflow: hidden;
+    transition: background 300ms ease, color 300ms ease;
+  }
+  .btn-primary:hover { background: hsl(36 14% 12%); }
+  .btn-primary::after {
+    content: ""; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, hsla(0,0%,100%,0.18), transparent);
+    transition: left 700ms ease;
+  }
+  .btn-primary:hover::after { left: 100%; }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 36px;
+    font-family: "Jost", sans-serif; font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    background: transparent; color: hsl(var(--ink));
+    border: 1px solid hsl(var(--ink));
+    transition: background 300ms ease, color 300ms ease;
+  }
+  .btn-ghost:hover { background: hsl(var(--ink)); color: hsl(var(--background)); }
+
+  /* Legacy aliases preserved for existing pages */
+  .museum-btn { @apply btn-primary; }
+  .museum-btn-ghost { @apply btn-ghost; }
+  .museum-btn.w-full, .museum-btn-ghost.w-full { width: 100%; }
+  .rule-h { height: 1px; width: 100%; background: hsl(var(--hairline)); }
+
+  /* Project card */
+  .project-card { display: block; overflow: hidden; }
+  .project-card img { transition: transform 500ms ease-out; }
+  .project-card:hover img { transform: scale(1.04); }
+
+  .hall-frame { position: relative; background: hsl(var(--hall)); }
+
+  /* Container */
+  .liore-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  @media (min-width: 768px) { .liore-container { padding: 0 48px; } }
+  .section-y { padding-top: 64px; padding-bottom: 64px; }
+  @media (min-width: 768px) { .section-y { padding-top: 120px; padding-bottom: 120px; } }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
   .fade-in-up-delay-1 { animation-delay: 0.1s; }
   .fade-in-up-delay-2 { animation-delay: 0.2s; }
   .fade-in-up-delay-3 { animation-delay: 0.3s; }
-
-  .page-transition {
-    animation: pageSlideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  }
+  .page-transition { animation: pageSlideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
 }
 
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes pageSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+/* Custom cursor */
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+  border-radius: 9999px; mix-blend-mode: difference;
+  transition: transform 120ms ease-out, width 250ms ease, height 250ms ease, opacity 250ms;
 }
+.cursor-dot { width: 6px; height: 6px; background: hsl(0 0% 100%); transform: translate(-50%, -50%); }
+.cursor-ring { width: 28px; height: 28px; border: 1px solid hsl(0 0% 100%); transform: translate(-50%, -50%); opacity: .6; }
+.cursor-ring.is-hover { width: 56px; height: 56px; opacity: 1; }
+@media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--muted-ink) / 0.3); }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-ink) / 0.5); }
 
-::-webkit-scrollbar-track {
-  background: hsl(var(--background));
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
-}
-/* Content protection — disable text selection, image drag, and image saving cues */
-body {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-
-input, textarea, [contenteditable="true"] {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  -ms-user-select: text;
-  user-select: text;
-}
-
-img, video {
-  -webkit-user-drag: none;
-  -khtml-user-drag: none;
-  -moz-user-drag: none;
-  -o-user-drag: none;
-  user-drag: none;
-  pointer-events: none;
-}
-
-a img, button img {
-  pointer-events: auto;
-}
+/* Content protection */
+body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable="true"] { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
+img, video { -webkit-user-drag: none; -khtml-user-drag: none; -moz-user-drag: none; -o-user-drag: none; user-drag: none; pointer-events: none; }
+a img, button img { pointer-events: auto; }

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
-import FloatingNav from "@/components/FloatingNav";
+import Footer from "@/components/Footer";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import { Mail, MapPin, Linkedin } from "lucide-react";
 
@@ -162,7 +162,7 @@ const About = () => {
           </div>
         </section>
       </main>
-      <FloatingNav />
+      <Footer />
     </>
   );
 };
