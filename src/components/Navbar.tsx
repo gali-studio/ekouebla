@@ -20,10 +20,9 @@ const Navbar = () => {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 60);
-      if (Math.abs(y - last) < 6) return;
-      if (y > 80 && y > last) setHidden(true);
-      else setHidden(false);
+      setScrolled(y > 80);
+      if (y > 100 && y > last) setHidden(true);
+      else if (y < last) setHidden(false);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -51,8 +50,8 @@ const Navbar = () => {
         }`}
         style={{
           backgroundColor: scrolled ? "rgba(245,242,238,0.95)" : "transparent",
-          backdropFilter: scrolled ? "blur(12px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
+          backdropFilter: scrolled ? "blur(16px)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
           borderBottom: scrolled ? "1px solid hsl(var(--hairline))" : "1px solid transparent",
           transitionProperty: "all",
         }}

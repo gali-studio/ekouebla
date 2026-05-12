@@ -48,9 +48,9 @@ const Work = () => {
           </div>
         </section>
 
-        {/* Filter pills */}
+        {/* Filter pills + counter */}
         <section className="pb-12">
-          <div className="liore-container">
+          <div className="liore-container flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-3">
               {FILTERS.map((f) => (
                 <button
@@ -63,6 +63,17 @@ const Work = () => {
                 </button>
               ))}
             </div>
+            <p
+              className="ui-text"
+              style={{
+                fontSize: 11, fontWeight: 300,
+                color: "hsl(var(--muted-ink))",
+                letterSpacing: "0.04em",
+              }}
+              aria-live="polite"
+            >
+              {filtered.length} œuvres — {filtered.filter((w) => w.status === "available").length} disponibles
+            </p>
           </div>
         </section>
 
