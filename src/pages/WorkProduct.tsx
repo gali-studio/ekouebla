@@ -98,7 +98,7 @@ const WorkProduct = () => {
                 className="ui-text uppercase"
                 style={{ fontSize: 9, letterSpacing: "0.3em", color: "hsl(var(--muted-ink))" }}
               >
-                Gauthier Ékouébla — {work.year}
+                Gauthier Ekoue-Bla — {work.year}
               </p>
               <p className="font-serif italic mt-1" style={{ fontSize: 18, fontWeight: 300, color: "hsl(var(--ink))" }}>
                 {work.title}
@@ -138,7 +138,7 @@ const WorkProduct = () => {
                 className="font-serif italic mt-3"
                 style={{ fontSize: 18, fontWeight: 300, color: "rgba(255,255,255,0.55)" }}
               >
-                Gauthier Ékouébla — {work.year}
+                Gauthier Ekoue-Bla — {work.year}
               </p>
             </div>
 

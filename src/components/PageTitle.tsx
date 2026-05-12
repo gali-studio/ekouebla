@@ -3,13 +3,13 @@ import { useLocation } from "react-router-dom";
 
 const titles: Record<string, string> = {
   "/": "Gauthier Ekoue-Bla — Designer & Artist, Abidjan",
-  "/work": "Travaux & Œuvres — Gauthier Ékouébla",
+  "/work": "Travaux & Œuvres — Gauthier Ekoue-Bla",
   "/about": "À propos — Gauthier Ekoue-Bla",
   "/services": "Services — Gauthier Ekoue-Bla",
   "/contact": "Contact — Gauthier Ekoue-Bla",
-  "/gallery": "Galerie — Gauthier Ékouébla",
-  "/collections": "Collections — Gauthier Ékouébla",
-  "/expositions": "Expositions — Gauthier Ékouébla",
+  "/gallery": "Galerie — Gauthier Ekoue-Bla",
+  "/collections": "Collections — Gauthier Ekoue-Bla",
+  "/expositions": "Expositions — Gauthier Ekoue-Bla",
 };
 
 const PageTitle = () => {
@@ -17,7 +17,7 @@ const PageTitle = () => {
   useEffect(() => {
     const base = titles[pathname];
     if (base) document.title = base;
-    else if (pathname.startsWith("/work/")) document.title = "Œuvre — Gauthier Ékouébla";
+    else if (pathname.startsWith("/work/")) document.title = "Œuvre — Gauthier Ekoue-Bla";
     else document.title = "Gauthier Ekoue-Bla";
   }, [pathname]);
   return null;
