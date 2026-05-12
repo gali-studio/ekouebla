@@ -23,7 +23,14 @@ export default {
       },
       fontFamily: {
         serif: ["Cormorant Garamond", "Georgia", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Jost", "system-ui", "sans-serif"],
+        display: ["Cormorant Garamond", "Georgia", "serif"],
+      },
+      colors: {
+        ink: "hsl(var(--ink))",
+        body: "hsl(var(--body))",
+        gold: "hsl(var(--gold))",
+        surface: "hsl(var(--surface))",
       },
       fontSize: {
         "display": ["clamp(3rem, 8vw, 7rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
