@@ -1,166 +1,211 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollRevealText from "@/components/ScrollRevealText";
-import { Mail, MapPin, Linkedin } from "lucide-react";
+import CanvasArtwork from "@/components/CanvasArtwork";
+import Marquee from "@/components/Marquee";
+import ScrollReveal from "@/components/ScrollReveal";
+
+const stats = [
+  { n: "10+ ans", l: "d'expérience" },
+  { n: "80+", l: "projets livrés" },
+  { n: "30+", l: "clients actifs" },
+  { n: "3", l: "continents" },
+];
+
+const milestones = [
+  { y: "2011", t: "Baccalauréat Philosophie & Lettres" },
+  { y: "2013", t: "Diplôme de Technicien en Communication des Entreprises" },
+  { y: "2014", t: "Licence Management International" },
+  { y: "2023", t: "Fondation de Gali Studio" },
+  { y: "2026", t: "Fondation de CloutDealer" },
+];
+
+const clients = [
+  "Gali Studio", "JCDecaux", "Jumia Group", "Présidence du Togo",
+  "Panoramique Créative", "WebAlliance", "Point'Com", "Togo Telecom",
+  "Radio KNTB", "TV RTDS",
+];
 
 const About = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash === "#contact") {
-      const element = document.getElementById("contact");
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-      }
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [location]);
-
-  const clients: { name: string; location: string; year: string; url?: string }[] = [
-    { name: "Gali Studio", location: "Côte d'Ivoire", year: "2022", url: "https://galistudioci.com/" },
-    { name: "JCDecaux", location: "Afrique de l'Ouest & Centrale", year: "2019", url: "https://www.jcdecauxafrica.com/" },
-    { name: "Jumia Group", location: "Afrique de l'Ouest", year: "2018", url: "https://group.jumia.com/" },
-    { name: "Présidence de la République du Togo", location: "", year: "2017", url: "https://presidence.gouv.tg/" },
-    { name: "Agence Panoramique Créative", location: "Togo", year: "2016", url: "https://web.facebook.com/PanoramiqueCrea" },
-    { name: "Agence WebAlliance", location: "Togo", year: "2015" },
-    { name: "Agence Point'Com", location: "Bénin", year: "2015", url: "https://web.facebook.com/AgencePointCom229" },
-    { name: "Radio KNTB", location: "Togo", year: "2014" },
-    { name: "TV RTDS", location: "Togo", year: "2014" },
-    { name: "Togo Telecom", location: "Togo", year: "2013", url: "https://yas.tg/" },
-  ];
-
-  const services = [
-    "Direction Artistique",
-    "Gestion de projet",
-    "Stratégie de marque",
-    "Design Graphique & Édition",
-    "Publicité & OOH/DOOH",
-    "Design UX/UI",
-    "Design d'impression",
-    "Photographie",
-  ];
-
-  const recognition = [
-    { award: "Association Acteurs Du Numérique", year: "2017" },
-    { award: "BlogCamp228", year: "2015" },
-  ];
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <>
-      <main className="min-h-screen bg-background page-transition">
-        <Navbar />
-        
-        {/* Hero Bio Section */}
-        <section className="min-h-[60vh] max-h-[70vh] flex flex-col justify-center px-6 pt-24 pb-8">
-          <div className="max-w-[95%]">
-            <p className="eyebrow mb-6">À propos · Persona</p>
-            <ScrollRevealText 
-              text="Créatif & Stratège de marque basé à Abidjan."
-              className="display-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.05]"
-            />
+      <Navbar />
+      <main className="bg-background page-transition">
+        {/* HERO */}
+        <section className="pt-40 pb-24">
+          <div className="liore-container grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
+            <div className="md:col-span-5">
+              <div className="relative md:-mt-4 md:-ml-6">
+                <div style={{ width: "100%", maxWidth: 500, aspectRatio: "5 / 6" }}>
+                  <CanvasArtwork
+                    palette={["#1a0f07", "#c48050", "#f5edd8"]}
+                    seed={42}
+                    width={500}
+                    height={600}
+                    alt="Gauthier Ekoue-Bla portrait"
+                  />
+                </div>
+                <p
+                  className="mt-3"
+                  style={{
+                    fontFamily: "Jost, sans-serif", fontSize: 10,
+                    color: "hsl(var(--muted-ink))", letterSpacing: "0.18em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Gauthier Ekoue-Bla, 2024
+                </p>
+              </div>
+            </div>
+
+            <div className="md:col-span-7">
+              <p className="eyebrow mb-8">À propos</p>
+              <h1
+                className="font-serif italic"
+                style={{
+                  fontWeight: 300,
+                  fontSize: "clamp(40px, 6vw, 64px)",
+                  lineHeight: 1.05,
+                  letterSpacing: "-0.01em",
+                }}
+              >
+                L'art comme stratégie.
+              </h1>
+
+              <div className="mt-10 space-y-6 max-w-xl">
+                <p style={{ fontSize: 16, fontWeight: 300, lineHeight: 1.8, color: "hsl(var(--body))" }}>
+                  Gauthier Ekoue-Bla est designer, artiste et directeur créatif basé
+                  à Abidjan, Cocody. Il opère à l'intersection de la création
+                  artistique et de la stratégie de marque.
+                </p>
+                <p style={{ fontSize: 16, fontWeight: 300, lineHeight: 1.8, color: "hsl(var(--body))" }}>
+                  Son travail interroge les identités africaines contemporaines à
+                  travers la peinture, le design graphique et la communication
+                  visuelle. Chaque projet est conçu pour créer du sens et marquer
+                  les esprits.
+                </p>
+              </div>
+
+              <p
+                className="font-serif italic mt-10"
+                style={{ fontSize: 28, color: "hsl(var(--gold))", fontWeight: 300 }}
+              >
+                G. Ékouébla
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* Bottom Info Section */}
-        <section className="px-6 pb-32" id="contact">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 fade-in-up">
-            {/* Experience */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Expérience
-              </h3>
-              <ul className="space-y-1">
-                {clients.map((client) => (
-                  <li key={client.name + client.year} className="text-sm flex justify-between gap-4">
-                    <span>
-                      {client.url ? (
-                        <a
-                          href={client.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-bold hover:opacity-70 transition-opacity"
-                        >
-                          {client.name}
-                        </a>
-                      ) : (
-                        <span className="font-bold">{client.name}</span>
-                      )}
-                      {client.location && (
-                        <span className="text-muted-foreground"> ({client.location})</span>
-                      )}
-                    </span>
-                    <span className="text-muted-foreground">{client.year}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Expertise */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Expertise
-              </h3>
-              <ul className="space-y-1">
-                {services.map((service) => (
-                  <li key={service} className="text-sm">
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Social */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Social
-              </h3>
-              <ul className="space-y-1">
-                {recognition.map((item) => (
-                  <li key={item.award} className="text-sm flex justify-between gap-4">
-                    <span>{item.award}</span>
-                    <span className="text-muted-foreground">{item.year}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Ping */}
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 border-b border-border pb-2">
-                Ping
-              </h3>
-              <div className="space-y-2">
-                <a
-                  href="mailto:gauthier@ekouebla.com"
-                  className="text-sm hover:opacity-70 transition-opacity flex items-center gap-2"
+        {/* STATS */}
+        <section style={{ background: "hsl(var(--surface))" }} className="border-y border-hairline">
+          <div className="liore-container">
+            <div className="grid grid-cols-2 md:grid-cols-4">
+              {stats.map((s, i) => (
+                <div
+                  key={s.l}
+                  className="py-12 md:py-16 text-center"
+                  style={{
+                    borderRight:
+                      i < stats.length - 1 ? "1px solid hsl(var(--hairline))" : "none",
+                  }}
                 >
-                  <Mail size={14} />
-                  gauthier@ekouebla.com
-                </a>
-                <p className="text-sm flex items-center gap-2 text-muted-foreground">
-                  <MapPin size={14} />
-                  Abidjan, Côte d'Ivoire
-                </p>
-                <div className="flex gap-2 pt-3">
-                  <a
-                    href="https://www.linkedin.com/in/gauthierekouebla/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 border border-border rounded-full hover:bg-foreground hover:text-background transition-all duration-300"
-                    aria-label="LinkedIn"
+                  <p
+                    className="font-serif"
+                    style={{
+                      fontWeight: 300,
+                      fontSize: "clamp(48px, 6vw, 72px)",
+                      color: "hsl(var(--ink))",
+                      lineHeight: 1,
+                    }}
                   >
-                    <Linkedin size={14} />
-                  </a>
+                    {s.n}
+                  </p>
+                  <p
+                    className="mt-3"
+                    style={{
+                      fontFamily: "Jost, sans-serif", fontSize: 11, fontWeight: 300,
+                      letterSpacing: "0.18em", textTransform: "uppercase",
+                      color: "hsl(var(--muted-ink))",
+                    }}
+                  >
+                    {s.l}
+                  </p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PHILOSOPHY */}
+        <section className="section-y">
+          <div className="liore-container grid grid-cols-1 md:grid-cols-12 gap-10">
+            <div className="md:col-span-2">
+              <p className="eyebrow">Philosophie</p>
+            </div>
+            <ScrollReveal className="md:col-span-8">
+              <blockquote
+                className="font-serif italic text-center"
+                style={{
+                  fontWeight: 300,
+                  fontSize: "clamp(32px, 4vw, 52px)",
+                  lineHeight: 1.2,
+                  color: "hsl(var(--ink))",
+                }}
+              >
+                Créer c'est choisir.<br />
+                Chaque trait, chaque couleur,<br />
+                chaque mot porte une intention.
+              </blockquote>
+            </ScrollReveal>
+            <div className="md:col-span-2 flex md:justify-end items-end">
+              <p className="font-serif" style={{ fontSize: 14, color: "hsl(var(--muted-ink))" }}>
+                — Gauthier Ekoue-Bla
+              </p>
+            </div>
+          </div>
+
+          {/* Timeline */}
+          <div className="liore-container mt-24">
+            <div className="relative">
+              <div
+                aria-hidden
+                className="hidden md:block absolute left-0 right-0 top-6"
+                style={{ height: 1, background: "hsl(var(--hairline))" }}
+              />
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
+                {milestones.map((m) => (
+                  <div key={m.y} className="relative">
+                    <div
+                      aria-hidden
+                      className="hidden md:block absolute -top-[2px] left-0"
+                      style={{ width: 5, height: 5, background: "hsl(var(--gold))" }}
+                    />
+                    <p
+                      className="font-serif"
+                      style={{ fontSize: 28, fontWeight: 300, color: "hsl(var(--ink))", marginTop: 24 }}
+                    >
+                      {m.y}
+                    </p>
+                    <p
+                      className="mt-2"
+                      style={{
+                        fontFamily: "Jost, sans-serif", fontSize: 12, fontWeight: 300,
+                        color: "hsl(var(--body))", lineHeight: 1.6,
+                      }}
+                    >
+                      {m.t}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
+
+        {/* CLIENTS MARQUEE */}
+        <Marquee items={clients} />
       </main>
       <Footer />
     </>
