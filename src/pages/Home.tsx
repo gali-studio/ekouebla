@@ -2,17 +2,10 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
-import CanvasArtwork from "@/components/CanvasArtwork";
 import WorkCard from "@/components/WorkCard";
 import Marquee from "@/components/Marquee";
 import { loireWorks } from "@/data/loireWorks";
 import { projects, formatEUR } from "@/data/projects";
-
-const PALETTES = {
-  warm: ["#1a0f07", "#c48050", "#f5edd8"] as [string, string, string],
-  blue: ["#060c1a", "#2d6ccc", "#a8d0f8"] as [string, string, string],
-  gold: ["#0d0a04", "#c9a020", "#f8f0c0"] as [string, string, string],
-};
 
 const Home = () => {
   const featured = projects.slice(0, 3);
@@ -91,9 +84,11 @@ const Home = () => {
                   }}
                 >
                   <div className="relative w-full h-full overflow-hidden group" data-cursor="hover">
-                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
-                      <CanvasArtwork palette={PALETTES.warm} seed={11} alt="Étude — palette chaude" />
-                    </div>
+                    <img
+                      src={loireWorks[0].image}
+                      alt={loireWorks[0].title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
                   </div>
                 </div>
 
@@ -107,9 +102,11 @@ const Home = () => {
                   }}
                 >
                   <div className="relative w-full h-full overflow-hidden group" data-cursor="hover">
-                    <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
-                      <CanvasArtwork palette={PALETTES.blue} seed={29} alt="Étude — palette bleue" />
-                    </div>
+                    <img
+                      src={loireWorks[1].image}
+                      alt={loireWorks[1].title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
                   </div>
                 </div>
 
@@ -137,17 +134,21 @@ const Home = () => {
                   </span>
                 </div>
 
-                {/* Subtle accent canvas — gold palette mini */}
+                {/* Subtle accent — small image */}
                 <div
                   className="absolute left-[40%] top-[18%] w-[18%] hero-fade-up hidden sm:block"
                   style={{
                     aspectRatio: "3 / 4",
                     animationDelay: "950ms",
-                    opacity: 0.85,
+                    opacity: 0.9,
                   }}
                 >
                   <div className="w-full h-full overflow-hidden">
-                    <CanvasArtwork palette={PALETTES.gold} seed={47} alt="Étude — palette dorée" />
+                    <img
+                      src={loireWorks[2].image}
+                      alt={loireWorks[2].title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                 </div>
               </div>

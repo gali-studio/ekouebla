@@ -1,3 +1,12 @@
+import workFantasia from "@/assets/work-fantasia.jpg";
+import workKekeli from "@/assets/work-kekeli.jpg";
+import workAscension from "@/assets/work-ascension.png";
+import workMedi from "@/assets/work-medi.jpg";
+import workTar from "@/assets/work-tar.jpg";
+import workXes from "@/assets/work-xes.jpg";
+import workGnamienNkou from "@/assets/work-gnamien-nkou.jpg";
+import workWaves from "@/assets/work-waves.jpg";
+
 export type LoirePalette = "warm" | "blue" | "gold";
 
 export interface LoireWork {
@@ -15,6 +24,7 @@ export interface LoireWork {
   description: string;
   palette: LoirePalette;
   seed: number;
+  image: string;
 }
 
 export const loireWorks: LoireWork[] = [
@@ -34,6 +44,7 @@ export const loireWorks: LoireWork[] = [
       "Une lecture lente du littoral atlantique, où la mémoire des marées se dépose en couches superposées de pigment et de lumière.",
     palette: "warm",
     seed: 11,
+    image: workKekeli,
   },
   {
     slug: "abidjan-nuit-bleue",
@@ -51,6 +62,7 @@ export const loireWorks: LoireWork[] = [
       "Le bleu profond d'Abidjan après la pluie : néons, lagunes, silhouettes — une orchestration silencieuse de la ville à minuit.",
     palette: "blue",
     seed: 23,
+    image: workAscension,
   },
   {
     slug: "dignite-i",
@@ -68,6 +80,7 @@ export const loireWorks: LoireWork[] = [
       "Premier d'une série sur la verticalité humaine. L'or n'est pas ornement — il est posture, axe, refus de la courbure.",
     palette: "gold",
     seed: 47,
+    image: workTar,
   },
   {
     slug: "lagos-fragments",
@@ -85,6 +98,7 @@ export const loireWorks: LoireWork[] = [
       "Lagos comme un poème déchiré et recomposé : éclats d'enseignes, fragments de visages, vibration constante du marché.",
     palette: "warm",
     seed: 59,
+    image: workFantasia,
   },
   {
     slug: "portrait-du-possible",
@@ -102,6 +116,7 @@ export const loireWorks: LoireWork[] = [
       "Un visage en suspension, ni passé ni futur — l'instant exact où la possibilité devient forme.",
     palette: "blue",
     seed: 71,
+    image: workGnamienNkou,
   },
   {
     slug: "archipel",
@@ -119,6 +134,43 @@ export const loireWorks: LoireWork[] = [
       "Cartographie imaginaire d'îles intérieures — chaque tache d'encre est une terre que l'on n'atteindra jamais tout à fait.",
     palette: "gold",
     seed: 83,
+    image: workWaves,
+  },
+  {
+    slug: "medi",
+    title: "Medi",
+    category: "Peinture",
+    medium: "Acrylique sur toile",
+    year: "2019",
+    priceLabel: "€1 600",
+    priceEUR: 1600,
+    status: "available",
+    series: "Champs Chromatiques",
+    dimensions: "100 × 100 cm",
+    edition: "Pièce unique",
+    description:
+      "Étude de tension entre champs colorés. Rouge, vert et orange orchestrés autour d'un point central — un dialogue sur l'équilibre chromatique.",
+    palette: "warm",
+    seed: 97,
+    image: workMedi,
+  },
+  {
+    slug: "xes",
+    title: "XES",
+    category: "Édition",
+    medium: "Impression pigmentaire — papier FineArt",
+    year: "2024",
+    priceLabel: "€850",
+    priceEUR: 850,
+    status: "available",
+    series: "Signes",
+    dimensions: "70 × 100 cm",
+    edition: "1/5",
+    description:
+      "Exploration du symbole comme langage. Deux cercles, une barre, un point — la géométrie comme syntaxe première de l'identité.",
+    palette: "blue",
+    seed: 109,
+    image: workXes,
   },
 ];
 

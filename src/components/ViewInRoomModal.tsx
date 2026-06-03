@@ -1,13 +1,6 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
-import CanvasArtwork from "@/components/CanvasArtwork";
-import type { LoireWork, LoirePalette } from "@/data/loireWorks";
-
-const PALETTES: Record<LoirePalette, [string, string, string]> = {
-  warm: ["#1a0f07", "#c48050", "#f5edd8"],
-  blue: ["#060c1a", "#2d6ccc", "#a8d0f8"],
-  gold: ["#0d0a04", "#c9a020", "#f8f0c0"],
-};
+import type { LoireWork } from "@/data/loireWorks";
 
 interface Props {
   open: boolean;
@@ -74,7 +67,7 @@ const ViewInRoomModal = ({ open, onClose, work }: Props) => {
             padding: "10px",
           }}
         >
-          <CanvasArtwork palette={PALETTES[work.palette]} seed={work.seed} alt={work.title} />
+          <img src={work.image} alt={work.title} className="w-full h-full object-cover" />
         </div>
         {/* Scale reference — silhouette of a person */}
         <div
