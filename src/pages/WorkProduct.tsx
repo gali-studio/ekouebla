@@ -3,16 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Eye, Share2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CanvasArtwork from "@/components/CanvasArtwork";
 import ViewInRoomModal from "@/components/ViewInRoomModal";
 import ShareModal from "@/components/ShareModal";
-import { getLoireWork, loireWorks, type LoirePalette } from "@/data/loireWorks";
-
-const PALETTES: Record<LoirePalette, [string, string, string]> = {
-  warm: ["#1a0f07", "#c48050", "#f5edd8"],
-  blue: ["#060c1a", "#2d6ccc", "#a8d0f8"],
-  gold: ["#0d0a04", "#c9a020", "#f8f0c0"],
-};
+import { getLoireWork, loireWorks } from "@/data/loireWorks";
 
 const WorkProduct = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -86,7 +79,7 @@ const WorkProduct = () => {
                   "0 50px 90px -30px rgba(15,14,12,0.35), 0 0 0 1px hsl(var(--hairline))",
               }}
             >
-              <CanvasArtwork palette={PALETTES[work.palette]} seed={work.seed} alt={work.title} />
+              <img src={work.image} alt={work.title} className="w-full h-full object-cover" />
             </div>
 
             {/* Plate caption under artwork */}
