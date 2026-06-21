@@ -34,17 +34,11 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") {
     return new Response("Method not allowed", { status: 405 });
   }
-  const rawEnv = new URL(req.url).searchParams.get("env");
-  if (rawEnv !== "sandbox" && rawEnv !== "live") {
-    return new Response(JSON.stringify({ received: true, ignored: "invalid env" }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  const env: StripeEnv = rawEnv;
 
   try {
-    const event = await verifyWebhook(req, env);
+    // Environment is determined by which configured webhook secret verifies
+    // the signature — never trusted from the URL or the client.
+    const { event, env } = await verifyWebhook(req);
 
     switch (event.type) {
       case "checkout.session.completed":
