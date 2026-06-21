@@ -1,5 +1,5 @@
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from "@stripe/react-stripe-js";
-import { getStripe, getStripeEnvironment } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { supabase } from "@/integrations/supabase/client";
 
 interface StripeEmbeddedCheckoutProps {
@@ -26,7 +26,7 @@ export function StripeEmbeddedCheckout({
         quantity,
         customerEmail,
         returnUrl: finalReturnUrl,
-        environment: getStripeEnvironment(),
+        // Environment is resolved server-side from configured secrets.
       },
     });
     if (error || !data?.clientSecret) {
