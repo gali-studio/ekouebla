@@ -97,7 +97,7 @@
 @layer components {
   /* Type scale (Lioré) */
   .display-hero { font-family: "Poppins", sans-serif; font-weight: 300; font-size: clamp(56px, 8vw, 120px); line-height: 1.02; letter-spacing: -0.02em; }
-  .display-section { font-family: "Poppins", sans-serif; font-weight: 300; font-style: italic; font-size: clamp(36px, 5vw, 72px); line-height: 1.08; }
+  .display-section { font-family: "Poppins", sans-serif; font-weight: 300; font-size: clamp(36px, 5vw, 72px); line-height: 1.08; }
   .display-card { font-family: "Poppins", sans-serif; font-weight: 400; font-size: clamp(20px, 2.5vw, 32px); line-height: 1.15; }
   .display-serif { font-family: "Poppins", sans-serif; font-weight: 300; }
   .ui-text { font-family: "Poppins", sans-serif; font-weight: 300; }

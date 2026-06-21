@@ -48,7 +48,7 @@ const Footer = () => {
               GAUTHIER EKOUE-BLA
             </p>
             <p
-              className="font-serif italic mt-5"
+              className="font-serif mt-5"
               style={{ fontSize: 16, color: "rgba(245,242,238,0.5)" }}
             >
               Créer du sens. Marquer les esprits.

@@ -30,7 +30,7 @@ const Work = () => {
           <div className="liore-container">
             <p className="eyebrow mb-8">Galerie</p>
             <h1
-              className="font-serif italic"
+              className="font-serif"
               style={{
                 fontWeight: 300,
                 fontSize: "clamp(48px, 8vw, 80px)",

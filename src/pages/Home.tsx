@@ -37,7 +37,7 @@ const Home = () => {
                     Créer du sens.
                   </span>
                   <span
-                    className="block hero-reveal font-serif italic"
+                    className="block hero-reveal font-serif"
                     style={{
                       fontWeight: 300,
                       fontSize: "clamp(72px, 9vw, 130px)",
@@ -87,7 +87,7 @@ const Home = () => {
                     <img
                       src={loireWorks[0].image}
                       alt={loireWorks[0].title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
@@ -105,7 +105,7 @@ const Home = () => {
                     <img
                       src={loireWorks[1].image}
                       alt={loireWorks[1].title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
@@ -122,7 +122,7 @@ const Home = () => {
                   }}
                 >
                   <span
-                    className="font-serif italic whitespace-nowrap"
+                    className="font-serif whitespace-nowrap"
                     style={{
                       fontSize: "14px",
                       fontWeight: 400,
@@ -147,7 +147,7 @@ const Home = () => {
                     <img
                       src={loireWorks[2].image}
                       alt={loireWorks[2].title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                 </div>
@@ -290,7 +290,7 @@ const Home = () => {
           <div className="liore-container text-center">
             <p className="eyebrow mb-10">Travaillons ensemble</p>
             <ScrollReveal>
-              <h2 className="display-hero mb-12">Une idée<br /><span className="italic">à faire exister ?</span></h2>
+              <h2 className="display-hero mb-12">Une idée<br /><span>à faire exister ?</span></h2>
               <Link to="/contact" className="btn-primary">Démarrer un projet</Link>
             </ScrollReveal>
           </div>

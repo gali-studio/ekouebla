@@ -49,7 +49,7 @@ const Expositions = () => {
             <h1 className="display-serif text-5xl md:text-7xl leading-[0.95]">
               Expositions
             </h1>
-            <p className="font-serif italic text-muted-foreground text-lg mt-4 max-w-2xl">
+            <p className="font-serif text-muted-foreground text-lg mt-4 max-w-2xl">
               Présentations passées et à venir. Pour toute demande de prêt, presse
               ou commissariat, écrivez-moi directement.
             </p>
@@ -72,7 +72,7 @@ const Expositions = () => {
                   <p className="text-sm text-foreground/80">{s.venue}</p>
                   <p className="text-sm text-muted-foreground">{s.city}</p>
                   {s.note && (
-                    <p className="text-sm text-muted-foreground mt-3 max-w-xl leading-relaxed font-serif italic">
+                    <p className="text-sm text-muted-foreground mt-3 max-w-xl leading-relaxed font-serif">
                       {s.note}
                     </p>
                   )}

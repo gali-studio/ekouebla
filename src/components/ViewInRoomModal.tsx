@@ -67,7 +67,7 @@ const ViewInRoomModal = ({ open, onClose, work }: Props) => {
             padding: "10px",
           }}
         >
-          <img src={work.image} alt={work.title} className="w-full h-full object-cover" />
+          <img src={work.image} alt={work.title} className="w-full h-full object-contain" />
         </div>
         {/* Scale reference — silhouette of a person */}
         <div
