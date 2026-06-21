@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CanvasArtwork from "@/components/CanvasArtwork";
 import Marquee from "@/components/Marquee";
 import ScrollReveal from "@/components/ScrollReveal";
+import portraitAsset from "@/assets/gauthier-portrait.png.asset.json";
+
 
 const stats = [
   { n: "10+ ans", l: "d'expérience" },
@@ -38,15 +39,18 @@ const About = () => {
           <div className="liore-container grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
             <div className="md:col-span-5">
               <div className="relative md:-mt-4 md:-ml-6">
-                <div style={{ width: "100%", maxWidth: 500, aspectRatio: "5 / 6" }}>
-                  <CanvasArtwork
-                    palette={["#1a0f07", "#c48050", "#f5edd8"]}
-                    seed={42}
-                    width={500}
-                    height={600}
+                <div style={{ width: "100%", maxWidth: 500, aspectRatio: "1 / 1" }}>
+                  <img
+                    src={portraitAsset.url}
                     alt="Gauthier Ekoue-Bla portrait"
+                    width={500}
+                    height={500}
+                    loading="eager"
+                    decoding="async"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                   />
                 </div>
+
                 <p
                   className="mt-3"
                   style={{

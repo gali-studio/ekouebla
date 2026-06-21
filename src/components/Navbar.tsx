@@ -5,9 +5,9 @@ import { Menu, X } from "lucide-react";
 const items = [
   { name: "Travaux", path: "/work" },
   { name: "À propos", path: "/about" },
-  { name: "Services", path: "/services" },
   { name: "Contact", path: "/contact" },
 ];
+
 
 const Navbar = () => {
   const { pathname } = useLocation();

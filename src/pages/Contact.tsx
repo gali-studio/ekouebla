@@ -117,10 +117,10 @@ const Contact = () => {
                 <p style={labelStyle} className="mb-3">Réseaux</p>
                 <div className="flex flex-wrap gap-6">
                   {[
-                    { l: "Instagram", h: "https://instagram.com/" },
-                    { l: "LinkedIn", h: "https://www.linkedin.com/in/gauthierekouebla/" },
+                    { l: "LinkedIn", h: "https://www.linkedin.com/in/gauthierekouebla" },
                     { l: "Behance", h: "https://www.behance.net/" },
                   ].map((s) => (
+
                     <a
                       key={s.l}
                       href={s.h}
