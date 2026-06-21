@@ -15,21 +15,21 @@ const Home = () => {
       <Navbar />
       <main className="bg-background page-transition">
         {/* ═══ HERO ═══ */}
-        <section className="relative min-h-screen flex items-center pt-28 pb-24 overflow-hidden">
+        <section className="relative lg:min-h-screen flex items-center pt-28 pb-16 lg:pb-24 overflow-hidden">
           <div className="liore-container w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               {/* LEFT — text block (7/12) */}
               <div className="lg:col-span-7">
-                <p className="eyebrow mb-10 hero-fade-left" style={{ animationDelay: "0ms" }}>
+                <p className="eyebrow mb-8 lg:mb-10 hero-fade-left" style={{ animationDelay: "0ms" }}>
                   Designer & Artist — Abidjan, Côte d'Ivoire
                 </p>
 
-                <h1 style={{ lineHeight: 0.92, letterSpacing: "-0.02em" }}>
+                <h1 style={{ lineHeight: 0.95, letterSpacing: "-0.02em" }}>
                   <span
                     className="block hero-reveal font-serif"
                     style={{
                       fontWeight: 300,
-                      fontSize: "clamp(72px, 9vw, 130px)",
+                      fontSize: "clamp(44px, 11vw, 130px)",
                       color: "hsl(var(--ink))",
                       animationDelay: "200ms",
                     }}
@@ -40,7 +40,7 @@ const Home = () => {
                     className="block hero-reveal font-serif"
                     style={{
                       fontWeight: 300,
-                      fontSize: "clamp(72px, 9vw, 130px)",
+                      fontSize: "clamp(44px, 11vw, 130px)",
                       color: "hsl(var(--gold))",
                       animationDelay: "400ms",
                     }}
@@ -50,9 +50,9 @@ const Home = () => {
                 </h1>
 
                 <p
-                  className="ui-text mt-10 hero-fade-up"
+                  className="ui-text mt-8 lg:mt-10 hero-fade-up"
                   style={{
-                    fontSize: "16px",
+                    fontSize: "15px",
                     lineHeight: 1.75,
                     color: "hsl(var(--body))",
                     maxWidth: "440px",
@@ -64,53 +64,58 @@ const Home = () => {
                 </p>
 
                 <div
-                  className="mt-12 flex flex-wrap items-center hero-fade-up"
-                  style={{ gap: "16px", animationDelay: "900ms" }}
+                  className="mt-10 lg:mt-12 flex flex-wrap items-center hero-fade-up"
+                  style={{ gap: "12px", animationDelay: "900ms" }}
                 >
                   <Link to="/work" className="btn-primary">Voir les travaux</Link>
                   <Link to="/contact" className="btn-ghost">Prendre contact</Link>
                 </div>
               </div>
 
-              {/* RIGHT — staggered artwork composition (5/12) */}
-              <div className="lg:col-span-5 relative h-[520px] sm:h-[600px] lg:h-[640px]">
-                {/* Large image — top right, translated DOWN */}
+              {/* RIGHT — single image on mobile, staggered composition on desktop */}
+              <div className="lg:hidden">
+                <div className="w-full aspect-[4/5] overflow-hidden hero-fade-up" style={{ animationDelay: "500ms" }}>
+                  <img
+                    src={loireWorks[0].image}
+                    alt={loireWorks[0].title}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+
+              <div className="hidden lg:block lg:col-span-5 relative lg:h-[640px]">
                 <div
                   className="absolute right-0 top-0 w-[62%] hero-fade-up"
-                  style={{
-                    aspectRatio: "4 / 5",
-                    transform: "translateY(60px)",
-                    animationDelay: "500ms",
-                  }}
+                  style={{ aspectRatio: "4 / 5", transform: "translateY(60px)", animationDelay: "500ms" }}
                 >
                   <div className="relative w-full h-full overflow-hidden group" data-cursor="hover">
                     <img
                       src={loireWorks[0].image}
                       alt={loireWorks[0].title}
+                      loading="eager"
+                      decoding="async"
                       className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
 
-                {/* Medium image — bottom left, translated UP */}
                 <div
                   className="absolute left-0 bottom-0 w-[52%] hero-fade-up"
-                  style={{
-                    aspectRatio: "1 / 1",
-                    transform: "translateY(-20px)",
-                    animationDelay: "750ms",
-                  }}
+                  style={{ aspectRatio: "1 / 1", transform: "translateY(-20px)", animationDelay: "750ms" }}
                 >
                   <div className="relative w-full h-full overflow-hidden group" data-cursor="hover">
                     <img
                       src={loireWorks[1].image}
                       alt={loireWorks[1].title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
 
-                {/* Decorative rotated quote */}
                 <div
                   className="absolute hero-fade-up pointer-events-none"
                   style={{
@@ -123,30 +128,22 @@ const Home = () => {
                 >
                   <span
                     className="font-serif whitespace-nowrap"
-                    style={{
-                      fontSize: "14px",
-                      fontWeight: 400,
-                      letterSpacing: "0.04em",
-                      color: "hsl(var(--muted-ink))",
-                    }}
+                    style={{ fontSize: "14px", fontWeight: 400, letterSpacing: "0.04em", color: "hsl(var(--muted-ink))" }}
                   >
                     — l'art comme stratégie
                   </span>
                 </div>
 
-                {/* Subtle accent — small image */}
                 <div
-                  className="absolute left-[40%] top-[18%] w-[18%] hero-fade-up hidden sm:block"
-                  style={{
-                    aspectRatio: "3 / 4",
-                    animationDelay: "950ms",
-                    opacity: 0.9,
-                  }}
+                  className="absolute left-[40%] top-[18%] w-[18%] hero-fade-up"
+                  style={{ aspectRatio: "3 / 4", animationDelay: "950ms", opacity: 0.9 }}
                 >
                   <div className="w-full h-full overflow-hidden">
                     <img
                       src={loireWorks[2].image}
                       alt={loireWorks[2].title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -155,9 +152,9 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Scroll indicator */}
+          {/* Scroll indicator — desktop only */}
           <div
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 hero-fade-up"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-3 hero-fade-up"
             style={{ animationDelay: "1300ms" }}
           >
             <div
@@ -166,17 +163,13 @@ const Home = () => {
             />
             <span
               className="ui-text uppercase"
-              style={{
-                fontSize: "9px",
-                fontWeight: 400,
-                letterSpacing: "0.28em",
-                color: "hsl(var(--muted-ink))",
-              }}
+              style={{ fontSize: "9px", fontWeight: 400, letterSpacing: "0.28em", color: "hsl(var(--muted-ink))" }}
             >
               Scroll
             </span>
           </div>
         </section>
+
 
         <hr className="hairline" />
 
