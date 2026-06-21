@@ -79,7 +79,6 @@ const Footer = () => {
               {[
                 { name: "Travaux", to: "/work" },
                 { name: "À propos", to: "/about" },
-                { name: "Services", to: "/services" },
                 { name: "Contact", to: "/contact" },
                 { name: "Galerie", to: "/gallery" },
               ].map((l) => (
@@ -97,24 +96,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
-          <div className="col-span-6 md:col-span-3">
-            <p style={eyebrowDark}>Services</p>
-            <ul className="space-y-2">
-              {["Branding", "Digital", "Art", "Conseil"].map((s) => (
-                <li key={s}>
-                  <Link
-                    to="/services"
-                    style={linkStyle}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(245,242,238,0.5)")}
-                  >
-                    {s}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           {/* Suivre */}
           <div className="col-span-12 md:col-span-2">
