@@ -63,7 +63,7 @@ const About = () => {
             <div className="md:col-span-7">
               <p className="eyebrow mb-8">À propos</p>
               <h1
-                className="font-serif italic"
+                className="font-serif"
                 style={{
                   fontWeight: 300,
                   fontSize: "clamp(40px, 6vw, 64px)",
@@ -89,7 +89,7 @@ const About = () => {
               </div>
 
               <p
-                className="font-serif italic mt-10"
+                className="font-serif mt-10"
                 style={{ fontSize: 28, color: "hsl(var(--gold))", fontWeight: 300 }}
               >
                 Gauthier Ekoue-Bla
@@ -146,7 +146,7 @@ const About = () => {
             </div>
             <ScrollReveal className="md:col-span-8">
               <blockquote
-                className="font-serif italic text-center"
+                className="font-serif text-center"
                 style={{
                   fontWeight: 300,
                   fontSize: "clamp(32px, 4vw, 52px)",

@@ -77,7 +77,7 @@ const Contact = () => {
             <div className="md:col-span-5">
               <p className="eyebrow mb-8">Contact</p>
               <h1
-                className="font-serif italic"
+                className="font-serif"
                 style={{
                   fontWeight: 300,
                   fontSize: "clamp(40px, 6vw, 64px)",

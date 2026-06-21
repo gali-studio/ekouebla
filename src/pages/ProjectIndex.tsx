@@ -46,7 +46,7 @@ const ProjectIndex = () => {
                       : "border-transparent opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <img src={p.images[0]} alt={p.title} className="w-full h-full object-cover" />
+                  <img src={p.images[0]} alt={p.title} className="w-full h-full object-contain" />
                 </button>
               ))}
             </div>
@@ -77,7 +77,7 @@ const ProjectIndex = () => {
               <img
                 src={artwork.images[0]}
                 alt={artwork.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
                 loading="eager"
               />
               {/* Caption plate */}
@@ -129,7 +129,7 @@ const ProjectIndex = () => {
             <div className="px-8 lg:px-12 py-10 border-b border-hairline">
               <p className="eyebrow mb-4">Série — {artwork.series}</p>
               <h1 className="display-serif text-5xl lg:text-6xl leading-[0.95]">{artwork.title}</h1>
-              <p className="font-serif italic text-muted-foreground mt-3 text-lg">{artwork.year}</p>
+              <p className="font-serif text-muted-foreground mt-3 text-lg">{artwork.year}</p>
             </div>
 
             <div className="grid grid-cols-2 px-8 lg:px-12 py-8 gap-y-6 border-b border-hairline">
@@ -153,7 +153,7 @@ const ProjectIndex = () => {
 
             <div className="px-8 lg:px-12 py-8 border-b border-hairline">
               <p className="eyebrow mb-3">Note de l'artiste</p>
-              <p className="text-sm leading-relaxed text-foreground/85 font-serif italic">
+              <p className="text-sm leading-relaxed text-foreground/85 font-serif">
                 « {artwork.description} »
               </p>
             </div>
@@ -202,7 +202,7 @@ const ProjectIndex = () => {
                   <img
                     src={p.images[0]}
                     alt={p.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>

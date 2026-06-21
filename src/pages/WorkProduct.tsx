@@ -79,7 +79,7 @@ const WorkProduct = () => {
                   "0 50px 90px -30px rgba(15,14,12,0.35), 0 0 0 1px hsl(var(--hairline))",
               }}
             >
-              <img src={work.image} alt={work.title} className="w-full h-full object-cover" />
+              <img src={work.image} alt={work.title} className="w-full h-full object-contain" />
             </div>
 
             {/* Plate caption under artwork */}
@@ -93,7 +93,7 @@ const WorkProduct = () => {
               >
                 Gauthier Ekoue-Bla — {work.year}
               </p>
-              <p className="font-serif italic mt-1" style={{ fontSize: 18, fontWeight: 300, color: "hsl(var(--ink))" }}>
+              <p className="font-serif mt-1" style={{ fontSize: 18, fontWeight: 300, color: "hsl(var(--ink))" }}>
                 {work.title}
               </p>
             </div>
@@ -128,7 +128,7 @@ const WorkProduct = () => {
                 {work.title}
               </h1>
               <p
-                className="font-serif italic mt-3"
+                className="font-serif mt-3"
                 style={{ fontSize: 18, fontWeight: 300, color: "rgba(255,255,255,0.55)" }}
               >
                 Gauthier Ekoue-Bla — {work.year}
@@ -170,7 +170,7 @@ const WorkProduct = () => {
                 Note de l'artiste
               </p>
               <p
-                className="font-serif italic"
+                className="font-serif"
                 style={{
                   fontSize: 17,
                   lineHeight: 1.8,

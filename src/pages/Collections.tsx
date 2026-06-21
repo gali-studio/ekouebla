@@ -22,7 +22,7 @@ const Collections = () => {
             <h1 className="display-serif text-5xl md:text-7xl leading-[0.95]">
               Collections
             </h1>
-            <p className="font-serif italic text-muted-foreground text-lg mt-4 max-w-2xl">
+            <p className="font-serif text-muted-foreground text-lg mt-4 max-w-2xl">
               Chaque œuvre appartient à une série — une recherche prolongée sur un
               motif, une matière, une question. Parcourez l'ensemble par série.
             </p>
@@ -55,7 +55,7 @@ const Collections = () => {
                   <img
                     src={p.images[0]}
                     alt={p.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>

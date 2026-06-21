@@ -63,7 +63,7 @@ const Project = () => {
             <h1 className="display-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] mb-3">
               {project.title}
             </h1>
-            <p className="font-serif italic text-muted-foreground text-lg">
+            <p className="font-serif text-muted-foreground text-lg">
               Gauthier Ekoue-Bla — {project.year}
             </p>
           </div>
@@ -97,7 +97,7 @@ const Project = () => {
           <aside className="bg-background border-l border-hairline">
             <div className="px-8 lg:px-12 py-10 border-b border-hairline">
               <p className="eyebrow mb-3">Note de l'artiste</p>
-              <p className="font-serif italic text-base leading-relaxed text-foreground/85">
+              <p className="font-serif text-base leading-relaxed text-foreground/85">
                 « {project.description} »
               </p>
             </div>

@@ -134,7 +134,7 @@ const Navbar = () => {
               key={it.path}
               to={it.path}
               onClick={() => setOpen(false)}
-              className="font-serif italic"
+              className="font-serif"
               style={{
                 fontSize: "42px",
                 fontWeight: 300,

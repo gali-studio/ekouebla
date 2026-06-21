@@ -62,7 +62,7 @@ const Services = () => {
           <div className="liore-container">
             <p className="eyebrow mb-8">Services</p>
             <h1
-              className="font-serif italic"
+              className="font-serif"
               style={{
                 fontWeight: 300,
                 fontSize: "clamp(44px, 7vw, 72px)",
