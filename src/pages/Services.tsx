@@ -75,7 +75,7 @@ const Services = () => {
             <p
               className="mt-10"
               style={{
-                fontFamily: "Elms Sans, sans-serif", fontSize: 16, fontWeight: 300,
+                fontFamily: "Poppins, sans-serif", fontSize: 16, fontWeight: 300,
                 lineHeight: 1.8, color: "hsl(var(--body))", maxWidth: 560,
               }}
             >
@@ -101,7 +101,7 @@ const Services = () => {
                       <div className="flex items-baseline gap-6">
                         <span
                           style={{
-                            fontFamily: "Elms Sans, sans-serif", fontSize: 11, fontWeight: 400,
+                            fontFamily: "Poppins, sans-serif", fontSize: 11, fontWeight: 400,
                             letterSpacing: "0.22em", color: "hsl(var(--muted-ink))",
                           }}
                         >
@@ -138,7 +138,7 @@ const Services = () => {
                           <p
                             className="md:col-span-7"
                             style={{
-                              fontFamily: "Elms Sans, sans-serif", fontSize: 16, fontWeight: 300,
+                              fontFamily: "Poppins, sans-serif", fontSize: 16, fontWeight: 300,
                               lineHeight: 1.8, color: "hsl(var(--body))", maxWidth: 560,
                             }}
                           >
@@ -152,7 +152,7 @@ const Services = () => {
                                   style={{
                                     border: "1px solid hsl(var(--hairline))",
                                     padding: "8px 14px",
-                                    fontFamily: "Elms Sans, sans-serif", fontSize: 10,
+                                    fontFamily: "Poppins, sans-serif", fontSize: 10,
                                     letterSpacing: "0.18em", textTransform: "uppercase",
                                     color: "hsl(var(--ink))",
                                   }}
@@ -164,7 +164,7 @@ const Services = () => {
                             <Link
                               to="/contact"
                               style={{
-                                fontFamily: "Elms Sans, sans-serif", fontSize: 11, fontWeight: 400,
+                                fontFamily: "Poppins, sans-serif", fontSize: 11, fontWeight: 400,
                                 letterSpacing: "0.2em", textTransform: "uppercase",
                                 color: "hsl(var(--ink))",
                                 borderBottom: "1px solid hsl(var(--gold))",
@@ -209,7 +209,7 @@ const Services = () => {
                   <p
                     className="mt-3"
                     style={{
-                      fontFamily: "Elms Sans, sans-serif", fontSize: 14, fontWeight: 300,
+                      fontFamily: "Poppins, sans-serif", fontSize: 14, fontWeight: 300,
                       lineHeight: 1.7, color: "hsl(var(--body))",
                     }}
                   >

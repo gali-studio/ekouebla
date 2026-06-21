@@ -60,14 +60,14 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-background antialiased;
-    font-family: "Elms Sans", sans-serif;
+    font-family: "Poppins", sans-serif;
     font-weight: 300;
     color: hsl(var(--body));
     line-height: 1.75;
     font-size: 16px;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Elms Sans", sans-serif;
+    font-family: "Poppins", sans-serif;
     font-weight: 300;
     color: hsl(var(--ink));
     letter-spacing: -0.01em;
@@ -96,15 +96,15 @@
 
 @layer components {
   /* Type scale (Lioré) */
-  .display-hero { font-family: "Elms Sans", sans-serif; font-weight: 300; font-size: clamp(56px, 8vw, 120px); line-height: 1.02; letter-spacing: -0.02em; }
-  .display-section { font-family: "Elms Sans", sans-serif; font-weight: 300; font-style: italic; font-size: clamp(36px, 5vw, 72px); line-height: 1.08; }
-  .display-card { font-family: "Elms Sans", sans-serif; font-weight: 400; font-size: clamp(20px, 2.5vw, 32px); line-height: 1.15; }
-  .display-serif { font-family: "Elms Sans", sans-serif; font-weight: 300; }
-  .ui-text { font-family: "Elms Sans", sans-serif; font-weight: 300; }
+  .display-hero { font-family: "Poppins", sans-serif; font-weight: 300; font-size: clamp(56px, 8vw, 120px); line-height: 1.02; letter-spacing: -0.02em; }
+  .display-section { font-family: "Poppins", sans-serif; font-weight: 300; font-style: italic; font-size: clamp(36px, 5vw, 72px); line-height: 1.08; }
+  .display-card { font-family: "Poppins", sans-serif; font-weight: 400; font-size: clamp(20px, 2.5vw, 32px); line-height: 1.15; }
+  .display-serif { font-family: "Poppins", sans-serif; font-weight: 300; }
+  .ui-text { font-family: "Poppins", sans-serif; font-weight: 300; }
 
   .eyebrow {
     display: inline-block;
-    font-family: "Elms Sans", sans-serif;
+    font-family: "Poppins", sans-serif;
     font-size: 10px;
     font-weight: 400;
     letter-spacing: 0.2em;
@@ -116,7 +116,7 @@
   }
 
   .nav-link {
-    font-family: "Elms Sans", sans-serif;
+    font-family: "Poppins", sans-serif;
     font-size: 12px;
     font-weight: 300;
     letter-spacing: 0.14em;
@@ -129,7 +129,7 @@
 
   /* Loire-style navbar link */
   .nav-link-loire {
-    font-family: "Elms Sans", sans-serif;
+    font-family: "Poppins", sans-serif;
     font-size: 12px;
     font-weight: 300;
     letter-spacing: 0.14em;
@@ -146,7 +146,7 @@
   .loire-ghost-btn {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 9px 22px;
-    font-family: "Elms Sans", sans-serif; font-weight: 400; font-size: 11px;
+    font-family: "Poppins", sans-serif; font-weight: 400; font-size: 11px;
     letter-spacing: 0.18em; text-transform: uppercase;
     background: transparent; color: hsl(var(--ink));
     border: 1px solid hsl(var(--ink));
@@ -194,7 +194,7 @@
     position: relative;
     display: inline-flex; align-items: center; justify-content: center;
     padding: 14px 36px;
-    font-family: "Elms Sans", sans-serif; font-weight: 500; font-size: 11px;
+    font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11px;
     letter-spacing: 0.18em; text-transform: uppercase;
     background: hsl(var(--ink)); color: hsl(var(--background));
     border: 1px solid hsl(var(--ink));
@@ -213,7 +213,7 @@
   .btn-ghost {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 14px 36px;
-    font-family: "Elms Sans", sans-serif; font-weight: 500; font-size: 11px;
+    font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11px;
     letter-spacing: 0.18em; text-transform: uppercase;
     background: transparent; color: hsl(var(--ink));
     border: 1px solid hsl(var(--ink));
@@ -289,7 +289,7 @@
 .filter-pill {
   display: inline-flex; align-items: center;
   padding: 10px 20px;
-  font-family: "Elms Sans", sans-serif; font-weight: 400; font-size: 11px;
+  font-family: "Poppins", sans-serif; font-weight: 400; font-size: 11px;
   letter-spacing: 0.18em; text-transform: uppercase;
   border: 1px solid hsl(var(--hairline));
   background: transparent; color: hsl(var(--ink));
@@ -335,7 +335,7 @@
 .btn-gold {
   display: inline-flex; align-items: center; justify-content: center;
   padding: 16px 36px;
-  font-family: "Elms Sans", sans-serif; font-weight: 500; font-size: 11px;
+  font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11px;
   letter-spacing: 0.2em; text-transform: uppercase;
   background: hsl(var(--gold)); color: hsl(var(--ink));
   border: 1px solid hsl(var(--gold));
@@ -347,7 +347,7 @@
 .btn-ghost-dark {
   display: inline-flex; align-items: center; justify-content: center;
   padding: 16px 36px;
-  font-family: "Elms Sans", sans-serif; font-weight: 500; font-size: 11px;
+  font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11px;
   letter-spacing: 0.2em; text-transform: uppercase;
   background: transparent; color: hsl(36 22% 95%);
   border: 1px solid rgba(255,255,255,0.12);
@@ -357,7 +357,7 @@
 
 .loire-icon-link {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: "Elms Sans", sans-serif; font-size: 10px; font-weight: 400;
+  font-family: "Poppins", sans-serif; font-size: 10px; font-weight: 400;
   letter-spacing: 0.22em; text-transform: uppercase;
   color: hsl(36 22% 70%);
   transition: color 250ms ease;
@@ -391,7 +391,7 @@
   background: rgba(184,147,90,0.12);
 }
 .cursor-label {
-  font-family: "Elms Sans", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 9px; font-weight: 400;
   letter-spacing: 0.22em; text-transform: uppercase;
   color: hsl(var(--gold));
