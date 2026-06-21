@@ -290,7 +290,7 @@ const Home = () => {
           <div className="liore-container text-center">
             <p className="eyebrow mb-10">Travaillons ensemble</p>
             <ScrollReveal>
-              <h2 className="display-hero mb-12">Une idée<br /><span className="italic">à faire exister ?</span></h2>
+              <h2 className="display-hero mb-12">Une idée<br /><span>à faire exister ?</span></h2>
               <Link to="/contact" className="btn-primary">Démarrer un projet</Link>
             </ScrollReveal>
           </div>
