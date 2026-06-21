@@ -1,25 +1,10 @@
-import { useMemo, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WorkCard from "@/components/WorkCard";
 import { loireWorks } from "@/data/loireWorks";
 
-const FILTERS = ["Tout", "Peinture", "Encre", "Éditions limitées"] as const;
-type Filter = (typeof FILTERS)[number];
-
 const Work = () => {
-  const [active, setActive] = useState<Filter>("Tout");
-
-  const filtered = useMemo(() => {
-    if (active === "Tout") return loireWorks;
-    if (active === "Peinture")
-      return loireWorks.filter((w) => /peinture|acrylique/i.test(w.category));
-    if (active === "Encre")
-      return loireWorks.filter((w) => /encre/i.test(w.category));
-    if (active === "Éditions limitées")
-      return loireWorks.filter((w) => /\d+\/\d+/.test(w.edition));
-    return loireWorks;
-  }, [active]);
+  const works = loireWorks;
 
   return (
     <>
@@ -42,48 +27,38 @@ const Work = () => {
               Travaux & Œuvres
             </h1>
             <p className="ui-text mt-6 max-w-xl" style={{ color: "hsl(var(--body))" }}>
-              Catalogue des pièces récentes — peinture, encre et éditions
-              limitées. Filtrer par médium ci-dessous.
+              Catalogue d'œuvres numériques originales — chaque pièce est une création unique,
+              imprimable sur toile au format A2 (42 × 59,4 cm) et livrée avec son
+              certificat d'authenticité.
             </p>
           </div>
         </section>
 
-        {/* Filter pills + counter */}
+        {/* Counter */}
         <section className="pb-12">
-          <div className="liore-container flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-3">
-              {FILTERS.map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setActive(f)}
-                  data-active={active === f}
-                  className="filter-pill"
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+          <div className="liore-container flex items-center justify-end">
             <p
               className="ui-text"
               style={{
-                fontSize: 11, fontWeight: 300,
+                fontSize: 11,
+                fontWeight: 300,
                 color: "hsl(var(--muted-ink))",
                 letterSpacing: "0.04em",
               }}
               aria-live="polite"
             >
-              {filtered.length} œuvres — {filtered.filter((w) => w.status === "available").length} disponibles
+              {works.length} œuvres — {works.filter((w) => w.status === "available").length} disponibles
             </p>
           </div>
         </section>
 
         <hr className="hairline" />
 
-        {/* Masonry-ish grid */}
+        {/* Grid */}
         <section className="section-y">
           <div className="liore-container">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-              {filtered.map((w, i) => (
+              {works.map((w, i) => (
                 <div
                   key={w.slug}
                   className="hero-fade-up"
@@ -108,12 +83,6 @@ const Work = () => {
                 </div>
               ))}
             </div>
-
-            {filtered.length === 0 && (
-              <p className="text-center ui-text text-muted-foreground py-20">
-                Aucune œuvre dans cette catégorie pour l'instant.
-              </p>
-            )}
           </div>
         </section>
       </main>
