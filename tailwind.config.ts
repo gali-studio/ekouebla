@@ -22,9 +22,9 @@ export default {
         "3xl": "1920px",
       },
       fontFamily: {
-        serif: ["Elms Sans", "sans-serif"],
-        sans: ["Elms Sans", "sans-serif"],
-        display: ["Elms Sans", "sans-serif"],
+        serif: ["Poppins", "sans-serif"],
+        sans: ["Poppins", "sans-serif"],
+        display: ["Poppins", "sans-serif"],
       },
       fontSize: {
         "display": ["clamp(3rem, 8vw, 7rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
