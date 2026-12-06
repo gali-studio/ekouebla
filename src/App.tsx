@@ -15,7 +15,6 @@ import Expositions from "./pages/Expositions";
 import Contact from "./pages/Contact";
 import CheckoutReturn from "./pages/CheckoutReturn";
 import NotFound from "./pages/NotFound";
-import ContentProtection from "./components/ContentProtection";
 import CookieBanner from "./components/CookieBanner";
 import CursorDot from "./components/CursorDot";
 import ScrollProgress from "./components/ScrollProgress";
@@ -29,7 +28,6 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <ContentProtection />
       <CursorDot />
       <ScrollProgress />
       <BackToTop />
