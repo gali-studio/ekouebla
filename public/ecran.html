@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Message</title>
+<meta name="description" content="Écris un message.">
+<meta name="robots" content="noindex">
+<style>
+  :root{ --lcd-hi:#c3d19a; --lcd-lo:#93a66d; --ink:#1d2916; --reserve:0px; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:#000;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;font-family:"Lucida Console","Courier New",monospace;
+    padding-bottom:var(--reserve);
+  }
+  @media (pointer:coarse){ :root{--reserve:150px} }
+
+  /* ---------- Écran LCD (taille de conception 520 x 400) ---------- */
+  .lcd{
+    position:relative;width:520px;height:400px;flex:none;border-radius:16px;overflow:hidden;
+    transform-origin:center center;
+    background:radial-gradient(ellipse at 50% 40%,var(--lcd-hi) 0%,var(--lcd-lo) 100%);
+    color:var(--ink);display:flex;flex-direction:column;
+    font:700 20px/1.25 "Lucida Console","Courier New",monospace;letter-spacing:.3px;
+    text-shadow:1px 1px 0 rgba(29,41,22,.18);
+    box-shadow:inset 0 0 34px rgba(40,55,20,.5),0 0 80px rgba(160,180,110,.14);
+  }
+  .lcd::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(29,41,22,.10) 1px,transparent 1px) 0 0/100% 4px,
+      linear-gradient(90deg,rgba(29,41,22,.10) 1px,transparent 1px) 0 0/4px 100%;
+  }
+  .screens{flex:1;position:relative;min-height:0}
+  .scr{position:absolute;inset:0;display:none;flex-direction:column}
+  .scr.on{display:flex}
+  .sb{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px;font-size:18px;border-bottom:3px solid var(--ink);min-height:48px;gap:10px;white-space:nowrap}
+  .mid{flex:1;padding:14px 18px;min-height:0}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+  .sig{display:flex;align-items:flex-end;gap:3px;height:24px}
+  .sig i{display:block;width:5px;background:var(--ink)}
+  .sig i:nth-child(1){height:8px}.sig i:nth-child(2){height:14px}.sig i:nth-child(3){height:19px}.sig i:nth-child(4){height:24px}
+  .bat{display:flex;gap:2px;padding:2px;border:3px solid var(--ink);height:24px;position:relative}
+  .bat::after{content:"";position:absolute;right:-8px;top:5px;width:5px;height:8px;background:var(--ink)}
+  .bat b{display:block;width:8px;background:var(--ink)}
+
+  .px{display:block;color:var(--ink)}
+  .px svg{display:block}
+  .clock{font-size:92px;line-height:1;letter-spacing:-2px;margin-top:12px}
+  .date{font-size:21px;margin-top:14px;text-transform:capitalize}
+
+  /* liste numérotée */
+  .listmid{display:flex;flex-direction:column}
+  .item{padding:6px 12px;margin-bottom:6px;font-size:22px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item.sel{background:var(--ink);color:var(--lcd-hi);text-shadow:none}
+  .linfo{margin-top:auto;border-top:3px solid var(--ink);padding-top:6px;font-size:16px;min-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .field{
+    width:100%;border:0;outline:0;resize:none;background:transparent;
+    color:var(--ink);font:inherit;text-shadow:inherit;caret-color:var(--ink);
+    scrollbar-width:none;
+  }
+  .field::-webkit-scrollbar{display:none}
+  .field::placeholder{color:rgba(29,41,22,.45)}
+  .compose{display:flex;flex-direction:column;gap:8px}
+  /* zone de saisie : le texte réel est transparent, l'aperçu (#mov) dessine les émojis en 8 bits */
+  .tawrap{position:relative;flex:1;min-height:0}
+  textarea.field{position:absolute;inset:0;height:100%;display:block;line-height:1.35;letter-spacing:.3px;
+    color:transparent;text-shadow:none;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+  .mov{position:absolute;inset:0;overflow:hidden;pointer-events:none;line-height:1.35;letter-spacing:.3px;
+    white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;color:var(--ink);scrollbar-width:none}
+  .em{display:inline-block;height:0;position:relative;vertical-align:baseline}
+  .em canvas{position:absolute;left:50%;bottom:-3px;width:22px;height:22px;transform:translateX(-50%);image-rendering:pixelated}
+  input.field{height:auto;border-bottom:3px solid var(--ink);padding:5px 0;margin-top:4px;font-size:22px}
+  .small{font-size:18px;line-height:1.35}
+  .cerr{margin-top:14px;font-size:16px;padding:3px 8px;min-height:28px}
+  .cerr.bad{background:var(--ink);color:var(--lcd-hi);text-shadow:none}
+
+  .dots::after{content:"";animation:dots 1.1s steps(4,end) infinite}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+  .hop{animation:hop .7s steps(2,end) infinite alternate;margin-bottom:16px}
+  @keyframes hop{to{transform:translateY(-10px)}}
+
+  /* écran de jeu */
+  .scr[data-s=game] .mid{padding:0;display:flex;align-items:center;justify-content:center}
+  #cv{display:block;width:480px;height:300px}
+
+  .soft{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 12px;min-height:52px;gap:10px}
+  .soft span{
+    padding:3px 16px;border-radius:5px;font-size:19px;min-width:16px;min-height:32px;
+    background:var(--ink);color:var(--lcd-hi);text-shadow:none;cursor:pointer;user-select:none;
+    display:flex;align-items:center;
+  }
+  .soft span:empty{background:transparent;cursor:default}
+  .soft span.dim{opacity:.35}
+  .soft span.pulse{animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.5}}
+
+  .hp{position:absolute;left:-9999px;opacity:0}
+
+  /* aide des jeux */
+  .how{font-size:18px;line-height:1.3;margin-bottom:9px;white-space:nowrap}
+  .how b{display:inline-block;background:var(--ink);color:var(--lcd-hi);text-shadow:none;padding:0 8px;margin-right:10px;min-width:96px;text-align:center}
+  .hownote{margin-top:auto;border-top:3px solid var(--ink);padding-top:6px;font-size:16px;min-height:30px}
+  /* pensée du jour */
+  #qt{font-size:24px;line-height:1.3;text-align:center;white-space:normal;padding:0 6px}
+  #qa{margin-top:18px;font-size:18px;text-align:center}
+
+  /* manette tactile (visible seulement pendant un jeu, sur écran tactile) */
+  #pad{
+    position:fixed;left:0;right:0;bottom:0;height:var(--reserve);display:none;
+    justify-content:space-between;align-items:center;
+    padding:0 22px calc(env(safe-area-inset-bottom) + 6px);touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  @media (pointer:coarse){ body.ingame #pad{display:flex} }
+  .dpad{display:grid;grid-template:repeat(3,46px)/repeat(3,46px);gap:4px}
+  #pad button{
+    border:2px solid #7f9160;background:#18210f;border-radius:10px;position:relative;touch-action:none;
+  }
+  #pad button:active{background:#44572b}
+  #pad button::before{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -9px;border:9px solid transparent}
+  #pad [data-k=up]{grid-area:1/2}  #pad [data-k=up]::before{border-bottom:14px solid #a9bd80;border-top:0;margin-top:-7px}
+  #pad [data-k=left]{grid-area:2/1} #pad [data-k=left]::before{border-right:14px solid #a9bd80;border-left:0;margin-left:-7px}
+  #pad [data-k=right]{grid-area:2/3} #pad [data-k=right]::before{border-left:14px solid #a9bd80;border-right:0;margin-left:-4px}
+  #pad [data-k=down]{grid-area:3/2} #pad [data-k=down]::before{border-top:14px solid #a9bd80;border-bottom:0;margin-top:-4px}
+  #pad .fire{width:92px;height:92px;border-radius:50%}
+  #pad .fire::before{border:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#a9bd80}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="lcd" id="lcd">
+  <div class="screens">
+
+    <!-- ACCUEIL -->
+    <section class="scr on" data-s="home">
+      <div class="sb">
+        <span class="sig"><i></i><i></i><i></i><i></i></span>
+        <span class="bat"><b></b><b></b><b></b></span>
+      </div>
+      <div class="mid center">
+        <span class="px" data-icon="env" data-size="4"></span>
+        <div class="clock" id="clk">--:--</div>
+        <div class="date" id="dte"></div>
+      </div>
+    </section>
+
+    <!-- LISTE NUMÉROTÉE (menus) -->
+    <section class="scr" data-s="list">
+      <div class="sb"><span id="lt">Menu</span><span id="lc">1/1</span></div>
+      <div class="mid listmid">
+        <div id="lrows"></div>
+        <div class="linfo" id="linfo"></div>
+      </div>
+    </section>
+
+    <!-- ÉCRIRE -->
+    <section class="scr" data-s="compose">
+      <div class="sb"><span>Écrire</span><span id="cnt">160/1</span></div>
+      <div class="mid compose">
+        <div class="tawrap">
+          <textarea id="msg" class="field" maxlength="480" aria-label="Ton message" placeholder="Tape ton message…"></textarea>
+          <div id="mov" class="mov" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (obligatoire : email ou numéro) -->
+    <section class="scr" data-s="contact">
+      <div class="sb"><span>Répondre à</span><span>* obligatoire</span></div>
+      <div class="mid">
+        <div class="small">Email *</div>
+        <input id="mail" class="field" type="email" autocomplete="email" aria-label="Email">
+        <div class="small" style="margin-top:12px">Numéro (facultatif)</div>
+        <input id="tel" class="field" type="tel" autocomplete="tel" inputmode="tel" aria-label="Numéro de téléphone">
+        <input class="hp" id="bot" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cerr" id="cerr"></div>
+      </div>
+    </section>
+
+    <!-- ENVOI -->
+    <section class="scr" data-s="sending">
+      <div class="mid center">
+        <span class="px hop" data-icon="env" data-size="6"></span>
+        <div>Envoi en cours<span class="dots"></span></div>
+      </div>
+    </section>
+
+    <!-- ENVOYÉ -->
+    <section class="scr" data-s="sent">
+      <div class="mid center">
+        <span class="px" data-icon="check" data-size="8" style="margin-bottom:14px"></span>
+        <div style="font-size:24px">Message envoyé</div>
+        <div class="small" style="margin-top:8px">Merci.</div>
+      </div>
+    </section>
+
+    <!-- ERREUR -->
+    <section class="scr" data-s="error">
+      <div class="mid center">
+        <span class="px" data-icon="cross" data-size="8" style="margin-bottom:14px"></span>
+        <div style="font-size:24px">Échec de l'envoi</div>
+        <div class="small" style="margin-top:8px" id="errmsg">Vérifie le réseau.</div>
+      </div>
+    </section>
+
+    <!-- AIDE DU JEU -->
+    <section class="scr" data-s="howto">
+      <div class="sb"><span id="ht">Jeu</span><span>Commandes</span></div>
+      <div class="mid listmid">
+        <div id="hrows"></div>
+        <div class="hownote">Pause : toucher l'écran ou Entrée</div>
+      </div>
+    </section>
+
+    <!-- PENSÉE DU JOUR -->
+    <section class="scr" data-s="quote">
+      <div class="sb"><span>Pensée du jour</span><span></span></div>
+      <div class="mid center">
+        <div id="qt"></div>
+        <div id="qa"></div>
+      </div>
+    </section>
+
+    <!-- JEU -->
+    <section class="scr" data-s="game">
+      <div class="sb"><span id="gl"></span><span id="gr"></span></div>
+      <div class="mid"><canvas id="cv" width="480" height="300"></canvas></div>
+    </section>
+
+  </div>
+  <div class="soft"><span id="sl" role="button"></span><span id="sr" role="button"></span></div>
+</div>
+
+<input type="file" id="file" hidden>
+
+<div id="pad" aria-hidden="true">
+  <div class="dpad">
+    <button type="button" data-k="up"></button>
+    <button type="button" data-k="left"></button>
+    <button type="button" data-k="right"></button>
+    <button type="button" data-k="down"></button>
+  </div>
+  <button type="button" class="fire" data-k="fire"></button>
+</div>
+
+<!-- ======================= MOTEUR & JEUX ======================= -->
+<script>
+const INK='#1d2916';
+const Input={down:new Set()};
+
+/* --- Bips --- */
+let ac=null;
+function beep(seq){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    let t=ac.currentTime;
+    seq.forEach(([f,d])=>{
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type='square'; o.frequency.value=f;
+      g.gain.setValueAtTime(.04,t); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+d); t+=d+.02;
+    });
+  }catch(e){}
+}
+
+/* --- Outils --- */
+const FONT=n=>`bold ${n}px "Lucida Console","Courier New",monospace`;
+function txt(ctx,s,x,y,size,align){ctx.font=FONT(size||20);ctx.textAlign=align||'left';ctx.textBaseline='top';ctx.fillStyle=INK;ctx.fillText(s,x,y);}
+function sprite(rows,s){
+  const w=rows[0].length,h=rows.length,c=document.createElement('canvas');
+  c.width=w*s;c.height=h*s;const x=c.getContext('2d');x.fillStyle=INK;
+  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='#')x.fillRect(i*s,j*s,s,s);}));
+  return c;
+}
+function banner(ctx,lines){
+  const W=480,H=300,bw=340,bh=30+lines.length*30,x=(W-bw)/2,y=(H-bh)/2;
+  ctx.clearRect(x,y,bw,bh);
+  ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.strokeRect(x+2,y+2,bw-4,bh-4);
+  lines.forEach((l,i)=>txt(ctx,l,W/2,y+16+i*30,i===0?22:18,'center'));
+}
+function getBest(k){try{return +localStorage.getItem('b_'+k)||0;}catch(e){return 0;}}
+function saveBest(k,s){const b=getBest(k);if(s>b){try{localStorage.setItem('b_'+k,s);}catch(e){}return s;}return b;}
+const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ===================== TETRIS ===================== */
+function Tetris(cv,ctx){
+  const W=10,H=20,C=14,OX=96,OY=10;
+  const SH=[["....","XXXX","....","...."],["XX","XX"],[".X.","XXX","..."],[".XX","XX.","..."],["XX.",".XX","..."],["X..","XXX","..."],["..X","XXX","..."]]
+    .map(r=>r.map(s=>[...s].map(c=>c==='X'?1:0)));
+  const rotCW=m=>{const n=m.length;return m.map((_,y)=>m.map((_,x)=>m[n-1-x][y]));};
+  let bag=[];
+  const nextType=()=>{
+    if(!bag.length){bag=[0,1,2,3,4,5,6];for(let i=6;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}
+    return bag.pop();
+  };
+  const board=Array.from({length:H},()=>Array(W).fill(0));
+  let cur=null,nxt=nextType(),score=0,lines=0,over=false,acc=0,bestS=getBest('tetris');
+  const level=()=>1+Math.floor(lines/10);
+  const hit=(m,x,y)=>{
+    for(let j=0;j<m.length;j++)for(let i=0;i<m[j].length;i++){
+      if(!m[j][i])continue;const nx=x+i,ny=y+j;
+      if(nx<0||nx>=W||ny>=H)return true;
+      if(ny>=0&&board[ny][nx])return true;
+    }
+    return false;
+  };
+  function spawn(){
+    const m=SH[nxt].map(r=>r.slice());nxt=nextType();
+    cur={m,x:Math.floor((W-m.length)/2),y:0};
+    if(hit(cur.m,cur.x,cur.y)){over=true;bestS=saveBest('tetris',score);beep([[330,.15],[220,.3]]);}
+  }
+  function move(dx,dy){if(hit(cur.m,cur.x+dx,cur.y+dy))return false;cur.x+=dx;cur.y+=dy;return true;}
+  function lock(){
+    cur.m.forEach((r,j)=>r.forEach((v,i)=>{if(v&&cur.y+j>=0)board[cur.y+j][cur.x+i]=1;}));
+    let n=0;
+    for(let y=H-1;y>=0;y--){
+      if(board[y].every(v=>v)){board.splice(y,1);board.unshift(Array(W).fill(0));n++;y++;}
+    }
+    if(n){lines+=n;score+=[0,40,100,300,1200][n]*level();beep([[880,.05],[1175,.08]]);}
+    spawn();acc=0;
+  }
+  function rotate(){
+    const m=rotCW(cur.m);
+    for(const k of [0,-1,1,-2,2]){if(!hit(m,cur.x+k,cur.y)){cur.m=m;cur.x+=k;return;}}
+  }
+  spawn();
+  function press(c){
+    if(over)return;
+    if(c==='left')move(-1,0);
+    else if(c==='right')move(1,0);
+    else if(c==='down'){if(move(0,1))score+=1;else lock();acc=0;}
+    else if(c==='up')rotate();
+    else if(c==='fire'){while(move(0,1))score+=2;lock();}
+  }
+  function update(dt){
+    if(over)return;
+    acc+=dt*1000;
+    const iv=Math.max(90,620-(level()-1)*55);
+    if(acc>=iv){acc=0;if(!move(0,1))lock();}
+  }
+  function blk(x,y){
+    ctx.fillStyle=INK;ctx.fillRect(x,y,C,C);
+    ctx.clearRect(x+2,y+2,C-4,C-4);
+    ctx.fillStyle=INK;ctx.fillRect(x+4,y+4,C-8,C-8);
+  }
+  function draw(){
+    ctx.clearRect(0,0,480,300);
+    ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.strokeRect(OX-4,OY-4,W*C+8,H*C+8);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(board[y][x])blk(OX+x*C,OY+y*C);
+    if(cur&&!over){
+      let gy=cur.y;while(!hit(cur.m,cur.x,gy+1))gy++;
+      cur.m.forEach((r,j)=>r.forEach((v,i)=>{
+        if(!v)return;
+        if(gy!==cur.y){ctx.fillStyle=INK;ctx.fillRect(OX+(cur.x+i)*C+5,OY+(gy+j)*C+5,4,4);}
+      }));
+      cur.m.forEach((r,j)=>r.forEach((v,i)=>{if(v&&cur.y+j>=0)blk(OX+(cur.x+i)*C,OY+(cur.y+j)*C);}));
+    }
+    const px=OX+W*C+30;
+    txt(ctx,'SUIVANT',px,6,16);
+    const nm=SH[nxt];
+    nm.forEach((r,j)=>r.forEach((v,i)=>{if(v)blk(px+i*C,30+j*C);}));
+    txt(ctx,'SCORE',px,104,16);txt(ctx,String(score),px,122,22);
+    txt(ctx,'LIGNES',px,166,16);txt(ctx,String(lines),px,184,22);
+    txt(ctx,'RECORD',px,228,16);txt(ctx,String(Math.max(bestS,score)),px,246,22);
+  }
+  return {update,draw,press,sb:()=>['Niv '+level(),String(score)],get over(){return over;},
+          end:()=>['PARTIE FINIE','Score '+score,'Record '+bestS]};
+}
+
+/* ===================== SNAKE II ===================== */
+const rect=(x0,y0,x1,y1)=>{const a=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)a.push([x,y]);return a;};
+const MAZES=[
+  {name:'Ouvert (traverse)',wrap:true,walls:[],portals:[]},
+  {name:'Mur (bords mortels)',wrap:false,walls:[],portals:[]},
+  {name:'Boîte (traverse)',wrap:true,
+    walls:[...rect(8,7,17,7),...rect(22,7,31,7),...rect(8,16,17,16),...rect(22,16,31,16)],portals:[]},
+  {name:'Portails',wrap:true,
+    walls:[...rect(12,3,12,10),...rect(27,13,27,20)],
+    portals:[[[4,12],[35,12]],[[20,2],[20,21]]]}
+];
+function Snake(cv,ctx,mz){
+  const M=MAZES[mz||0],C=40,R=24,S=12,OY=6;
+  const wallSet=new Set(M.walls.map(([x,y])=>x+','+y));
+  const portalMap=new Map();
+  M.portals.forEach(([a,b])=>{portalMap.set(a[0]+','+a[1],b);portalMap.set(b[0]+','+b[1],a);});
+  const PEL=sprite([".#.","###",".#."],4);
+  const BUG=sprite(["#...#",".###.","#####",".###.","#...#"],2);
+  let body=[{x:10,y:12},{x:9,y:12},{x:8,y:12},{x:7,y:12}];
+  let dir={x:1,y:0},q=[],grow=0,acc=0,score=0,foods=0,food=null,bug=null,t=0,over=false,bestS=getBest('snake'+mz);
+  const key=(x,y)=>x+','+y;
+  function place(){
+    for(let n=0;n<800;n++){
+      const x=Math.floor(Math.random()*C),y=Math.floor(Math.random()*R),k=key(x,y);
+      if(wallSet.has(k)||portalMap.has(k))continue;
+      if(body.some(s=>s.x===x&&s.y===y))continue;
+      if(food&&food.x===x&&food.y===y)continue;
+      if(bug&&bug.x===x&&bug.y===y)continue;
+      return {x,y};
+    }
+    return {x:0,y:0};
+  }
+  food=place();
+  function die(){over=true;bestS=saveBest('snake'+mz,score);beep([[330,.15],[220,.3]]);}
+  function step(){
+    if(q.length)dir=q.shift();
+    let h={x:body[0].x+dir.x,y:body[0].y+dir.y};
+    if(M.wrap){h.x=(h.x+C)%C;h.y=(h.y+R)%R;}
+    else if(h.x<0||h.x>=C||h.y<0||h.y>=R)return die();
+    if(wallSet.has(key(h.x,h.y)))return die();
+    const p=portalMap.get(key(h.x,h.y));
+    if(p){h={x:p[0],y:p[1]};beep([[1200,.04]]);}
+    const check=grow>0?body:body.slice(0,-1);
+    if(check.some(s=>s.x===h.x&&s.y===h.y))return die();
+    body.unshift(h);
+    if(grow>0)grow--;else body.pop();
+    if(food&&h.x===food.x&&h.y===food.y){
+      score+=10;foods++;grow+=1;beep([[880,.05]]);food=place();
+      if(foods%5===0&&!bug){const b=place();bug={x:b.x,y:b.y,t:9};}
+    }else if(bug&&h.x===bug.x&&h.y===bug.y){
+      score+=Math.round(30+bug.t*10);bug=null;beep([[1046,.06],[1318,.08]]);
+    }
+  }
+  function press(c){
+    const D={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[c];
+    if(!D)return;
+    const last=q.length?q[q.length-1]:dir;
+    if((D.x===-last.x&&D.y===-last.y)||(D.x===last.x&&D.y===last.y))return;
+    if(q.length<2)q.push(D);
+  }
+  function update(dt){
+    if(over)return;
+    t+=dt;
+    if(bug){bug.t-=dt;if(bug.t<=0)bug=null;}
+    acc+=dt*1000;
+    const iv=Math.max(60,125-foods*1.5);
+    while(acc>=iv&&!over){acc-=iv;step();}
+  }
+  function draw(){
+    ctx.clearRect(0,0,480,300);
+    ctx.strokeStyle=INK;
+    if(M.wrap){ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.strokeRect(1,OY-1,478,C*0+R*S+2);ctx.setLineDash([]);}
+    else{ctx.lineWidth=4;ctx.strokeRect(2,OY-2,476,R*S+4);}
+    ctx.fillStyle=INK;
+    M.walls.forEach(([x,y])=>ctx.fillRect(x*S+1,y*S+OY+1,S-2,S-2));
+    M.portals.forEach(([a,b])=>[a,b].forEach(([x,y])=>{
+      ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.strokeRect(x*S+2,y*S+OY+2,S-4,S-4);
+      if(Math.floor(t*3)%2===0)ctx.fillRect(x*S+5,y*S+OY+5,2,2);
+    }));
+    if(food)ctx.drawImage(PEL,food.x*S,food.y*S+OY);
+    if(bug&&(bug.t>3||Math.floor(t*6)%2===0))ctx.drawImage(BUG,bug.x*S+1,bug.y*S+OY+1);
+    body.forEach((s,i)=>{
+      ctx.fillStyle=INK;ctx.fillRect(s.x*S+1,s.y*S+OY+1,S-2,S-2);
+      if(i===0){ctx.clearRect(s.x*S+3+dir.x*2,s.y*S+OY+3+dir.y*2,2,2);}
+    });
+    if(bug){ctx.fillStyle=INK;ctx.fillRect(0,0,Math.max(0,bug.t/9*480),3);}
+  }
+  return {update,draw,press,sb:()=>[M.name,String(score)],get over(){return over;},
+          end:()=>['PARTIE FINIE','Score '+score,'Record '+bestS]};
+}
+
+/* ===================== SPACE IMPACT ===================== */
+function Impact(cv,ctx){
+  const W=480,H=300,down=Input.down;
+  const SP={
+    ship:sprite(["##.......","#######..","#########","#######..","##......."],3),
+    drone:sprite(["#.....#",".#####.","##.#.##",".#####.","#.....#"],3),
+    zig:sprite(["...#...","..###..",".#####.","#.###.#","...#..."],3),
+    shooter:sprite(["#######","#.....#","#.###.#","#.#.#.#","#.###.#","#.....#","#######"],3),
+    tank:sprite(["..#####..",".#######.","#########","##.###.##","#########",".#######.","..#####.."],3),
+    b1:sprite(["...#####...",".#########.","###.###.###","###########","##.#####.##","###########",".#.#...#.#.","#.#.....#.#"],5),
+    b2:sprite(["#.........#",".#.......#.","..#######..",".#.#####.#.","###########","#.#######.#","#.#.....#.#","..##...##..","...#...#..."],5),
+    b3:sprite(["...#######...",".###########.","#############","##..#####..##","#############","..#.#.#.#.#..","...#######...","..##.#.#.##..","....#...#...."],5)
+  };
+  const HP={drone:1,zig:1,shooter:3,tank:5},PTS={drone:10,zig:15,shooter:30,tank:50};
+  const P={x:30,y:H/2-8,w:27,h:15,cd:0,inv:0,shield:0,wp:1,lives:3};
+  let score=0,lvl=1,lt=0,spawnT=1,bn=2.5,state='play',ct=0,t=0,over=false,won=false,bestS=getBest('impact');
+  let pb=[],eb=[],en=[],pk=[],pt=[],boss=null;
+  const stars=Array.from({length:28},()=>({x:rnd(0,W),y:rnd(0,H),s:rnd(20,90)}));
+
+  const eShoot=(x,y,vx,vy)=>eb.push({x,y,vx,vy,w:6,h:6});
+  function aim(x,y,sp){
+    const dx=P.x+P.w/2-x,dy=P.y+P.h/2-y,d=Math.hypot(dx,dy)||1;
+    eShoot(x,y,dx/d*sp,dy/d*sp);
+  }
+  function mk(type,x,y,extra){
+    const s=SP[type];
+    return Object.assign({type,x,y,y0:y,w:s.width,h:s.height,hp:HP[type],t:0,wait:0,vy:0,fire:rnd(.6,1.6)},extra||{});
+  }
+  function explode(x,y,n){for(let i=0;i<n;i++)pt.push({x,y,vx:rnd(-120,120),vy:rnd(-120,120),l:rnd(.25,.6)});}
+  function spawnPattern(){
+    const pool=lvl===1?['drone','drone','zig','shooter']:['drone','zig','shooter','tank','zig'];
+    const type=pool[Math.floor(Math.random()*pool.length)];
+    const y=rnd(24,H-60);
+    if(type==='drone'){for(let i=0;i<5;i++)en.push(mk('drone',W+10,y,{wait:i*.35}));}
+    else if(type==='zig')en.push(mk('zig',W+10,y,{vy:Math.random()<.5?-90:90}));
+    else en.push(mk(type,W+10,y));
+  }
+  function drop(x,y){
+    if(Math.random()>.2)return;
+    const r=Math.random();
+    pk.push({x,y,w:16,h:16,k:r<.6?'P':(r<.85?'S':'L')});
+  }
+  function kill(e){
+    score+=PTS[e.type];explode(e.x+e.w/2,e.y+e.h/2,8);drop(e.x,e.y);beep([[500,.04]]);
+  }
+  function hurt(){
+    if(P.inv>0||P.shield>0||over)return;
+    P.lives--;P.wp=Math.max(1,P.wp-1);P.inv=2;
+    explode(P.x+P.w/2,P.y+P.h/2,14);beep([[200,.2]]);
+    if(P.lives<=0){over=true;bestS=saveBest('impact',score);}
+  }
+  function mkBoss(n){
+    const s=SP['b'+n],hp=[40,70,110][n-1];
+    return {n,x:W+10,y:H/2-s.height/2,w:s.width,h:s.height,hp,max:hp,t:0,ft:1.4,ph:0,pt:0,hit:0,enter:true};
+  }
+  function curtain(){
+    const n=12,gap=Math.floor(Math.random()*(n-4));
+    for(let i=0;i<n;i++){if(i>=gap&&i<gap+4)continue;eb.push({x:W,y:10+i*22,vx:-125,vy:0,w:6,h:6});}
+  }
+  function bossUpdate(dt){
+    const b=boss;b.t+=dt;if(b.hit>0)b.hit-=dt;
+    if(b.enter){b.x-=70*dt;if(b.x<=W-b.w-14){b.x=W-b.w-14;b.enter=false;}return;}
+    const cx=b.x,cy=b.y+b.h/2;
+    b.ft-=dt;
+    if(b.n===1){
+      b.y=H/2-b.h/2+Math.sin(b.t*1.3)*(H/2-b.h/2-10);
+      if(b.ft<=0){b.ft=1.2;for(const a of [-.28,0,.28])eShoot(cx,cy,-170*Math.cos(a),170*Math.sin(a));}
+    }else if(b.n===2){
+      const ty=P.y+P.h/2-b.h/2;b.y+=Math.max(-70,Math.min(70,(ty-b.y)*2))*dt;
+      if(b.ft<=0){b.ft=1.0;aim(cx,cy,190);}
+      b.pt-=dt;if(b.pt<=0){b.pt=4;en.push(mk('drone',W+10,rnd(30,H-50)),mk('drone',W+10,rnd(30,H-50),{wait:.4}));}
+    }else{
+      b.y=H/2-b.h/2+Math.sin(b.t*1.1)*(H/2-b.h/2-10);
+      b.ph+=dt;
+      if(b.ph<4){if(b.ft<=0){b.ft=.8;for(const a of [-.2,0,.2]){const dx=P.x-cx,dy=P.y-cy,d=Math.hypot(dx,dy)||1,ang=Math.atan2(dy,dx)+a;eShoot(cx,cy,Math.cos(ang)*200,Math.sin(ang)*200);}}}
+      else if(b.ph<9){if(b.ft<=0){b.ft=1.5;curtain();}}
+      else b.ph=0;
+    }
+    b.y=Math.max(4,Math.min(H-b.h-4,b.y));
+  }
+  function shoot(){
+    const x=P.x+P.w,y=P.y+P.h/2-1;
+    pb.push({x,y,vx:420,vy:0,w:10,h:3,dmg:1});
+    if(P.wp>=2){pb[pb.length-1].y=y-6;pb.push({x,y:y+6,vx:420,vy:0,w:10,h:3,dmg:1});}
+    if(P.wp>=3){pb.push({x,y,vx:400,vy:-110,w:10,h:3,dmg:1},{x,y,vx:400,vy:110,w:10,h:3,dmg:1});}
+    beep([[1500,.015]]);
+  }
+  function press(){}
+  function update(dt){
+    if(over)return;
+    t+=dt;
+    stars.forEach(s=>{s.x-=s.s*dt;if(s.x<0){s.x=W;s.y=rnd(0,H);}});
+    if(bn>0)bn-=dt;
+    if(P.inv>0)P.inv-=dt;if(P.shield>0)P.shield-=dt;P.cd-=dt;
+    const sp=210;
+    if(down.has('left'))P.x-=sp*dt;if(down.has('right'))P.x+=sp*dt;
+    if(down.has('up'))P.y-=sp*dt;if(down.has('down'))P.y+=sp*dt;
+    P.x=Math.max(6,Math.min(W-P.w-6,P.x));P.y=Math.max(6,Math.min(H-P.h-6,P.y));
+    if(down.has('fire')&&P.cd<=0){shoot();P.cd=.2;}
+    /* déroulement du niveau */
+    if(state==='play'){
+      lt+=dt;spawnT-=dt;
+      if(spawnT<=0){spawnPattern();spawnT=Math.max(.9,2.4-lvl*.35)+Math.random()*.8;}
+      if(lt>=38){state='boss';boss=mkBoss(lvl);}
+    }else if(state==='clear'){
+      ct-=dt;
+      if(ct<=0){
+        if(lvl>=3){won=true;over=true;bestS=saveBest('impact',score);beep([[1046,.1],[1318,.1],[1568,.1],[2093,.25]]);}
+        else{lvl++;lt=0;state='play';spawnT=1.5;bn=2.5;en=[];eb=[];}
+      }
+    }
+    /* mouvements */
+    pb.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;});
+    eb.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;});
+    pk.forEach(p=>{p.x-=60*dt;});
+    pt.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;});
+    for(const e of en){
+      if(e.wait>0){e.wait-=dt;continue;}
+      e.t+=dt;
+      if(e.type==='drone'){e.x-=(110+lvl*12)*dt;e.y=e.y0+Math.sin(e.t*3)*38;}
+      else if(e.type==='zig'){e.x-=120*dt;e.y+=e.vy*dt;if(e.y<8||e.y>H-8-e.h)e.vy=-e.vy;}
+      else if(e.type==='shooter'){
+        if(e.x>360)e.x-=90*dt;
+        e.y+=Math.sin(e.t*1.5)*25*dt;e.fire-=dt;
+        if(e.fire<=0&&e.x<=W-20){e.fire=1.7;aim(e.x,e.y+e.h/2,150);}
+      }else if(e.type==='tank'){
+        e.x-=40*dt;e.fire-=dt;
+        if(e.fire<=0){e.fire=2;eShoot(e.x,e.y+e.h/2-3,-180,0);}
+      }
+    }
+    if(boss)bossUpdate(dt);
+    /* collisions : tirs du joueur */
+    for(const b of pb){
+      for(const e of en){
+        if(e.wait>0||e.hp<=0||b.dead)continue;
+        if(ov(b,e)){e.hp-=b.dmg;b.dead=true;if(e.hp<=0)kill(e);}
+      }
+      if(boss&&!b.dead&&!boss.enter&&ov(b,boss)){
+        boss.hp-=b.dmg;boss.hit=.08;b.dead=true;
+        if(boss.hp<=0){
+          score+=500*lvl;explode(boss.x+boss.w/2,boss.y+boss.h/2,40);beep([[400,.1],[300,.1],[200,.3]]);
+          boss=null;eb=[];state='clear';ct=3;
+        }
+      }
+    }
+    /* collisions : ennemis et tirs ennemis contre le joueur */
+    for(const e of en){if(e.wait<=0&&e.hp>0&&ov(e,P)){e.hp=0;explode(e.x+e.w/2,e.y+e.h/2,6);hurt();}}
+    if(boss&&ov(boss,P))hurt();
+    for(const b of eb){if(ov(b,P)){b.dead=true;hurt();}}
+    for(const p of pk){
+      if(ov(p,P)){
+        p.dead=true;beep([[1318,.05],[1760,.08]]);
+        if(p.k==='P'){P.wp=Math.min(3,P.wp+1);score+=25;}
+        else if(p.k==='S')P.shield=6;
+        else P.lives=Math.min(5,P.lives+1);
+      }
+    }
+    pb=pb.filter(b=>!b.dead&&b.x<W+20&&b.y>-10&&b.y<H+10);
+    eb=eb.filter(b=>!b.dead&&b.x>-20&&b.x<W+20&&b.y>-20&&b.y<H+20);
+    en=en.filter(e=>e.hp>0&&e.x>-60);
+    pk=pk.filter(p=>!p.dead&&p.x>-30);
+    pt=pt.filter(p=>p.l>0);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle=INK;
+    stars.forEach(s=>ctx.fillRect(s.x,s.y,s.s>60?2:1,s.s>60?2:1));
+    pk.forEach(p=>{
+      ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(p.x+1,p.y+1,p.w-2,p.h-2);
+      txt(ctx,p.k,p.x+p.w/2,p.y+1,14,'center');
+    });
+    en.forEach(e=>{if(e.wait<=0)ctx.drawImage(SP[e.type],Math.round(e.x),Math.round(e.y));});
+    if(boss&&!(boss.hit>0&&Math.floor(t*30)%2))ctx.drawImage(SP['b'+boss.n],Math.round(boss.x),Math.round(boss.y));
+    ctx.fillStyle=INK;
+    pb.forEach(b=>ctx.fillRect(b.x,b.y,b.w,b.h));
+    eb.forEach(b=>{ctx.fillStyle=INK;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.clearRect(b.x+2,b.y+2,2,2);});
+    if(!over&&!(P.inv>0&&Math.floor(t*14)%2)){
+      ctx.drawImage(SP.ship,Math.round(P.x),Math.round(P.y));
+      if(P.shield>0&&(P.shield>1.5||Math.floor(t*8)%2)){
+        ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.setLineDash([4,3]);
+        ctx.strokeRect(P.x-5,P.y-5,P.w+10,P.h+10);ctx.setLineDash([]);
+      }
+    }
+    ctx.fillStyle=INK;pt.forEach(p=>ctx.fillRect(p.x,p.y,3,3));
+    if(boss){
+      ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(140,5,200,10);
+      ctx.fillStyle=INK;ctx.fillRect(143,8,Math.max(0,194*boss.hp/boss.max),4);
+    }
+    if(bn>0&&!over)txt(ctx,'NIVEAU '+lvl,W/2,H/2-14,28,'center');
+    if(state==='clear'&&!over)txt(ctx,'BOSS VAINCU !',W/2,H/2-14,28,'center');
+  }
+  return {update,draw,press,sb:()=>['Niv '+lvl+'  Vies '+P.lives+'  Arme '+P.wp,String(score)],
+          get over(){return over;},
+          end:()=>[won?'VICTOIRE !':'PARTIE FINIE','Score '+score,'Record '+bestS]};
+}
+const GAMES={tetris:Tetris,snake:Snake,impact:Impact};
+</script>
+
+<!-- ======================= INTERFACE ======================= -->
+<script>
+/* ============ CONFIGURATION (la seule chose à modifier) ============
+   1. Sur https://web3forms.com, saisis ton adresse de réception : une clé d'accès t'est envoyée par email.
+   2. Colle cette clé ci-dessous. L'adresse reste enregistrée chez Web3Forms : elle n'est écrite nulle part dans ce fichier.
+   Note : l'envoi de fichier joint nécessite l'offre payante de Web3Forms.   */
+const ACCESS_KEY = "COLLE_TA_CLE_WEB3FORMS_ICI";
+const SUBJECT    = "Nouveau SMS";
+const FROM_NAME  = "Message web";
+const MAX_FILE   = 5*1024*1024;   // 5 Mo
+/* =================================================================== */
+
+const $=id=>document.getElementById(id);
+const scr=[...document.querySelectorAll('.scr')];
+const msg=$('msg'), mail=$('mail'), tel=$('tel'), sl=$('sl'), sr=$('sr'), lcd=$('lcd'), fileEl=$('file');
+let cur='home', homeTimer=null, attached=null, fileNote='', contact=null, fromHome=false, cerrT=null;
+const G={cur:null,raf:0,last:0,paused:false,wasOver:false,name:'',opt:0,a:null,b:null};
+
+/* --- Icônes 8 bits --- */
+const BMP={
+  env:["############","#.##....##.#","#..##..##..#","#...####...#","#....##....#","#..........#","#..........#","############"],
+  check:["........##",".......##.","#.....##..","##...##...",".##.##....","..###.....","...#......"],
+  cross:["##....##",".##..##.","..####..","...##...","..####..",".##..##.","##....##"]
+};
+function pixelIcon(name,s){
+  const rows=BMP[name],h=rows.length,w=rows[0].length;let r='';
+  rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='#')r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;}));
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w*s}" height="${h*s}" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=pixelIcon(el.dataset.icon,+el.dataset.size||4);});
+
+/* ===================== ÉMOJIS EN 8 BITS MONOCHROMES ===================== */
+/* Tout émoji saisi est redessiné en pixels (grille 16x16, une seule couleur).
+   Si l'appareil ne sait pas le dessiner (police absente, canvas indisponible), il est retiré du message. */
+let EMO_RE=null;
+try{
+  const EP='(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F)\\p{Emoji_Modifier}?';
+  EMO_RE=new RegExp('\\p{Regional_Indicator}{2}|[#*0-9]\\uFE0F?\\u20E3|'+EP+'(?:\\u200D(?:'+EP+'|\\p{Extended_Pictographic}\\uFE0F?))*','gu');
+}catch(e){EMO_RE=null;}
+const EMO_FALLBACK=/[\u2190-\u21FF\u2300-\u23FF\u25A0-\u27BF\u2900-\u297F\u2B00-\u2BFF\uFE0F\u200D]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g;
+const GN=16,GS=64,bmpCache=new Map();
+let tofuSig=null;
+function inkMask(d){const a=new Uint8Array(GS*GS);for(let i=0;i<a.length;i++)a[i]=d[i*4+3]>40?1:0;return a;}
+function drawGlyph(x,t){
+  x.clearRect(0,0,GS,GS);
+  x.font='42px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';
+  x.fillText(t,GS/2,GS/2+2);
+  return x.getImageData(0,0,GS,GS).data;
+}
+function glyphBitmap(e){
+  if(bmpCache.has(e))return bmpCache.get(e);
+  let out=null;
+  try{
+    const c=document.createElement('canvas');c.width=c.height=GS;
+    const x=c.getContext('2d',{willReadFrequently:true});
+    const d=drawGlyph(x,e),a=inkMask(d);
+    let n=0;for(let i=0;i<a.length;i++)n+=a[i];
+    if(n>=40){
+      if(!tofuSig)tofuSig=inkMask(drawGlyph(x,'\u{10FFFF}'));      // forme du « carré vide » de l'appareil
+      let diff=0;for(let i=0;i<a.length;i++)if(a[i]!==tofuSig[i])diff++;
+      if(diff>60){
+        const B=GS/GN,solid=new Uint8Array(GN*GN),lum=new Float32Array(GN*GN);
+        for(let gy=0;gy<GN;gy++)for(let gx=0;gx<GN;gx++){
+          let cov=0,ls=0;
+          for(let j=0;j<B;j++)for(let i=0;i<B;i++){
+            const p=((gy*B+j)*GS+gx*B+i)*4;
+            if(d[p+3]>40){cov++;ls+=0.299*d[p]+0.587*d[p+1]+0.114*d[p+2];}
+          }
+          solid[gy*GN+gx]=cov>=B*B/2?1:0;
+          lum[gy*GN+gx]=cov?ls/cov:255;
+        }
+        const bits=new Uint8Array(GN*GN);let any=0;
+        const sol=(x2,y2)=>x2>=0&&y2>=0&&x2<GN&&y2<GN&&solid[y2*GN+x2];
+        for(let gy=0;gy<GN;gy++)for(let gx=0;gx<GN;gx++){
+          const k=gy*GN+gx;if(!solid[k])continue;
+          const edge=!(sol(gx-1,gy)&&sol(gx+1,gy)&&sol(gx,gy-1)&&sol(gx,gy+1));
+          let on=edge||lum[k]<120;                                   // contour + parties sombres
+          if(!on&&lum[k]<170)on=((gx+gy)&1)===0;                     // tons moyens : trame en damier
+          bits[k]=on?1:0;any+=bits[k];
+        }
+        if(any>=6)out=bits;
+      }
+    }
+  }catch(err){out=null;}
+  bmpCache.set(e,out);return out;
+}
+function emoCanvas(bits){
+  const c=document.createElement('canvas');c.width=c.height=GN;
+  const x=c.getContext('2d');x.fillStyle=INK;
+  for(let i=0;i<bits.length;i++)if(bits[i])x.fillRect(i%GN,(i/GN)|0,1,1);
+  return c;
+}
+const mctx=document.createElement('canvas').getContext('2d');
+function emoWidth(e){
+  const cs=getComputedStyle(msg);
+  mctx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+  return mctx.measureText(e).width+0.3;
+}
+function stripUnrenderable(s){
+  if(!EMO_RE)return s.replace(EMO_FALLBACK,'');
+  return s.replace(EMO_RE,m=>glyphBitmap(m)?m:'');
+}
+function sanitizeEmoji(){
+  const v=msg.value;if(!v)return;
+  const pos=msg.selectionStart,before=stripUnrenderable(v.slice(0,pos)),after=stripUnrenderable(v.slice(pos));
+  if(before+after!==v){msg.value=before+after;msg.setSelectionRange(before.length,before.length);}
+}
+function syncScroll(){$('mov').scrollTop=msg.scrollTop;}
+function renderOverlay(){
+  const ov=$('mov'),v=msg.value;ov.textContent='';
+  if(!EMO_RE){ov.textContent=v+'\u200b';syncScroll();return;}
+  let last=0;
+  for(const m of v.matchAll(EMO_RE)){
+    if(m.index>last)ov.appendChild(document.createTextNode(v.slice(last,m.index)));
+    const bits=glyphBitmap(m[0]),s=document.createElement('span');s.className='em';
+    if(bits){s.style.width=emoWidth(m[0])+'px';s.appendChild(emoCanvas(bits));}
+    ov.appendChild(s);last=m.index+m[0].length;
+  }
+  ov.appendChild(document.createTextNode(v.slice(last)+'\u200b'));
+  syncScroll();
+}
+function dropLast(s){
+  if(window.Intl&&Intl.Segmenter){const a=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)];a.pop();return a.map(x=>x.segment).join('');}
+  const ch=[...s];ch.pop();return ch.join('');
+}
+msg.addEventListener('scroll',syncScroll);
+
+/* --- Heure & date --- */
+function tick(){
+  const d=new Date();
+  $('clk').textContent=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  $('dte').textContent=d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+}
+tick();setInterval(tick,15000);
+
+/* --- Compteur SMS --- */
+function counter(){
+  const n=msg.value.length,seg=Math.max(1,Math.ceil(n/160));
+  $('cnt').textContent=(seg*160-n)+'/'+seg;
+  renderOverlay();
+  if(cur==='compose')labels();
+}
+msg.addEventListener('input',e=>{if(!e.isComposing)sanitizeEmoji();counter();});
+
+/* ===================== MENUS NUMÉROTÉS ===================== */
+/* Pour ajouter un menu : ajouter une entrée dans items() du menu voulu. */
+const MENUS={
+  main:{title:'Menu',back:null,items:()=>[
+    {t:'Écrire message',go:()=>{fromHome=false;go('compose');}},
+    {t:'Jeux',go:()=>openList('games')},
+    {t:'Citations et Pensées du jour',go:()=>openQuote()}
+  ]},
+  games:{title:'Jeux',back:'main',items:()=>[
+    {t:'Pekoui',go:()=>startGame('tetris')},
+    {t:'Edan',go:()=>openList('maze')},
+    {t:'Yamehou',go:()=>startGame('impact')}
+  ]},
+  maze:{title:'Labyrinthe',back:'games',items:()=>MAZES.map((m,i)=>({t:m.name,go:()=>startGame('snake',i)}))},
+  share:{title:'Partager',back:()=>go('quote'),
+    info:()=>shareNote||'Image 8 bits de la pensée du jour',
+    items:()=>[
+      {t:'Partager en 1:1',go:()=>shareQuote('1:1','share')},
+      {t:'Partager en 9:16',go:()=>shareQuote('9:16','share')},
+      {t:'Enregistrer en 1:1',go:()=>shareQuote('1:1','save')},
+      {t:'Enregistrer en 9:16',go:()=>shareQuote('9:16','save')}
+    ]},
+  attach:{title:'Fichier joint',back:()=>go('contact'),
+    info:()=>fileNote||(attached?('Joint : '+shorten(attached.name)+' ('+size(attached.size)+')'):'Aucun fichier (facultatif)'),
+    items:()=>[
+      {t:'Choisir un fichier',go:()=>fileEl.click()},
+      {t:'Retirer le fichier',go:()=>{attached=null;fileNote='';fileEl.value='';renderList();}},
+      {t:'Envoyer le message',go:()=>send()}
+    ]}
+};
+const L={id:'main',sel:0,top:0};
+function shorten(s){return s.length>26?s.slice(0,12)+'…'+s.slice(-12):s;}
+function size(n){return n<1024*1024?Math.max(1,Math.round(n/1024))+' Ko':(n/1024/1024).toFixed(1)+' Mo';}
+function openList(id,keep){
+  L.id=id;if(!keep){L.sel=0;L.top=0;}
+  go('list');renderList();
+}
+function renderList(){
+  const M=MENUS[L.id],items=M.items(),info=M.info?M.info():'',win=info?5:6;
+  if(L.sel<L.top)L.top=L.sel;
+  if(L.sel>=L.top+win)L.top=L.sel-win+1;
+  $('lt').textContent=M.title;$('lc').textContent=(L.sel+1)+'/'+items.length;
+  const box=$('lrows');box.innerHTML='';
+  items.slice(L.top,L.top+win).forEach((it,k)=>{
+    const i=L.top+k,d=document.createElement('div');
+    d.className='item'+(i===L.sel?' sel':'');d.textContent=(i+1)+' '+it.t;
+    d.addEventListener('click',()=>{L.sel=i;beep([[880,.05]]);activate();});
+    box.appendChild(d);
+  });
+  $('linfo').textContent=info;
+}
+function activate(){const it=MENUS[L.id].items()[L.sel];if(it)it.go();}
+function listMove(d){
+  const n=MENUS[L.id].items().length;
+  L.sel=(L.sel+d+n)%n;renderList();beep([[660,.02]]);
+}
+function listBack(){
+  const b=MENUS[L.id].back;
+  if(!b)go('home');else if(typeof b==='function')b();else openList(b,true);
+}
+fileEl.addEventListener('change',()=>{
+  const f=fileEl.files&&fileEl.files[0];
+  if(!f)return;
+  if(f.size>MAX_FILE){attached=null;fileNote='Trop lourd : 5 Mo maximum';fileEl.value='';}
+  else{attached=f;fileNote='';}
+  if(cur==='list')renderList();
+});
+
+/* ===================== CONTACT OBLIGATOIRE ===================== */
+function flashErr(t){
+  const box=$('cerr');clearTimeout(cerrT);
+  box.textContent=t;box.classList.add('bad');beep([[220,.15]]);
+  cerrT=setTimeout(()=>{box.textContent='';box.classList.remove('bad');},2000);
+}
+function checkContact(){
+  const e=mail.value.trim(),t=tel.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){flashErr('Saisir un email valide');return null;}
+  const digits=t.replace(/\D/g,'');
+  if(t&&!(/^\+?[\d\s().-]+$/.test(t)&&digits.length>=8&&digits.length<=15)){flashErr('Numéro invalide');return null;}
+  return {email:e,tel:t};
+}
+
+/* ===================== CITATIONS ET PENSÉES DU JOUR ===================== */
+/* Une entrée = [texte, auteur]. Ajoute les tiennes à la suite : l'ordre est mélangé une fois pour toutes,
+   puis une nouvelle entrée est affichée chaque jour (sans répétition avant d'avoir tout parcouru : 375 jours). */
+const QUOTES=[
+  ["On ne pleure pas le caméléon après avoir mis le feu à la forêt.","Proverbe togolais"],
+  ["Là où le cœur est, les pieds n'hésitent pas à y aller.","Proverbe togolais"],
+  ["Nul ne sait ce que demain apportera.","Proverbe togolais"],
+  ["Si tu pars, dis au revoir : à ton retour tu seras bien accueilli.","Proverbe togolais"],
+  ["Ce qu'on a semé tôt produit beaucoup.","Proverbe togolais"],
+  ["Qui n'a pas traversé le fleuve n'insulte pas la gueule du caïman.","Proverbe togolais"],
+  ["Le bâton du berger ne tue pas les moutons.","Proverbe togolais"],
+  ["La voix douce obtient tout du chef.","Proverbe togolais"],
+  ["Le destin est aussi changeant que la peau du caméléon.","Proverbe togolais"],
+  ["L'argent vient à qui sait attendre.","Proverbe togolais"],
+  ["Qui est riche sans être généreux est pauvre.","Proverbe togolais"],
+  ["On ne peut plus avaler la salive qu'on a crachée.","Proverbe togolais"],
+  ["Arbre solitaire, le vent le fait tomber.","Proverbe togolais"],
+  ["La parole prononcée ne revient pas dans la bouche.","Proverbe togolais"],
+  ["Soleil levé ne peut se cacher.","Proverbe togolais"],
+  ["Que la bouche dise du bien à son propriétaire.","Proverbe togolais"],
+  ["Je pense, donc je suis.","René Descartes"],
+  ["Le cœur a ses raisons que la raison ne connaît point.","Blaise Pascal"],
+  ["L'homme n'est qu'un roseau, le plus faible de la nature ; mais c'est un roseau pensant.","Blaise Pascal"],
+  ["Que sais-je ?","Michel de Montaigne"],
+  ["La plus grande chose du monde, c'est de savoir être à soi.","Michel de Montaigne"],
+  ["Il n'est pas de vent favorable pour qui ne sait où il va.","Sénèque"],
+  ["Ce n'est pas que nous ayons peu de temps, c'est que nous en perdons beaucoup.","Sénèque"],
+  ["La vie, si tu sais l'utiliser, est longue.","Sénèque"],
+  ["Ce ne sont pas les choses qui troublent les hommes, mais les jugements qu'ils portent sur elles.","Épictète"],
+  ["La meilleure vengeance est de ne pas ressembler à celui qui t'a fait du tort.","Marc Aurèle"],
+  ["Notre vie est ce que nos pensées en font.","Marc Aurèle"],
+  ["Un voyage de mille lieues commence toujours par un premier pas.","Lao Tseu"],
+  ["Peu importe la lenteur, pourvu que tu ne t'arrêtes pas.","Confucius"],
+  ["Ce que tu ne veux pas qu'on te fasse, ne le fais pas aux autres.","Confucius"],
+  ["Je sais que je ne sais rien.","Socrate"],
+  ["On ne se baigne jamais deux fois dans le même fleuve.","Héraclite"],
+  ["Le commencement est la plus importante partie du travail.","Platon"],
+  ["L'espoir est le rêve de l'homme éveillé.","Aristote"],
+  ["Tant qu'il y a de la vie, il y a de l'espoir.","Cicéron"],
+  ["Il faut cultiver notre jardin.","Voltaire"],
+  ["Le doute n'est pas une condition agréable, mais la certitude est absurde.","Voltaire"],
+  ["L'homme est né libre, et partout il est dans les fers.","Jean-Jacques Rousseau"],
+  ["Patience et longueur de temps font plus que force ni que rage.","Jean de La Fontaine"],
+  ["On a souvent besoin d'un plus petit que soi.","Jean de La Fontaine"],
+  ["Rien ne sert de courir ; il faut partir à point.","Jean de La Fontaine"],
+  ["L'esprit est toujours la dupe du cœur.","La Rochefoucauld"],
+  ["Il faut rire avant que d'être heureux, de peur de mourir sans avoir ri.","La Bruyère"],
+  ["Pour exécuter de grandes choses, il faut vivre comme si on ne devait jamais mourir.","Vauvenargues"],
+  ["Les grandes pensées viennent du cœur.","Vauvenargues"],
+  ["Le plus perdu de tous les jours est celui où l'on n'a pas ri.","Chamfort"],
+  ["Ceux qui vivent, ce sont ceux qui luttent.","Victor Hugo"],
+  ["Rien n'est plus puissant qu'une idée dont l'heure est venue.","Victor Hugo"],
+  ["Ce qui ne me tue pas me rend plus fort.","Friedrich Nietzsche"],
+  ["L'espérance est un risque à courir.","Georges Bernanos"],
+  ["Le pessimisme est d'humeur, l'optimisme est de volonté.","Alain"],
+  ["Le vent se lève ! Il faut tenter de vivre !","Paul Valéry"],
+  ["Si tu n'as pas de dents, mieux vaut que le régime de noix soit mûr.","Proverbe togolais"],
+  ["C'est le couteau d'une personne familière qui tue.","Proverbe togolais"],
+  ["Qui sort avec un malade sait comment dort ce dernier.","Proverbe togolais"],
+  ["Quand la bouche est pleine, la barbe reçoit les miettes.","Proverbe togolais"],
+  ["Dieu ne place pas le bossu sur le dos.","Proverbe togolais"],
+  ["Le maïs n'a jamais raison devant le tribunal des coqs.","Proverbe togolais"],
+  ["Seul, on va plus vite ; ensemble, on va plus loin.","Proverbe africain"],
+  ["Il faut tout un village pour élever un enfant.","Proverbe africain"],
+  ["Tant que les lions n'auront pas leurs propres historiens, l'histoire de la chasse glorifiera toujours le chasseur.","Proverbe africain"],
+  ["Le mensonge a beau courir un an, la vérité le rattrape en un jour.","Proverbe africain"],
+  ["L'eau chaude n'oublie pas qu'elle a été froide.","Proverbe africain"],
+  ["Le tronc d'arbre aura beau séjourner dans l'eau, il ne deviendra jamais un crocodile.","Proverbe africain"],
+  ["Ce qu'un vieillard assis voit, un jeune debout ne le voit pas.","Proverbe africain"],
+  ["Si tu ne sais pas où tu vas, regarde d'où tu viens.","Proverbe akan"],
+  ["Quand les toiles d'araignée s'unissent, elles peuvent arrêter un lion.","Proverbe éthiopien"],
+  ["Celui qui ne sait pas danser dit que le sol est inégal.","Proverbe africain"],
+  ["Un seul arbre ne fait pas la forêt.","Proverbe africain"],
+  ["Quand deux éléphants se battent, c'est l'herbe qui souffre.","Proverbe africain"],
+  ["Le savoir est comme un baobab : un seul homme ne peut l'embrasser.","Proverbe africain"],
+  ["Une personne est une personne grâce aux autres personnes.","Proverbe zoulou (ubuntu)"],
+  ["Petit à petit, l'oiseau fait son nid.","Proverbe français"],
+  ["Rome ne s'est pas faite en un jour.","Proverbe français"],
+  ["Qui sème le vent récolte la tempête.","Proverbe français"],
+  ["Mieux vaut tard que jamais.","Proverbe français"],
+  ["L'union fait la force.","Proverbe français"],
+  ["Après la pluie, le beau temps.","Proverbe français"],
+  ["Tout vient à point à qui sait attendre.","Proverbe français"],
+  ["Les petits ruisseaux font les grandes rivières.","Proverbe français"],
+  ["Il n'est pire sourd que celui qui ne veut pas entendre.","Proverbe français"],
+  ["À cœur vaillant, rien d'impossible.","Proverbe français"],
+  ["Qui ne risque rien n'a rien.","Proverbe français"],
+  ["Pierre qui roule n'amasse pas mousse.","Proverbe français"],
+  ["Il n'y a pas de fumée sans feu.","Proverbe français"],
+  ["L'habit ne fait pas le moine.","Proverbe français"],
+  ["La nuit porte conseil.","Proverbe français"],
+  ["Qui veut voyager loin ménage sa monture.","Proverbe français"],
+  ["Chose promise, chose due.","Proverbe français"],
+  ["Il faut battre le fer quand il est chaud.","Proverbe français"],
+  ["Un tiens vaut mieux que deux tu l'auras.","Proverbe français"],
+  ["Qui se ressemble s'assemble.","Proverbe français"],
+  ["L'appétit vient en mangeant.","Proverbe français"],
+  ["Mieux vaut prévenir que guérir.","Proverbe français"],
+  ["Une hirondelle ne fait pas le printemps.","Proverbe français"],
+  ["Quand le chat n'est pas là, les souris dansent.","Proverbe français"],
+  ["Il ne faut pas vendre la peau de l'ours avant de l'avoir tué.","Proverbe français"],
+  ["Tout ce qui brille n'est pas or.","Proverbe français"],
+  ["Les bons comptes font les bons amis.","Proverbe français"],
+  ["Aux grands maux, les grands remèdes.","Proverbe français"],
+  ["Mieux vaut être seul que mal accompagné.","Proverbe français"],
+  ["Qui trop embrasse mal étreint.","Proverbe français"],
+  ["Il faut tourner sept fois sa langue dans sa bouche avant de parler.","Proverbe français"],
+  ["Le temps guérit toutes les blessures.","Proverbe français"],
+  ["L'erreur est humaine.","Proverbe français"],
+  ["Nul n'est prophète en son pays.","Proverbe français"],
+  ["On ne fait pas d'omelette sans casser des œufs.","Proverbe français"],
+  ["Rira bien qui rira le dernier.","Proverbe français"],
+  ["Il n'y a que les montagnes qui ne se rencontrent pas.","Proverbe français"],
+  ["Il n'est jamais trop tard pour bien faire.","Proverbe français"],
+  ["Un homme averti en vaut deux.","Proverbe français"],
+  ["Bien faire et laisser dire.","Proverbe français"],
+  ["Il faut de tout pour faire un monde.","Proverbe français"],
+  ["On récolte ce que l'on sème.","Proverbe français"],
+  ["La vérité sort de la bouche des enfants.","Proverbe français"],
+  ["Ventre affamé n'a pas d'oreilles.","Proverbe français"],
+  ["À l'œuvre, on connaît l'artisan.","Proverbe français"],
+  ["L'avenir appartient à ceux qui se lèvent tôt.","Proverbe français"],
+  ["La parole est d'argent, le silence est d'or.","Proverbe français"],
+  ["La patience vient à bout de tout.","Proverbe français"],
+  ["Les cordonniers sont les plus mal chaussés.","Proverbe français"],
+  ["Qui court deux lièvres à la fois n'en prend aucun.","Proverbe français"],
+  ["Le chien aboie, la caravane passe.","Proverbe arabe"],
+  ["Celui qui a la santé a l'espoir, et celui qui a l'espoir a tout.","Proverbe arabe"],
+  ["La patience est la clé du soulagement.","Proverbe arabe"],
+  ["Quand on veut, on trouve un moyen ; quand on ne veut pas, on trouve une excuse.","Proverbe arabe"],
+  ["Tombe sept fois, relève-toi huit.","Proverbe japonais"],
+  ["Le singe aussi tombe de l'arbre.","Proverbe japonais"],
+  ["Le bambou plie mais ne rompt pas.","Proverbe japonais"],
+  ["Quand le sage montre la lune, l'imbécile regarde le doigt.","Proverbe chinois"],
+  ["Il vaut mieux allumer une bougie que maudire les ténèbres.","Proverbe chinois"],
+  ["Le meilleur moment pour planter un arbre était il y a vingt ans. Le deuxième meilleur moment, c'est maintenant.","Proverbe chinois"],
+  ["Celui qui pose une question est bête cinq minutes ; celui qui n'en pose pas reste bête toute sa vie.","Proverbe chinois"],
+  ["Qui déplace la montagne commence par déplacer les petites pierres.","Proverbe chinois"],
+  ["Si tu es patient dans un moment de colère, tu échapperas à cent jours de tristesse.","Proverbe chinois"],
+  ["Tu ne peux empêcher les oiseaux du chagrin de voler au-dessus de ta tête, mais tu peux les empêcher d'y faire leur nid.","Proverbe chinois"],
+  ["Les yeux ont peur, les mains font.","Proverbe russe"],
+  ["Les paroles s'envolent, les écrits restent.","Proverbe latin"],
+  ["La fortune sourit aux audacieux.","Proverbe latin"],
+  ["Qui va piano va sano.","Proverbe italien"],
+  ["Il y a un temps pour tout, un temps pour toute chose sous le ciel.","Ecclésiaste"],
+  ["Vanité des vanités, tout est vanité.","Ecclésiaste"],
+  ["Une réponse douce calme la fureur.","Livre des Proverbes"],
+  ["Mieux vaut un morceau de pain sec avec la paix qu'une maison pleine de viandes avec la discorde.","Livre des Proverbes"],
+  ["Aime ton prochain comme toi-même.","Bible"],
+  ["À chaque jour suffit sa peine.","Évangile selon Matthieu"],
+  ["Heureux les artisans de paix, car ils seront appelés fils de Dieu.","Évangile selon Matthieu"],
+  ["Connais-toi toi-même.","Inscription du temple de Delphes"],
+  ["Rien de trop.","Inscription du temple de Delphes"],
+  ["Une vie sans examen ne vaut pas la peine d'être vécue.","Socrate"],
+  ["Nul n'est méchant volontairement.","Platon"],
+  ["L'étonnement est le propre du philosophe.","Platon"],
+  ["L'homme est un animal politique.","Aristote"],
+  ["Le bonheur dépend de nous.","Aristote"],
+  ["Ce que nous devons apprendre à faire, nous l'apprenons en le faisant.","Aristote"],
+  ["Un ami est une âme qui habite deux corps.","Aristote"],
+  ["Rien n'est suffisant pour celui pour qui le suffisant est peu.","Épicure"],
+  ["Quand nous sommes, la mort n'est pas là ; et quand la mort est là, nous ne sommes plus.","Épicure"],
+  ["Le caractère d'un homme est son destin.","Héraclite"],
+  ["Le plus sage, c'est le temps, car il découvre tout.","Thalès"],
+  ["Si vous avez un jardin et une bibliothèque, vous avez tout ce qu'il vous faut.","Cicéron"],
+  ["La vie des morts est placée dans la mémoire des vivants.","Cicéron"],
+  ["Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.","Sénèque"],
+  ["Tant que tu vis, apprends à vivre.","Sénèque"],
+  ["Nous souffrons plus souvent en imagination que dans la réalité.","Sénèque"],
+  ["C'est une partie de la guérison que de vouloir guérir.","Sénèque"],
+  ["Les hommes, tandis qu'ils enseignent, apprennent.","Sénèque"],
+  ["Parmi les choses, les unes dépendent de nous, les autres n'en dépendent pas.","Épictète"],
+  ["Ce qui n'est pas utile à l'essaim n'est pas utile à l'abeille.","Marc Aurèle"],
+  ["L'âme se teint de la couleur de ses pensées.","Marc Aurèle"],
+  ["Cueille le jour présent, en te fiant le moins possible au lendemain.","Horace"],
+  ["Qui a commencé a fait la moitié de l'ouvrage.","Horace"],
+  ["Je suis homme, et rien de ce qui est humain ne m'est étranger.","Térence"],
+  ["Le travail vient à bout de tout.","Virgile"],
+  ["La goutte d'eau creuse la pierre, non par sa force, mais en tombant souvent.","Ovide"],
+  ["La vie est courte, l'art est long.","Hippocrate"],
+  ["Un esprit n'est pas un vase qu'il faut remplir, mais un feu qu'il faut allumer.","Plutarque"],
+  ["Aime, et fais ce que tu veux.","Saint Augustin"],
+  ["Celui qui connaît les autres est sage ; celui qui se connaît lui-même est éclairé.","Lao Tseu"],
+  ["Celui qui sait se contenter est riche.","Lao Tseu"],
+  ["Un arbre qu'on ne peut embrasser est né d'un germe minuscule.","Lao Tseu"],
+  ["Apprendre sans réfléchir est vain ; réfléchir sans apprendre est dangereux.","Confucius"],
+  ["L'homme supérieur est exigeant envers lui-même ; l'homme vulgaire est exigeant envers les autres.","Confucius"],
+  ["Mieux vaut un seul mot qui apporte la paix que mille mots vides.","Dhammapada"],
+  ["La haine ne cesse jamais par la haine ; elle cesse par l'amour.","Dhammapada"],
+  ["Soumettre l'armée ennemie sans combat est le comble de l'habileté.","Sun Tzu"],
+  ["Les plus grandes âmes sont capables des plus grands vices, aussi bien que des plus grandes vertus.","René Descartes"],
+  ["Philosopher, c'est apprendre à mourir.","Michel de Montaigne"],
+  ["Je ne peins pas l'être, je peins le passage.","Michel de Montaigne"],
+  ["Je suis moi-même la matière de mon livre.","Michel de Montaigne"],
+  ["Parce que c'était lui, parce que c'était moi.","Michel de Montaigne"],
+  ["La plus expresse marque de la sagesse, c'est une réjouissance constante.","Michel de Montaigne"],
+  ["Qui craint de souffrir souffre déjà de ce qu'il craint.","Michel de Montaigne"],
+  ["Science sans conscience n'est que ruine de l'âme.","Rabelais"],
+  ["Rire est le propre de l'homme.","Rabelais"],
+  ["Fais ce que voudras.","Rabelais"],
+  ["Heureux qui, comme Ulysse, a fait un beau voyage.","Joachim Du Bellay"],
+  ["Cueillez dès aujourd'hui les roses de la vie.","Pierre de Ronsard"],
+  ["Le bon sens est la chose du monde la mieux partagée.","René Descartes"],
+  ["Il ne suffit pas d'avoir l'esprit bon, mais le principal est de l'appliquer bien.","René Descartes"],
+  ["Tout le malheur des hommes vient d'une seule chose : ne savoir pas demeurer en repos dans une chambre.","Blaise Pascal"],
+  ["Le silence éternel de ces espaces infinis m'effraie.","Blaise Pascal"],
+  ["Qui veut faire l'ange fait la bête.","Blaise Pascal"],
+  ["Toute notre dignité consiste donc en la pensée.","Blaise Pascal"],
+  ["La dernière chose qu'on trouve en faisant un ouvrage est de savoir celle qu'il faut mettre la première.","Blaise Pascal"],
+  ["Ne pas rire, ne pas pleurer, ne pas haïr, mais comprendre.","Spinoza"],
+  ["La paix n'est pas l'absence de guerre ; c'est une vertu qui naît de la force d'âme.","Spinoza"],
+  ["À vaincre sans péril, on triomphe sans gloire.","Pierre Corneille"],
+  ["La valeur n'attend pas le nombre des années.","Pierre Corneille"],
+  ["Le temps est un grand maître, il règle bien des choses.","Pierre Corneille"],
+  ["Il faut manger pour vivre et non pas vivre pour manger.","Molière"],
+  ["C'est une étrange entreprise que celle de faire rire les honnêtes gens.","Molière"],
+  ["Je t'aimais inconstant, qu'aurais-je fait fidèle ?","Jean Racine"],
+  ["Ce qui se conçoit bien s'énonce clairement, et les mots pour le dire arrivent aisément.","Nicolas Boileau"],
+  ["Hâtez-vous lentement.","Nicolas Boileau"],
+  ["Un sot trouve toujours un plus sot qui l'admire.","Nicolas Boileau"],
+  ["La raison du plus fort est toujours la meilleure.","Jean de La Fontaine"],
+  ["Tel est pris qui croyait prendre.","Jean de La Fontaine"],
+  ["Aide-toi, le ciel t'aidera.","Jean de La Fontaine"],
+  ["Travaillez, prenez de la peine : c'est le fonds qui manque le moins.","Jean de La Fontaine"],
+  ["Je plie, et ne romps pas.","Jean de La Fontaine"],
+  ["Rien n'est si dangereux qu'un ignorant ami ; mieux vaudrait un sage ennemi.","Jean de La Fontaine"],
+  ["Ne forçons point notre talent ; nous ne ferions rien avec grâce.","Jean de La Fontaine"],
+  ["Nous avons tous assez de force pour supporter les maux d'autrui.","La Rochefoucauld"],
+  ["Le soleil ni la mort ne se peuvent regarder fixement.","La Rochefoucauld"],
+  ["Les vices entrent dans la composition des vertus comme les poisons entrent dans la composition des remèdes.","La Rochefoucauld"],
+  ["On n'est jamais si heureux ni si malheureux qu'on s'imagine.","La Rochefoucauld"],
+  ["Le plaisir de la critique nous ôte celui d'être vivement touchés de très belles choses.","La Bruyère"],
+  ["La clarté est la bonne foi des philosophes.","Vauvenargues"],
+  ["Quand on n'a pas ce que l'on aime, il faut aimer ce que l'on a.","Bussy-Rabutin"],
+  ["Ose savoir ! Aie le courage de te servir de ton propre entendement.","Emmanuel Kant"],
+  ["Vivre n'est pas respirer, c'est agir.","Jean-Jacques Rousseau"],
+  ["Pour qu'on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir.","Montesquieu"],
+  ["Je n'ai jamais eu de chagrin qu'une heure de lecture n'ait dissipé.","Montesquieu"],
+  ["Le mieux est l'ennemi du bien.","Voltaire"],
+  ["Le travail éloigne de nous trois grands maux : l'ennui, le vice et le besoin.","Voltaire"],
+  ["Tous les genres sont bons, hors le genre ennuyeux.","Voltaire"],
+  ["Le secret d'ennuyer est celui de tout dire.","Voltaire"],
+  ["Enseigner, c'est apprendre deux fois.","Joseph Joubert"],
+  ["Un roman est un miroir qu'on promène le long d'un chemin.","Stendhal"],
+  ["La beauté n'est que la promesse du bonheur.","Stendhal"],
+  ["Le hasard est le plus grand romancier du monde.","Honoré de Balzac"],
+  ["L'avenir a plusieurs noms : pour les faibles, c'est l'inaccessible ; pour les timides, c'est l'inconnu ; pour les vaillants, c'est l'idéal.","Victor Hugo"],
+  ["Tout ce qui augmente la liberté augmente la responsabilité.","Victor Hugo"],
+  ["Aimer, c'est agir.","Victor Hugo"],
+  ["La musique exprime ce qui ne peut être dit et sur quoi il est impossible de rester silencieux.","Victor Hugo"],
+  ["Rien ne nous rend si grands qu'une grande douleur.","Alfred de Musset"],
+  ["Un seul être vous manque, et tout est dépeuplé.","Alphonse de Lamartine"],
+  ["Seul le silence est grand ; tout le reste est faiblesse.","Alfred de Vigny"],
+  ["Attendre et espérer.","Alexandre Dumas"],
+  ["Il n'y a qu'un bonheur dans la vie, c'est d'aimer et d'être aimé.","George Sand"],
+  ["Il faut être toujours ivre.","Charles Baudelaire"],
+  ["Le génie, c'est l'enfance retrouvée à volonté.","Charles Baudelaire"],
+  ["Là, tout n'est qu'ordre et beauté, luxe, calme et volupté.","Charles Baudelaire"],
+  ["Je est un autre.","Arthur Rimbaud"],
+  ["Il faut être absolument moderne.","Arthur Rimbaud"],
+  ["Il pleure dans mon cœur comme il pleut sur la ville.","Paul Verlaine"],
+  ["La vie, voyez-vous, ça n'est jamais si bon ni si mauvais qu'on croit.","Guy de Maupassant"],
+  ["Plus ça change, plus c'est la même chose.","Alphonse Karr"],
+  ["La vérité est en marche et rien ne l'arrêtera.","Émile Zola"],
+  ["Le hasard ne favorise que les esprits préparés.","Louis Pasteur"],
+  ["La science n'a pas de patrie, parce que le savoir est le patrimoine de l'humanité.","Louis Pasteur"],
+  ["Qui ne sait pas ce qu'il cherche ne comprend pas ce qu'il trouve.","Claude Bernard"],
+  ["La vie oscille comme un pendule entre la douleur et l'ennui.","Arthur Schopenhauer"],
+  ["La vie ne peut être comprise qu'en regardant en arrière, mais elle doit être vécue en regardant en avant.","Søren Kierkegaard"],
+  ["Il faut porter en soi un chaos pour pouvoir donner naissance à une étoile dansante.","Friedrich Nietzsche"],
+  ["Sans la musique, la vie serait une erreur.","Friedrich Nietzsche"],
+  ["Celui qui a un pourquoi qui lui tient lieu de but peut supporter presque tous les comment.","Friedrich Nietzsche"],
+  ["Le courage, c'est d'aller à l'idéal et de comprendre le réel.","Jean Jaurès"],
+  ["On n'enseigne pas ce que l'on sait ou ce que l'on croit savoir : on n'enseigne et on ne peut enseigner que ce que l'on est.","Jean Jaurès"],
+  ["Le véritable voyage de découverte ne consiste pas à chercher de nouveaux paysages, mais à avoir de nouveaux yeux.","Marcel Proust"],
+  ["Soyons reconnaissants aux personnes qui nous donnent du bonheur ; elles sont les charmants jardiniers par qui nos âmes sont fleuries.","Marcel Proust"],
+  ["Il faut suivre sa pente, pourvu que ce soit en montant.","André Gide"],
+  ["C'est la nuit qu'il est beau de croire à la lumière.","Edmond Rostand"],
+  ["On ne se bat pas dans l'espoir du succès ! Non ! non, c'est bien plus beau lorsque c'est inutile !","Edmond Rostand"],
+  ["Il est grand temps de rallumer les étoiles.","Guillaume Apollinaire"],
+  ["Il y a un autre monde mais il est dans celui-ci.","Paul Éluard"],
+  ["Il n'y a pas d'amour heureux.","Louis Aragon"],
+  ["Impose ta chance, serre ton bonheur et va vers ton risque. À te regarder, ils s'habitueront.","René Char"],
+  ["Le tact dans l'audace, c'est de savoir jusqu'où on peut aller trop loin.","Jean Cocteau"],
+  ["Les enfants qui s'aiment s'embrassent debout contre les portes de la nuit.","Jacques Prévert"],
+  ["Tout bonheur est un chef-d'œuvre : la moindre erreur le fausse, la moindre hésitation l'altère, la moindre lourdeur le dépare, la moindre sottise l'abêtit.","Marguerite Yourcenar"],
+  ["Essayer encore. Rater encore. Rater mieux.","Samuel Beckett"],
+  ["L'art est un anti-destin.","André Malraux"],
+  ["Il n'y a qu'un héroïsme au monde : c'est de voir le monde tel qu'il est, et de l'aimer.","Romain Rolland"],
+  ["Pense en homme d'action, agis en homme de pensée.","Henri Bergson"],
+  ["Rien n'est plus dangereux qu'une idée, quand on n'a qu'une idée.","Alain"],
+  ["Penser, c'est dire non.","Alain"],
+  ["On ne peut rien fonder sur l'opinion : il faut d'abord la détruire.","Gaston Bachelard"],
+  ["Tout commence en mystique et finit en politique.","Charles Péguy"],
+  ["Entre deux mots il faut choisir le moindre.","Paul Valéry"],
+  ["Ce qui est simple est toujours faux. Ce qui ne l'est pas est inutilisable.","Paul Valéry"],
+  ["L'existence précède l'essence.","Jean-Paul Sartre"],
+  ["L'homme est condamné à être libre.","Jean-Paul Sartre"],
+  ["On ne naît pas femme : on le devient.","Simone de Beauvoir"],
+  ["L'attention est la forme la plus rare et la plus pure de la générosité.","Simone Weil"],
+  ["Il faut imaginer Sisyphe heureux.","Albert Camus"],
+  ["La vraie générosité envers l'avenir consiste à tout donner au présent.","Albert Camus"],
+  ["Mal nommer un objet, c'est ajouter au malheur de ce monde.","Albert Camus"],
+  ["Je me révolte, donc nous sommes.","Albert Camus"],
+  ["Il n'y a pas de honte à préférer le bonheur.","Albert Camus"],
+  ["Le monde est beau, et hors de lui, point de salut.","Albert Camus"],
+  ["L'homme est la seule créature qui refuse d'être ce qu'elle est.","Albert Camus"],
+  ["On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux.","Antoine de Saint-Exupéry"],
+  ["Pour ce qui est de l'avenir, il ne s'agit pas de le prévoir, mais de le rendre possible.","Antoine de Saint-Exupéry"],
+  ["Tu deviens responsable pour toujours de ce que tu as apprivoisé.","Antoine de Saint-Exupéry"],
+  ["Si tu diffères de moi, mon frère, loin de me léser, tu m'enrichis.","Antoine de Saint-Exupéry"],
+  ["Aimer, ce n'est pas se regarder l'un l'autre, c'est regarder ensemble dans la même direction.","Antoine de Saint-Exupéry"],
+  ["C'est le temps que tu as perdu pour ta rose qui fait ta rose si importante.","Antoine de Saint-Exupéry"],
+  ["Ce qui embellit le désert, c'est qu'il cache un puits quelque part.","Antoine de Saint-Exupéry"],
+  ["Vivre, c'est naître lentement.","Antoine de Saint-Exupéry"],
+  ["L'important dans la vie, ce n'est point le triomphe, mais le combat ; l'essentiel, ce n'est pas d'avoir vaincu, mais de s'être bien battu.","Pierre de Coubertin"],
+  ["En Afrique, quand un vieillard meurt, c'est une bibliothèque qui brûle.","Amadou Hampâté Bâ"],
+  ["Les morts ne sont pas morts.","Birago Diop"],
+  ["Écoute plus souvent les choses que les êtres.","Birago Diop"],
+  ["Ma bouche sera la bouche des malheurs qui n'ont point de bouche.","Aimé Césaire"],
+  ["La culture est au commencement et à la fin de tout développement.","Léopold Sédar Senghor"],
+  ["Agis dans ton lieu, pense avec le monde.","Édouard Glissant"],
+  ["Chaque génération doit, dans une relative opacité, découvrir sa mission, la remplir ou la trahir.","Frantz Fanon"],
+  ["Armez-vous de science jusqu'aux dents.","Cheikh Anta Diop"],
+  ["On ne développe pas, on se développe.","Joseph Ki-Zerbo"],
+  ["Assis sur la natte d'autrui, on est toujours à terre.","Joseph Ki-Zerbo"],
+  ["Il faut oser inventer l'avenir.","Thomas Sankara"],
+  ["La paix n'est pas un mot, c'est un comportement.","Félix Houphouët-Boigny"],
+  ["Cela semble toujours impossible, jusqu'à ce qu'on le fasse.","Nelson Mandela"],
+  ["L'éducation est l'arme la plus puissante pour changer le monde.","Nelson Mandela"],
+  ["Le courage n'est pas l'absence de peur, mais la capacité de la vaincre.","Nelson Mandela"],
+  ["L'imagination est plus importante que le savoir.","Albert Einstein"],
+  ["La vie, c'est comme une bicyclette : il faut avancer pour ne pas perdre l'équilibre.","Albert Einstein"],
+  ["Dans la vie, rien n'est à craindre, tout est à comprendre.","Marie Curie"],
+  ["Le génie, c'est un pour cent d'inspiration et quatre-vingt-dix-neuf pour cent de transpiration.","Thomas Edison"],
+  ["La non-violence est la plus grande force dont l'humanité dispose.","Gandhi"],
+  ["L'obscurité ne peut chasser l'obscurité ; seule la lumière le peut.","Martin Luther King"],
+  ["Ce que nous faisons n'est qu'une goutte d'eau dans l'océan. Mais si cette goutte n'existait pas, l'océan serait plus petit.","Mère Teresa"],
+  ["Quelle chose merveilleuse que personne n'ait besoin d'attendre un seul instant avant de commencer à améliorer le monde.","Anne Frank"],
+  ["Tout le monde pense à changer le monde, mais personne ne pense à se changer soi-même.","Léon Tolstoï"],
+  ["Les familles heureuses se ressemblent toutes ; les familles malheureuses le sont chacune à leur façon.","Léon Tolstoï"],
+  ["La beauté sauvera le monde.","Fiodor Dostoïevski"],
+  ["Soyez vous-même, tous les autres sont déjà pris.","Oscar Wilde"],
+  ["Nous sommes faits de la même étoffe que les songes.","William Shakespeare"],
+  ["Être ou ne pas être, telle est la question.","William Shakespeare"],
+  ["Rien n'est plus terrible que l'ignorance en action.","Goethe"],
+  ["Quand on veut vraiment quelque chose, tout l'univers conspire à nous permettre de réaliser notre rêve.","Paulo Coelho"],
+  ["L'exemple n'est pas la meilleure façon d'influencer les autres, c'est la seule.","Albert Schweitzer"],
+  ["La seule chose dont nous devons avoir peur, c'est la peur elle-même.","Franklin D. Roosevelt"],
+  ["Ce que tu es parle si fort que je n'entends pas ce que tu dis.","Ralph Waldo Emerson"],
+  ["Soyez gentils chaque fois que c'est possible. Et c'est toujours possible.","Dalaï-lama"],
+  ["Vos enfants ne sont pas vos enfants.","Khalil Gibran"],
+  ["La vie nous est donnée ; nous la gagnons en la donnant.","Rabindranath Tagore"],
+  ["Restez affamés, restez fous.","Steve Jobs"],
+  ["Dis-moi et j'oublie, enseigne-moi et je me souviens, implique-moi et j'apprends.","Benjamin Franklin"],
+  ["Je rêve ma peinture, puis je peins mon rêve.","Vincent van Gogh"],
+  ["Créer, c'est exprimer ce que l'on a en soi.","Henri Matisse"],
+  ["Fais ce que tu peux, avec ce que tu as, là où tu es.","Theodore Roosevelt"],
+  ["Celui qui lit beaucoup et marche beaucoup voit beaucoup et sait beaucoup.","Miguel de Cervantès"],
+  ["La liberté, Sancho, est l'un des dons les plus précieux que le ciel ait faits aux hommes.","Miguel de Cervantès"],
+  ["Aide-moi à faire seul.","Maria Montessori"],
+  ["Il n'est de richesse que d'hommes.","Jean Bodin"],
+  ["Les grands esprits se rencontrent.","Proverbe français"],
+  ["La critique est aisée, mais l'art est difficile.","Destouches"],
+  ["L'enfer est pavé de bonnes intentions.","Proverbe"],
+  ["Le style, c'est l'homme même.","Buffon"],
+  ["Le génie n'est qu'une plus grande aptitude à la patience.","Buffon"],
+  ["L'homme est ce qu'il mange.","Ludwig Feuerbach"],
+  ["Tout flatteur vit aux dépens de celui qui l'écoute.","Jean de La Fontaine"],
+  ["Plus fait douceur que violence.","Jean de La Fontaine"],
+  ["Le bonheur n'est pas chose aisée : il est très difficile de le trouver en nous, et impossible de le trouver ailleurs.","Chamfort"],
+  ["La liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui.","Déclaration des droits de l'homme et du citoyen, 1789"],
+  ["Les hommes naissent et demeurent libres et égaux en droits.","Déclaration des droits de l'homme et du citoyen, 1789"],
+  ["Liberté, égalité, fraternité.","Devise de la République française"],
+  ["Un livre est un jardin que l'on porte dans sa poche.","Proverbe arabe"],
+  ["Qu'importe le flacon, pourvu qu'on ait l'ivresse.","Alfred de Musset"],
+  ["Rien ne se perd, rien ne se crée, tout se transforme.","Antoine Lavoisier"],
+  ["Le plus court chemin d'un point à un autre est la ligne droite.","Archimède"],
+  ["On n'est jamais mieux servi que par soi-même.","Proverbe français"]
+];
+const QPERM=(()=>{
+  const a=QUOTES.map((_,i)=>i);let s=20261216;
+  const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+})();
+function dayNumber(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
+function todayQuote(){return QUOTES[QPERM[dayNumber()%QUOTES.length]];}
+function openQuote(){
+  const [t,a]=todayQuote(),q=$('qt');
+  curQuote=[t,a];
+  q.textContent='« '+t+' »';
+  q.style.fontSize=(t.length<60?28:t.length<100?24:t.length<140?21:18)+'px';
+  $('qa').textContent='— '+a;
+  go('quote');
+}
+
+/* ===================== PARTAGE DE LA PENSÉE (image 8 bits) ===================== */
+/* L'image est dessinée en basse définition (pixels 1 bit) puis agrandie sans lissage : 1080x1080 ou 1080x1920 (pixels de 6 px). */
+let curQuote=null,shareNote='';
+const SHARE_FMT={'1:1':{w:180,h:180},'9:16':{w:180,h:320}},SHARE_PX=6;
+function wrapLines(ctx,text,maxW){
+  const words=text.split(' '),lines=[];let line='';
+  for(const w of words){
+    const t=line?line+' '+w:w;
+    if(!line||ctx.measureText(t).width<=maxW)line=t;else{lines.push(line);line=w;}
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+function makeShareCanvas(fmt){
+  const {w,h}=SHARE_FMT[fmt],[text,author]=curQuote,PX=SHARE_PX;
+  const lo=document.createElement('canvas');lo.width=w;lo.height=h;
+  const x=lo.getContext('2d',{willReadFrequently:true});
+  const FAM='"Lucida Console","Courier New","Liberation Mono",monospace';
+  const M=Math.round(Math.min(w,h)*0.08),y0=M+20,bodyH=h-M-y0,maxW=w-2*M;
+  const quote='« '+text+' »',auth='— '+author;
+  let size=24,lines,aLines,lh,alh,aSize,total;
+  for(;size>=8;size--){
+    x.font='bold '+size+'px '+FAM;
+    lines=wrapLines(x,quote,maxW);lh=Math.round(size*1.3);
+    aSize=Math.max(9,Math.round(size*0.7));
+    x.font=aSize+'px '+FAM;
+    aLines=wrapLines(x,auth,maxW);alh=Math.round(aSize*1.3);
+    total=lines.length*lh+Math.round(size*0.9)+aLines.length*alh;
+    if(total<=bodyH)break;
+  }
+  x.fillStyle=INK;x.textBaseline='top';
+  x.font='11px '+FAM;x.textAlign='left';x.fillText('PENSÉE DU JOUR',M,M);
+  x.textAlign='center';
+  let y=y0+Math.max(0,Math.round((bodyH-total)/2));
+  x.font='bold '+size+'px '+FAM;
+  lines.forEach(l=>{x.fillText(l,w/2,y);y+=lh;});
+  y+=Math.round(size*0.9);
+  x.font=aSize+'px '+FAM;
+  aLines.forEach(l=>{x.fillText(l,w/2,y);y+=alh;});
+  // 1 bit : chaque pixel est soit encre, soit vide
+  const id=x.getImageData(0,0,w,h),d=id.data;
+  for(let i=0;i<d.length;i+=4)d[i+3]=d[i+3]>110?255:0;
+  x.putImageData(id,0,0);
+  x.fillStyle=INK;
+  x.fillRect(M,M+13,w-2*M,2);                                         // filet sous le titre
+  x.fillRect(3,3,w-6,2);x.fillRect(3,h-5,w-6,2);x.fillRect(3,3,2,h-6);x.fillRect(w-5,3,2,h-6);   // cadre
+  const px=x.getImageData(0,0,w,h).data;
+  const W=w*PX,H=h*PX,out=document.createElement('canvas');out.width=W;out.height=H;
+  const o=out.getContext('2d');
+  const g=o.createRadialGradient(W/2,H*0.4,0,W/2,H*0.4,Math.max(W,H)*0.75);
+  g.addColorStop(0,'#c3d19a');g.addColorStop(1,'#93a66d');
+  o.fillStyle=g;o.fillRect(0,0,W,H);
+  // trame de fond : chaque pixel de l'écran est visible
+  o.fillStyle='rgba(29,41,22,.26)';
+  for(let i=PX-1;i<W;i+=PX)o.fillRect(i,0,1,H);
+  for(let j=PX-1;j<H;j+=PX)o.fillRect(0,j,W,1);
+  // pixels allumés : un bloc par pixel, séparé de ses voisins
+  o.fillStyle=INK;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    if(px[(j*w+i)*4+3]>0)o.fillRect(i*PX,j*PX,PX-1,PX-1);
+  }
+  const v=o.createRadialGradient(W/2,H/2,Math.min(W,H)*0.45,W/2,H/2,Math.max(W,H)*0.75);
+  v.addColorStop(0,'rgba(40,55,20,0)');v.addColorStop(1,'rgba(40,55,20,.45)');
+  o.fillStyle=v;o.fillRect(0,0,W,H);
+  return out;
+}
+async function shareQuote(fmt,mode){
+  if(!curQuote)return;
+  shareNote="Création de l'image…";renderList();
+  try{
+    const cv=makeShareCanvas(fmt);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    if(!blob)throw new Error('blob');
+    const name='pensee-du-jour-'+fmt.replace(':','x')+'.png';
+    const file=new File([blob],name,{type:'image/png'});
+    if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});shareNote='Partagé';}
+      catch(e){shareNote=(e&&e.name==='AbortError')?'':'Partage annulé';}
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      shareNote=mode==='share'?'Partage indisponible ici : image enregistrée':'Image enregistrée';
+    }
+  }catch(e){shareNote="Image impossible sur cet appareil";}
+  if(cur==='list'&&L.id==='share')renderList();
+}
+
+/* ===================== NAVIGATION & TOUCHES ===================== */
+function labels(){
+  let l='',r='';
+  switch(cur){
+    case 'home':l='Message';r='Menu';break;
+    case 'howto':l='Jouer';r='Retour';break;
+    case 'quote':l='Partager';r='Retour';break;
+    case 'list':l='Choisir';r='Retour';break;
+    case 'compose':l='Suite';r=msg.value.length?'Effacer':'Retour';break;
+    case 'contact':l='Suite';r='Retour';break;
+    case 'sent':l='OK';break;
+    case 'error':l='Réessayer';r='Retour';break;
+    case 'game':{const g=G.cur;l=g&&g.over?'Rejouer':(G.paused?'Reprendre':'Pause');r='Quitter';}break;
+  }
+  sl.textContent=l;sr.textContent=r;
+  sl.classList.toggle('dim',cur==='compose'&&!msg.value.trim());
+  sl.classList.toggle('pulse',cur==='home');
+}
+
+function go(name){
+  clearTimeout(homeTimer);
+  cur=name;
+  if(name!=='game')stopGame();
+  document.body.classList.toggle('ingame',name==='game');
+  scr.forEach(s=>s.classList.toggle('on',s.dataset.s===name));
+  labels();
+  if(name==='compose')setTimeout(()=>msg.focus(),30);
+  else if(name==='contact')setTimeout(()=>mail.focus(),30);
+  else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  if(name==='sent')homeTimer=setTimeout(()=>go('home'),4000);
+}
+
+function left(){
+  beep([[880,.05]]);
+  switch(cur){
+    case 'home':fromHome=true;go('compose');break;
+    case 'howto':launchGame();break;
+    case 'quote':shareNote='';openList('share');break;
+    case 'list':activate();break;
+    case 'compose':if(msg.value.trim())go('contact');break;
+    case 'contact':if(checkContact())openList('attach');break;
+    case 'error':send();break;
+    case 'sent':go('home');break;
+    case 'game':gameLeft();break;
+  }
+}
+function right(){
+  beep([[660,.05]]);
+  switch(cur){
+    case 'home':openList('main');break;
+    case 'howto':quitGame();break;
+    case 'quote':openList('main',true);break;
+    case 'list':listBack();break;
+    case 'compose':
+      if(msg.value.length){msg.value=dropLast(msg.value);counter();msg.focus();}
+      else if(fromHome)go('home');
+      else openList('main',true);
+      break;
+    case 'contact':go('compose');break;
+    case 'error':openList('attach',true);break;
+    case 'game':quitGame();break;
+  }
+}
+sl.addEventListener('click',left);
+sr.addEventListener('click',right);
+
+/* ===================== JEUX : BOUCLE ===================== */
+const HOW={
+  tetris:{title:'Pekoui',rows:[['Flèches','déplacer la pièce'],['Haut','tourner'],['Bas','descendre vite'],['Espace','chute directe'],['But','former des lignes pleines']]},
+  snake:{title:'Edan',rows:[['Flèches','diriger le serpent'],['Pomme','grandir et marquer'],['Insecte','gros bonus, vite !'],['Danger','murs et ta propre queue'],['Portail','te téléporte (si présent)']]},
+  impact:{title:'Yamehou',rows:[['Flèches','piloter le vaisseau'],['Espace','tirer (garder appuyé)'],['P   S   L','arme+ / bouclier / vie'],['Boss','un par niveau, 3 niveaux']]}
+};
+function startGame(name,opt){
+  G.name=name;G.opt=opt||0;
+  const H=HOW[name];
+  $('ht').textContent=H.title;
+  $('hrows').innerHTML=H.rows.map(r=>'<div class="how"><b>'+r[0]+'</b>'+r[1]+'</div>').join('');
+  go('howto');
+}
+function launchGame(){
+  stopGame();
+  go('game');
+  const cv=$('cv'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  G.cur=GAMES[G.name](cv,ctx,G.opt);
+  G.paused=false;G.wasOver=false;G.a=null;G.b=null;G.last=performance.now();
+  Input.down.clear();
+  labels();
+  G.raf=requestAnimationFrame(loop);
+}
+function stopGame(){cancelAnimationFrame(G.raf);G.cur=null;Input.down.clear();}
+function loop(ts){
+  G.raf=requestAnimationFrame(loop);
+  const g=G.cur;if(!g)return;
+  const dt=Math.min(.05,Math.max(0,(ts-G.last)/1000));G.last=ts;
+  const ctx=$('cv').getContext('2d');
+  if(!G.paused)g.update(dt);
+  g.draw();
+  if(g.over){banner(ctx,g.end());if(!G.wasOver){G.wasOver=true;labels();}}
+  else if(G.paused)banner(ctx,['PAUSE','Touche pour reprendre']);
+  const [a,b]=g.sb();
+  if(a!==G.a){$('gl').textContent=a;G.a=a;}
+  if(b!==G.b){$('gr').textContent=b;G.b=b;}
+}
+function gameLeft(){
+  const g=G.cur;if(!g)return;
+  if(g.over)launchGame();
+  else{G.paused=!G.paused;Input.down.clear();labels();}
+}
+function quitGame(){openList(G.name==='snake'?'maze':'games',true);}
+function press(c){if(cur==='game'&&G.cur&&!G.paused&&!G.cur.over)G.cur.press(c);}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&cur==='game'&&G.cur&&!G.cur.over){G.paused=true;labels();}
+});
+addEventListener('blur',()=>Input.down.clear());
+
+/* --- Toucher l'écran de jeu = pause / reprise --- */
+document.querySelector('.scr[data-s=game] .mid').addEventListener('click',()=>{
+  if(cur==='game'&&G.cur&&!G.cur.over){beep([[660,.03]]);G.paused=!G.paused;Input.down.clear();labels();}
+});
+
+/* --- Manette tactile --- */
+document.querySelectorAll('#pad [data-k]').forEach(b=>{
+  const k=b.dataset.k,rep=(k==='left'||k==='right'||k==='down');let iv=null;
+  const start=e=>{e.preventDefault();Input.down.add(k);press(k);if(rep){clearInterval(iv);iv=setInterval(()=>press(k),110);}};
+  const end=()=>{Input.down.delete(k);clearInterval(iv);iv=null;};
+  b.addEventListener('pointerdown',start);
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,end));
+});
+
+/* ===================== CLAVIER ===================== */
+const KEYMAP={ArrowUp:'up',w:'up','2':'up',ArrowDown:'down',s:'down','8':'down',ArrowLeft:'left',a:'left','4':'left',
+              ArrowRight:'right',d:'right','6':'right',' ':'fire','5':'fire',z:'fire',x:'fire'};
+const mapKey=e=>KEYMAP[e.key.length===1?e.key.toLowerCase():e.key];
+document.addEventListener('keydown',e=>{
+  const inField=e.target===msg||e.target===mail||e.target===tel;
+  if(cur==='game'){
+    const k=mapKey(e);
+    if(k){
+      e.preventDefault();Input.down.add(k);
+      if(!(e.repeat&&(k==='up'||k==='fire')))press(k);
+      return;
+    }
+  }
+  if(cur==='list'&&!inField){
+    if(e.key==='ArrowDown'){e.preventDefault();listMove(1);return;}
+    if(e.key==='ArrowUp'){e.preventDefault();listMove(-1);return;}
+    if(/^[1-9]$/.test(e.key)){
+      const n=+e.key,items=MENUS[L.id].items();
+      if(n<=items.length){e.preventDefault();L.sel=n-1;renderList();beep([[880,.05]]);activate();}
+      return;
+    }
+  }
+  if(e.key==='Enter'){
+    if(e.target===msg&&!(e.ctrlKey||e.metaKey))return;
+    e.preventDefault();
+    if(e.target===mail){tel.focus();return;}
+    left();
+  }else if(e.key==='Escape'&&!(e.target===msg&&msg.value)){
+    e.preventDefault();right();
+  }else if(e.key==='Backspace'&&!inField){
+    e.preventDefault();right();
+  }
+});
+document.addEventListener('keyup',e=>{const k=mapKey(e);if(k)Input.down.delete(k);});
+
+/* ===================== ENVOI ===================== */
+async function send(){
+  if($('bot').value)return;
+  const text=msg.value.trim();
+  if(!text){go('compose');return;}
+  contact=checkContact();
+  if(!contact){go('contact');return;}
+  go('sending');
+  try{
+    const fd=new FormData();
+    fd.append('access_key',ACCESS_KEY);
+    fd.append('subject',SUBJECT);
+    fd.append('from_name',FROM_NAME);
+    fd.append('message',text);
+    fd.append('botcheck','');
+    if(contact.email){fd.append('email',contact.email);fd.append('replyto',contact.email);}
+    if(contact.tel)fd.append('telephone',contact.tel);
+    if(attached)fd.append('attachment',attached);
+    const [r]=await Promise.all([
+      fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd}),
+      new Promise(res=>setTimeout(res,1600))
+    ]);
+    const j=await r.json();
+    if(!j.success)throw new Error(j.message||"Erreur");
+    msg.value='';mail.value='';tel.value='';attached=null;fileNote='';fileEl.value='';counter();
+    beep([[1046,.09],[1318,.09],[1568,.16]]);
+    go('sent');
+  }catch(x){
+    $('errmsg').textContent=attached?'Réessaie, ou sans fichier.':'Vérifie le réseau.';
+    beep([[220,.25]]);
+    go('error');
+  }
+}
+
+/* ===================== MISE À L'ÉCHELLE ===================== */
+function fit(){
+  const a=document.activeElement;
+  if(a&&(a===msg||a===mail||a===tel))return;
+  const reserve=matchMedia('(pointer:coarse)').matches?150:0;
+  const s=Math.min(1.35,(innerHeight-24-reserve)/lcd.offsetHeight,(innerWidth-24)/lcd.offsetWidth);
+  lcd.style.transform='scale('+s+')';
+}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));
+fit();go('home');
+</script>
+</body>
+</html>
