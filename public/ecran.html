@@ -13,14 +13,14 @@
   body{
     background:#000;display:flex;align-items:center;justify-content:center;
     overflow:hidden;font-family:"Lucida Console","Courier New",monospace;
-    padding-bottom:var(--reserve);
   }
+  body.ingame{padding-bottom:var(--reserve)}
   @media (pointer:coarse){ :root{--reserve:150px} }
 
   /* ---------- Écran LCD (taille de conception 520 x 400) ---------- */
   .lcd{
-    position:relative;width:520px;height:400px;flex:none;border-radius:16px;overflow:hidden;
-    transform-origin:center center;
+    position:fixed;left:0;top:0;width:520px;height:400px;border-radius:0;overflow:hidden;
+    transform-origin:0 0;
     background:radial-gradient(ellipse at 50% 40%,var(--lcd-hi) 0%,var(--lcd-lo) 100%);
     color:var(--ink);display:flex;flex-direction:column;
     font:700 20px/1.25 "Lucida Console","Courier New",monospace;letter-spacing:.3px;
@@ -37,7 +37,10 @@
   .scr{position:absolute;inset:0;display:none;flex-direction:column}
   .scr.on{display:flex}
   .sb{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px;font-size:18px;border-bottom:3px solid var(--ink);min-height:48px;gap:10px;white-space:nowrap}
-  .mid{flex:1;padding:14px 18px;min-height:0}
+  .mid{flex:1;padding:14px 18px;min-height:0;width:100%;max-width:780px;margin:0 auto}
+  .scr[data-s=tree] .mid,.scr[data-s=game] .mid{max-width:none}
+  .scr[data-s=tree] .sb,.scr[data-s=game] .sb{padding-left:16px;padding-right:16px}
+  .sb{padding-left:max(16px,calc((100% - 780px)/2 + 18px));padding-right:max(16px,calc((100% - 780px)/2 + 18px))}
   .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 
   .sig{display:flex;align-items:flex-end;gap:3px;height:24px}
@@ -86,9 +89,10 @@
 
   /* écran de jeu */
   .scr[data-s=game] .mid{padding:0;display:flex;align-items:center;justify-content:center}
-  #cv{display:block;width:480px;height:300px}
+  #cv{display:block;width:480px;height:300px;image-rendering:pixelated}
 
   .soft{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 12px;min-height:52px;gap:10px}
+  .soft{padding-left:max(14px,calc((100% - 780px)/2 + 14px));padding-right:max(14px,calc((100% - 780px)/2 + 14px))}
   .soft span{
     padding:3px 16px;border-radius:5px;font-size:19px;min-width:16px;min-height:32px;
     background:var(--ink);color:var(--lcd-hi);text-shadow:none;cursor:pointer;user-select:none;
@@ -1518,17 +1522,17 @@ function treeFit(){
   T.pan.x=(vw-treeLay.W*T.scale)/2;T.pan.y=(vh-treeLay.H*T.scale)/2;treeApply();
 }
 function treeHome(){
-  /* Vue de départ lisible : centrée sur « Moi », échelle 0.85 */
+  /* Vue de départ lisible : centrée sur « Moi » */
   const v=$('tv'),vw=v.clientWidth,vh=v.clientHeight;if(!vw||!vh||!treeLay)return;
-  const r=treeLay.pos.root;T.scale=.85;
-  T.pan.x=vw/2-r.x*T.scale;T.pan.y=vh-(r.y+r.h/2+30)*T.scale;treeApply();
+  const r=treeLay.pos.root;T.scale=.75;
+  T.pan.x=vw/2-r.x*T.scale;T.pan.y=(vh-treeLay.H*T.scale)/2;treeApply();
 }
 function treeZoom(f,cx,cy){
   const v=$('tv');cx=cx==null?v.clientWidth/2:cx;cy=cy==null?v.clientHeight/2:cy;
   const n=Math.max(.2,Math.min(2.2,T.scale*f));
   T.pan.x=cx-(cx-T.pan.x)*(n/T.scale);T.pan.y=cy-(cy-T.pan.y)*(n/T.scale);T.scale=n;treeApply();
 }
-function openTree(){treeNote='';treeConfirm=false;go('tree');treeRender();treeHome();}
+function openTree(){treeNote='';treeConfirm=false;go('tree');treeRender();treeFit();if(T.scale<.6)treeHome();}
 function treeEdit(id){
   T.edit=id;const d=T.nodes[id]||{};
   $('tet').textContent=tRole(id);$('tel').textContent=id==='root'?'0':'+'+id.length;
@@ -1634,6 +1638,7 @@ function go(name){
   else if(name==='treeedit')setTimeout(()=>$('tname').focus(),30);
   else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   if(name==='sent')homeTimer=setTimeout(()=>go('home'),4000);
+  fit();
 }
 
 function left(){
@@ -1813,12 +1818,22 @@ async function send(){
 }
 
 /* ===================== MISE À L'ÉCHELLE ===================== */
+/* Interface responsive : l'écran occupe toute la fenêtre.
+   La taille de conception s'adapte (largeur et hauteur variables), puis tout est mis à l'échelle. */
 function fit(){
   const a=document.activeElement;
   if(a&&(a===msg||a===mail||a===tel||a.tagName==='INPUT'))return;
-  const reserve=matchMedia('(pointer:coarse)').matches?150:0;
-  const s=Math.min(1.35,(innerHeight-24-reserve)/lcd.offsetHeight,(innerWidth-24)/lcd.offsetWidth);
+  const reserve=(matchMedia('(pointer:coarse)').matches&&document.body.classList.contains('ingame'))?150:0;
+  const vw=innerWidth,vh=Math.max(240,innerHeight-reserve);
+  const s=Math.max(.6,Math.min(1.4,vw/560,vh/420));
+  lcd.style.width=(vw/s)+'px';lcd.style.height=(vh/s)+'px';
   lcd.style.transform='scale('+s+')';
+  /* le jeu occupe au mieux la zone disponible */
+  const gm=document.querySelector('.scr[data-s=game] .mid'),cvs=$('cv');
+  if(gm&&cvs&&cur==='game'){
+    const k=Math.max(.5,Math.min((gm.clientWidth-8)/480,(gm.clientHeight-8)/300));
+    cvs.style.width=Math.floor(480*k)+'px';cvs.style.height=Math.floor(300*k)+'px';
+  }
 }
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));
 fit();go('home');
