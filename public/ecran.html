@@ -6,6 +6,8 @@
 <title>ekouebla.com</title>
 <meta name="description" content="Écris un message.">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{ --lcd-hi:#c3d19a; --lcd-lo:#93a66d; --ink:#1d2916; --reserve:0px; }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -108,21 +110,87 @@
   .don{border:3px dashed var(--ink);padding:8px 12px;margin-top:12px;opacity:.55}
   .don b{display:inline-block;background:var(--ink);color:var(--lcd-hi);text-shadow:none;padding:2px 14px;margin-bottom:4px;font-size:20px}
   .scr[data-s=tree] .mid{padding:0}
-  #tv{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
-  #tv.grab{cursor:grabbing}
-  #ts{position:absolute;left:0;top:0;transform-origin:0 0}
-  #tsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-  .tn{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-      overflow:hidden;cursor:pointer;padding:2px 6px;border:3px solid var(--ink);border-radius:8px;line-height:1.1}
-  .tn.root{border-radius:30px}
-  .tn.on{background:var(--ink);color:var(--lcd-hi);text-shadow:none}
-  .tn.off{border-style:dashed;background:rgba(195,209,154,.5)}
-  .tn i{font-style:normal;font-size:12px;opacity:.85}
-  .tn span{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #tz{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}
-  #tz b{display:flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 6px;background:var(--ink);color:var(--lcd-hi);text-shadow:none;cursor:pointer;font-size:18px;user-select:none}
-  #tbar{height:10px;border:2px solid var(--ink);margin:6px 18px 0;padding:1px}
+  /* ===== ARBRE GÉNÉALOGIQUE : même interface que la maquette LCD (JetBrains Mono) ===== */
+  .lcd.treeui .soft{display:none}
+  .scr[data-s=tree]{
+    --ink:#1a2612;--bg:#9db576;--bg2:#a6be80;
+    font:600 12px/1.25 'JetBrains Mono',monospace;letter-spacing:.02em;text-shadow:none;text-transform:none;
+    background-color:var(--bg);color:var(--ink);
+    background-image:linear-gradient(to right,rgba(26,38,18,.085) 1px,transparent 1px),linear-gradient(to bottom,rgba(26,38,18,.085) 1px,transparent 1px);
+    background-size:5px 5px;
+  }
+  .scr[data-s=tree] *{font-family:'JetBrains Mono',monospace}
+  .th{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;border-bottom:2px solid var(--ink);font-weight:700;font-size:12px;text-transform:uppercase}
+  .th>div{display:flex;align-items:center;gap:10px;min-width:0}
+  .th .sg{display:flex;align-items:flex-end;gap:2px;height:14px}
+  .th .sg i{display:block;width:4px;background:var(--ink)}
+  .th .bt{display:flex;align-items:center}
+  .th .bt b{display:flex;gap:1px;width:24px;height:12px;border:2px solid var(--ink);padding:1px}
+  .th .bt b i{flex:1;background:var(--ink)}
+  .th .bt u{width:2px;height:6px;background:var(--ink)}
+  .tnav{display:flex;gap:5px;padding:6px 10px;border-bottom:2px solid var(--ink);overflow-x:auto}
+  .lb{border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;
+      padding:4px 9px;font-size:11px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;transition:background-color .07s steps(2),color .07s steps(2)}
+  .lb:hover,.lb.act{background:var(--ink);color:var(--bg)}
+  .tbx{padding:7px 12px;border-bottom:2px solid var(--ink);display:flex;flex-direction:column;gap:7px}
+  .tr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .tr>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  #tst{font-weight:800;text-transform:uppercase;font-size:11px}
+  #tbar{width:110px;height:12px;border:2px solid var(--ink);padding:1px;margin:0}
   #tbar i{display:block;height:100%;background:var(--ink);width:0}
+  .bd{border:2px solid var(--ink);padding:2px 6px;font-size:10px;font-weight:700;text-transform:uppercase;opacity:.45}
+  .bd.un{background:var(--ink);color:var(--bg);opacity:1}
+  .tmain{position:relative;flex:1;display:flex;overflow:hidden;min-height:0}
+  #tdr{position:absolute;top:0;left:0;bottom:0;width:270px;z-index:20;background:var(--bg);border-right:2px solid var(--ink);display:flex;flex-direction:column;transform:translateX(-101%);transition:transform .15s}
+  #tdr.open{transform:none}
+  #tdr .dh{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:2px solid var(--ink);font-weight:800;text-transform:uppercase;font-size:11px}
+  #tdc{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px;font-size:11px}
+  #tdc .gb{border:2px solid var(--ink);padding:8px;background:rgba(166,190,128,.4)}
+  #tdc .gh{display:flex;justify-content:space-between;font-weight:800;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px;margin-bottom:6px}
+  #tdc label{display:block;font-size:9px;font-weight:700;text-transform:uppercase;opacity:.8;margin-top:5px}
+  .li{border:2px solid var(--ink);background:rgba(166,190,128,.6);color:var(--ink);outline:none;font-size:12px;padding:5px 7px;width:100%;font-weight:600}
+  .li:focus{background:#b4cb8f}
+  #tv{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;
+      background-image:linear-gradient(to right,rgba(26,38,18,.065) 1px,transparent 1px),linear-gradient(to bottom,rgba(26,38,18,.065) 1px,transparent 1px);background-size:6px 6px}
+  #tv.grab{cursor:grabbing}
+  #ts{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+  #tsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  #tn{position:absolute;left:0;top:0}
+  .tn{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+      overflow:hidden;cursor:pointer;padding:3px 8px;border:2px solid var(--ink);border-radius:10px;line-height:1.15;transition:transform .1s ease}
+  .tn:hover{transform:translateY(-2px)}
+  .tn.root{border-radius:9999px}
+  .tn.on{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 rgba(26,38,18,.32)}
+  .tn.off{border-style:dashed;background:rgba(157,181,118,.8)}
+  .tn.off:hover{background:var(--ink);color:var(--bg);border-style:solid}
+  .tn.ghost{border-style:dotted;background:transparent;opacity:.75}
+  .tn i{font-style:normal;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+  .tn b{font-size:12px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  .tn em{font-style:normal;font-size:9px;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tn .x{position:absolute;top:4px;right:6px;width:10px;height:12px;fill:currentColor}
+  #tz{position:absolute;right:10px;bottom:10px;z-index:10;display:flex;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--ink);padding:4px;box-shadow:3px 3px 0 var(--ink)}
+  #tz .lb{padding:2px 8px;font-size:12px}
+  #tz span{min-width:42px;text-align:center;font-weight:700;font-size:11px}
+  #thint{position:absolute;left:10px;bottom:10px;z-index:10;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(157,181,118,.95);border:2px solid var(--ink);padding:3px 8px;pointer-events:none}
+  .tf{display:flex;justify-content:space-between;align-items:center;padding:5px 14px;border-top:2px solid var(--ink);font-size:11px;font-weight:700;text-transform:uppercase}
+  .tf button{background:none;border:0;color:inherit;font:inherit;text-transform:inherit;cursor:pointer}
+  .tf button:hover{text-decoration:underline}
+  .tmod{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(10,13,7,.75);padding:14px}
+  .tmod.on{display:flex}
+  .tbox{width:100%;max-width:420px;background:var(--bg2);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:14px;max-height:100%;overflow:auto}
+  .tbox h3{font-size:13px;font-weight:800;text-transform:uppercase}
+  .tbox .mh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:10px}
+  .tbox .tag{display:inline-block;font-size:9px;font-weight:800;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:1px 6px;margin-bottom:3px}
+  .tbox label.l{display:block;font-weight:700;text-transform:uppercase;font-size:10px;margin:8px 0 3px}
+  .tbox .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tbox .ck{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;text-transform:uppercase;font-size:11px;cursor:pointer}
+  .tbox .ck input{width:16px;height:16px;accent-color:#1a2612}
+  .tbox .ck svg{width:10px;height:12px;fill:currentColor}
+  .tbox .ac{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+  .tbox .ac div{display:flex;gap:8px}
+  #ttoast{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;opacity:0;transition:opacity .15s;background:#1a2612;color:#9db576;border:2px solid #9db576;font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;padding:5px 12px}
+  #ttoast.on{opacity:1}
+  @media (max-width:700px){#thint{display:none}}
 
   .hp{position:absolute;left:-9999px;opacity:0}
 
@@ -220,29 +288,61 @@
       </div>
     </section>
 
-    <!-- ARBRE GÉNÉALOGIQUE -->
+    <!-- ARBRE GÉNÉALOGIQUE (même interface que la maquette LCD) -->
     <section class="scr" data-s="tree">
-      <div class="sb"><span>Arbre</span><span id="tst">0%</span></div>
-      <div class="mid" style="display:flex;flex-direction:column">
-        <div id="tbar"><i id="tbi"></i></div>
-        <div id="tv">
-          <div id="ts"><svg id="tsvg"></svg><div id="tn"></div></div>
-          <div id="tz"><b id="tzo">-</b><b id="tzi">+</b><b id="tzf">[ ]</b></div>
+      <header class="th">
+        <div><span class="sg"><i style="height:4px"></i><i style="height:6px"></i><i style="height:10px"></i><i style="height:14px"></i></span><span>4. Arbre généalogique</span></div>
+        <div><span id="tclk">--:--</span><span class="bt"><b><i></i><i></i><i></i></b><u></u></span></div>
+      </header>
+      <nav class="tnav" id="tnav">
+        <button class="lb" data-nav="home"><svg width="14" height="10" viewBox="0 0 11 8" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h11v8H0zM1 1v6h9V1zM1 1h2v1H1zM8 1h2v1H8zM3 2h1v1H3zM7 2h1v1H7zM4 3h3v1H4z"/></svg>Veille</button>
+        <button class="lb" data-nav="support">1. Soutenir</button>
+        <button class="lb" data-nav="compose">2. Écrire message</button>
+        <button class="lb" data-nav="games">3. Jeux</button>
+        <button class="lb act" data-nav="tree">4. Arbre généalogique</button>
+      </nav>
+      <div class="tbx">
+        <div class="tr">
+          <div><span id="tst">Arbre complété à 0%</span><span id="tbar"><i id="tbi"></i></span></div>
+          <div>
+            <button class="lb" id="bex">[ Exemple (+3) ]</button>
+            <button class="lb" id="bdr">[ Saisie ]</button>
+            <button class="lb" id="blv">[ + Niveau ]</button>
+            <button class="lb" id="bsb">[ + Frère/Sœur ]</button>
+            <button class="lb" id="bpn">[ Export PNG ]</button>
+            <button class="lb" id="brs">[ Réinitialiser ]</button>
+          </div>
+        </div>
+        <div class="tr">
+          <div><span class="bd" id="bd1">+1 Racines</span><span class="bd" id="bd2">+2 Mémoire</span><span class="bd" id="bd3">+3 Lignée</span><span class="bd" id="bd4">+4 Chroniques</span></div>
+          <div><span style="font-size:10px;font-weight:700;text-transform:uppercase">Profondeur :</span><span id="tdp" style="display:flex;gap:4px"></span></div>
         </div>
       </div>
-    </section>
-
-    <!-- ARBRE : ÉDITION D'UNE CASE -->
-    <section class="scr" data-s="treeedit">
-      <div class="sb"><span id="tet">Personne</span><span id="tel">+1</span></div>
-      <div class="mid">
-        <div class="small">Nom</div>
-        <input id="tname" class="field" type="text" maxlength="40" autocomplete="off" aria-label="Nom">
-        <div class="small" style="margin-top:10px">Année (facultatif)</div>
-        <input id="tbirth" class="field" type="text" maxlength="10" inputmode="numeric" autocomplete="off" aria-label="Année">
-        <div class="small" style="margin-top:10px">Lieu (facultatif)</div>
-        <input id="tplace" class="field" type="text" maxlength="30" autocomplete="off" aria-label="Lieu">
+      <div class="tmain">
+        <aside id="tdr"><div class="dh"><span>Saisie par génération</span><button class="lb" id="bdx" style="padding:1px 7px">X</button></div><div id="tdc"></div></aside>
+        <div id="tv">
+          <div id="ts"><svg id="tsvg"></svg><div id="tn"></div></div>
+          <div id="thint">Cliquer : éditer · Glisser : déplacer · Molette : zoom</div>
+          <div id="tz"><button class="lb" id="tzo">-</button><span id="tzl">100%</span><button class="lb" id="tzi">+</button><button class="lb" id="tzf">Ajuster</button></div>
+        </div>
       </div>
+      <footer class="tf"><button id="bhm">Accueil</button><span>ekouebla.com · LCD monochrome</span><span></span></footer>
+
+      <div class="tmod" id="tmod"><div class="tbox">
+        <div class="mh"><div><span class="tag" id="tmb">Niveau +1</span><h3 id="tmt">Renseigner une personne</h3></div><button class="lb" id="tmx" style="padding:1px 7px">X</button></div>
+        <label class="l" for="tname">Nom complet *</label><input class="li" id="tname" type="text" maxlength="40" autocomplete="off" placeholder="Ex. : Prénom Nom">
+        <div class="g2">
+          <div><label class="l" for="tbirth">Année (optionnel)</label><input class="li" id="tbirth" type="text" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="Ex. : 1964"></div>
+          <div><label class="l" for="tplace">Lieu (optionnel)</label><input class="li" id="tplace" type="text" maxlength="30" autocomplete="off" placeholder="Ex. : Lomé"></div>
+        </div>
+        <label class="ck"><input type="checkbox" id="tdead"> Décès <svg viewBox="0 0 9 11" shape-rendering="crispEdges"><path d="M3 0h3v11H3zM0 3h9v3H0z"/></svg></label>
+        <div class="ac"><button class="lb" id="tclr" style="font-size:10px">Effacer</button><div><button class="lb" id="tcan" style="font-size:10px">Annuler</button><button class="lb act" id="tsav" style="font-size:10px">Enregistrer</button></div></div>
+      </div></div>
+      <div class="tmod" id="tcf"><div class="tbox" style="max-width:340px">
+        <h3>Réinitialiser l'arbre ?</h3><p style="font-size:11px;margin:8px 0 14px">Toutes les personnes sauvegardées localement seront effacées.</p>
+        <div class="ac" style="justify-content:flex-end"><button class="lb" id="tcn" style="font-size:10px">Annuler</button><button class="lb act" id="tok" style="font-size:10px">Tout effacer</button></div>
+      </div></div>
+      <div id="ttoast"></div>
     </section>
 
     <!-- ENVOI -->
@@ -856,6 +956,7 @@ msg.addEventListener('scroll',syncScroll);
 function tick(){
   const d=new Date();
   $('clk').textContent=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  if($('tclk'))$('tclk').textContent=$('clk').textContent;
   $('dte').textContent=d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
 }
 tick();setInterval(tick,15000);
@@ -878,18 +979,6 @@ const MENUS={
     {t:'Jeux',go:()=>openList('games')},
     {t:'Arbre généalogique',go:()=>openTree()}
   ]},
-  treeopt:{title:'Arbre',back:()=>go('tree'),
-    info:()=>treeNote||('Profondeur +'+T.depth),
-    items:()=>[
-      {t:'Ajuster la vue',go:()=>{go('tree');treeFit();}},
-      {t:'Ajouter un niveau',go:()=>{if(T.depth>=6)treeNote='Maximum : +6';else{T.depth++;treeSave();treeNote='Niveau +'+T.depth;}renderList();}},
-      {t:'Retirer un niveau',go:()=>{if(T.depth<=1)treeNote='Minimum : +1';else{T.depth--;treeSave();treeNote='Niveau +'+T.depth;}renderList();}},
-      {t:'Exporter en image',go:()=>treeExport()},
-      {t:treeConfirm?'Confirmer : tout effacer':'Réinitialiser',go:()=>{
-        if(!treeConfirm){treeConfirm=true;treeNote='Appuie encore pour confirmer';renderList();}
-        else{treeConfirm=false;T.nodes={};T.depth=3;treeSave();treeNote='Arbre réinitialisé';renderList();}
-      }}
-    ]},
   games:{title:'Jeux',back:'main',items:()=>[
     {t:'Pekoui',go:()=>startGame('tetris')},
     {t:'Edan',go:()=>openList('maze')},
@@ -1451,14 +1540,19 @@ async function shareQuote(fmt,mode){
 
 /* ===================== ARBRE GÉNÉALOGIQUE ===================== */
 /* Données enregistrées uniquement dans le navigateur du visiteur (localStorage). */
-const T={depth:3,nodes:{},pan:{x:0,y:0},scale:.7,edit:null,moved:false};
-const TKEY='ekouebla_arbre_lcd_v3';
-let treeNote='',treeConfirm=false,treeLay=null;
-const TW=124,TH=48,RW=140,RH=56,COL=150,LEAF=60;
-function treeLoad(){try{const r=localStorage.getItem(TKEY);if(r){const o=JSON.parse(r);T.nodes=o.nodes||{};T.depth=Math.max(1,Math.min(6,+o.depth||3));}}catch(e){}}
-function treeSave(){try{localStorage.setItem(TKEY,JSON.stringify({nodes:T.nodes,depth:T.depth}));}catch(e){}}
-function tLevel(id){return id==='root'?0:id.length;}
+const T={depth:3,nodes:{},sibs:{},pan:{x:0,y:0},scale:.85,edit:null,newSib:false,drawer:false};
+const TKEY='ekouebla_arbre_lcd_v3',MAXSIB=4;
+const NW=166,NH=60,RW=186,RH=72,COL=228,LEAF=84;
+let treeLay=null,toastT=null;
+function treeLoad(){try{const r=localStorage.getItem(TKEY);if(r){const o=JSON.parse(r);T.nodes=o.nodes||{};T.sibs=o.sibs||{};T.depth=Math.max(1,Math.min(6,+o.depth||3));}}catch(e){}}
+function treeSave(){try{localStorage.setItem(TKEY,JSON.stringify({nodes:T.nodes,sibs:T.sibs,depth:T.depth}));}catch(e){}}
+function toast(m){const t=$('ttoast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600);}
+const isSib=id=>id.indexOf('~')>0;
+const sibAnchor=id=>id.split('~')[0];
+function tLevel(id){return id==='root'?0:isSib(id)?tLevel(sibAnchor(id)):id.length;}
+function ofWho(a){return a==='root'?'moi':a==='P'?'du père':'de la mère';}
 function tRole(id){
+  if(isSib(id))return 'Frère / sœur '+ofWho(sibAnchor(id));
   if(id==='root')return 'Moi (départ)';
   if(id==='P')return 'Père';
   if(id==='M')return 'Mère';
@@ -1466,27 +1560,57 @@ function tRole(id){
   if(id.length===2)return last==='P'?'Grand-père '+side:'Grand-mère '+(side==='paternel'?'paternelle':'maternelle');
   return 'Ascendant +'+id.length+' ('+side+')';
 }
-function tShort(id){return id==='root'?'MOI':id==='P'?'PÈRE':id==='M'?'MÈRE':'+'+id.length;}
+function tShort(id){return isSib(id)?'FRÈRE/SŒUR':id==='root'?'MOI':id==='P'?'PÈRE':id==='M'?'MÈRE':'+'+id.length;}
+function tName(l){return ['Moi','Parents','Grands-parents','Arrière-grands-parents','Trisaïeux'][l]||'Génération +'+l;}
+function idsForLevel(l){if(l===0)return ['root'];const r=[];(function g(p,d){if(d===l){r.push(p);return;}g(p+'P',d+1);g(p+'M',d+1);})('',0);return r;}
+const filled=id=>{const d=T.nodes[id];return !!(d&&d.name&&d.name.trim());};
+const nsib=a=>Math.min(MAXSIB,T.sibs[a]||0);
+
 function treeLayout(md){
   const pos={},edges=[];
   const leaves=Math.pow(2,Math.max(0,md-1));
-  const sideH=Math.max(280,(leaves-1)*LEAF+TH+60);
-  const W=Math.max(700,(md*2+1)*COL+100),H=sideH+130;
-  const cx=W/2,ry=Math.min(H-RH/2-24,H/2+70);
+  const sideH=Math.max(380,(leaves-1)*LEAF+NH+80);
+  const W0=Math.max(960,(md*2+1)*COL+120),H0=sideH+170;
+  const cx=W0/2,ry=Math.min(H0-RH/2-36,H0/2+95);
   pos.root={x:cx,y:ry,w:RW,h:RH,l:0};
   function br(id,l,side,y0,y1){
-    const y=(y0+y1)/2,x=cx+side*(l*COL-(l===1?80:45));
-    pos[id]={x,y,w:TW,h:TH,l};
+    const y=(y0+y1)/2,x=cx+side*(l*COL-(l===1?105:60));
+    pos[id]={x,y,w:NW,h:NH,l};
     if(l<md){const m=(y0+y1)/2;br(id+'P',l+1,side,y0,m);br(id+'M',l+1,side,m,y1);
       edges.push({f:id,t:id+'P',side,k:'b'},{f:id,t:id+'M',side,k:'b'});}
   }
-  br('P',1,-1,34,H-34);br('M',1,1,34,H-34);
-  pos.P.x=cx-90;pos.P.y=ry-90;pos.M.x=cx+90;pos.M.y=ry-90;
+  br('P',1,-1,46,H0-46);br('M',1,1,46,H0-46);
+  pos.P.x=cx-118;pos.P.y=ry-118;pos.M.x=cx+118;pos.M.y=ry-118;
   edges.push({f:'root',t:'P',side:-1,k:'r'},{f:'root',t:'M',side:1,k:'r'});
-  return {pos,edges,W,H};
+  /* fratries : « Moi » en rangée sous la case, père et mère en pile au-dessus */
+  ['root','P','M'].forEach(a=>{
+    const n=nsib(a),A=pos[a];
+    if(a==='root'){
+      const m=n+(n<MAXSIB?1:0),y=A.y+A.h/2+46+NH/2;
+      for(let i=0;i<m;i++){
+        const id=i<n?'root~'+i:'root+';
+        pos[id]={x:A.x+(i-(m-1)/2)*(NW+16),y,w:NW,h:NH,l:0,ghost:i>=n,anchor:'root'};
+        edges.push({f:'root',t:id,k:'s',ghost:i>=n});
+      }
+    }else{
+      const m=n+(n<MAXSIB?1:0);
+      for(let k=0;k<m;k++){
+        const id=k<n?a+'~'+k:a+'+';
+        pos[id]={x:A.x,y:A.y-(k+1)*(NH+24),w:NW,h:NH,l:1,ghost:k>=n,anchor:a};
+        edges.push({f:k===0?a:a+'~'+(k-1),t:id,k:'v',ghost:k>=n});
+      }
+    }
+  });
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  Object.values(pos).forEach(p=>{x0=Math.min(x0,p.x-p.w/2);x1=Math.max(x1,p.x+p.w/2);y0=Math.min(y0,p.y-p.h/2);y1=Math.max(y1,p.y+p.h/2);});
+  const dx=34-x0,dy=34-y0;
+  Object.values(pos).forEach(p=>{p.x+=dx;p.y+=dy;});
+  return {pos,edges,W:x1-x0+68,H:y1-y0+68};
 }
 function treePath(e,pos){
   const a=pos[e.f],b=pos[e.t];if(!a||!b)return '';
+  if(e.k==='s'){const by=a.y+a.h/2+22;return 'M'+a.x+' '+(a.y+a.h/2)+' L'+a.x+' '+by+' L'+b.x+' '+by+' L'+b.x+' '+(b.y-b.h/2);}
+  if(e.k==='v')return 'M'+a.x+' '+(a.y-a.h/2)+' L'+b.x+' '+(b.y+b.h/2);
   const sx=e.side===-1?a.x-a.w/2:a.x+a.w/2;
   if(e.k==='r')return 'M'+sx+' '+a.y+' L'+b.x+' '+a.y+' L'+b.x+' '+(b.y+b.h/2+2);
   const ey=b.y>a.y?b.y-b.h/2-2:b.y+b.h/2+2;
@@ -1494,63 +1618,133 @@ function treePath(e,pos){
   return 'M'+sx+' '+cy+' L'+b.x+' '+cy+' L'+b.x+' '+ey;
 }
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function treeRender(){
+const CROSS='<svg class="x" viewBox="0 0 9 11" shape-rendering="crispEdges" aria-label="Décès"><path d="M3 0h3v11H3zM0 3h9v3H0z"/></svg>';
+function treeRender(skipDrawer){
   const L=treeLay=treeLayout(T.depth);
   const st=$('ts'),sv=$('tsvg');
   st.style.width=L.W+'px';st.style.height=L.H+'px';
-  sv.setAttribute('width',L.W);sv.setAttribute('height',L.H);
-  sv.innerHTML=L.edges.map(e=>'<path d="'+treePath(e,L.pos)+'" fill="none" stroke="#1d2916" stroke-width="3"/>').join('');
+  sv.setAttribute('width',L.W);sv.setAttribute('height',L.H);sv.setAttribute('viewBox','0 0 '+L.W+' '+L.H);
+  let svg='<defs><marker id="lcdA" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1a2612"/></marker></defs>';
+  L.edges.forEach(e=>{
+    const d=treePath(e,L.pos);if(!d)return;
+    if(e.k==='s'||e.k==='v')svg+='<path d="'+d+'" fill="none" stroke="#1a2612" stroke-width="2" stroke-dasharray="'+(e.ghost?'2 5':'6 4')+'"/>';
+    else svg+='<path d="'+d+'" fill="none" stroke="#1a2612" stroke-width="2" marker-end="url(#lcdA)"/>';
+  });
+  sv.innerHTML=svg;
   $('tn').innerHTML=Object.keys(L.pos).map(id=>{
-    const p=L.pos[id],d=T.nodes[id],on=!!(d&&d.name&&d.name.trim());
+    const p=L.pos[id],st='left:'+(p.x-p.w/2)+'px;top:'+(p.y-p.h/2)+'px;width:'+p.w+'px;height:'+p.h+'px';
+    if(p.ghost)return '<div class="tn ghost" data-add="'+p.anchor+'" style="'+st+'"><b>+ Frère / sœur</b><i>'+esc(ofWho(p.anchor))+'</i></div>';
+    const d=T.nodes[id],on=filled(id),root=id==='root';
     const meta=on?[d.birth,d.place].filter(Boolean).join(' · '):'';
-    return '<div class="tn '+(id==='root'?'root ':'')+(on?'on':'off')+'" data-id="'+id+'" style="left:'+(p.x-p.w/2)+'px;top:'+(p.y-p.h/2)+'px;width:'+p.w+'px;height:'+p.h+'px">'
-      +'<i>'+tShort(id)+'</i>'+(on?'<span><b>'+esc(d.name)+'</b></span>'+(meta?'<i>'+esc(meta)+'</i>':''):'<span>+ Ajouter</span>')+'</div>';
+    return '<div class="tn '+(root?'root ':'')+(on?'on':'off')+'" data-id="'+id+'" style="'+st+'">'
+      +(on&&d.dead?CROSS:'')+'<i>'+tShort(id)+'</i>'
+      +(on?'<b>'+esc(d.name)+'</b>'+(meta?'<em>'+esc(meta)+'</em>':''):'<b>+ Ajouter</b>')+'</div>';
   }).join('');
-  treeStats();treeApply();
+  treeStats();treeDepthBtns();if(!skipDrawer)treeDrawer();treeApply();
 }
 function treeStats(){
   const total=Math.pow(2,T.depth+1)-1;
-  let n=0;for(const id in T.nodes){const d=T.nodes[id];if(d&&d.name&&d.name.trim()&&tLevel(id)<=T.depth)n++;}
-  const pct=Math.min(100,Math.round(n/total*100));
-  $('tst').textContent=n+' pers. · '+pct+'%';
+  let n=0,lin=0;const byL={};
+  for(const id in T.nodes){
+    if(!filled(id))continue;
+    if(isSib(id)){if(+id.split('~')[1]<nsib(sibAnchor(id)))n++;continue;}
+    if(tLevel(id)>T.depth)continue;
+    n++;lin++;byL[tLevel(id)]=(byL[tLevel(id)]||0)+1;
+  }
+  const pct=Math.min(100,Math.round(lin/total*100));
+  $('tst').textContent='Arbre complété à '+pct+'% · '+n+(n>1?' personnes':' personne');
   $('tbi').style.width=pct+'%';
+  $('bd1').classList.toggle('un',(byL[1]||0)>=2);$('bd2').classList.toggle('un',(byL[2]||0)>=4);
+  $('bd3').classList.toggle('un',(byL[3]||0)>=4);$('bd4').classList.toggle('un',(byL[4]||0)>=1);
 }
-function treeApply(){$('ts').style.transform='translate('+T.pan.x+'px,'+T.pan.y+'px) scale('+T.scale+')';}
+function treeDepthBtns(){
+  let h='';for(let i=1;i<=Math.max(4,T.depth);i++)h+='<button class="lb'+(T.depth===i?' act':'')+'" data-d="'+i+'" style="padding:2px 8px;font-size:10px">+'+i+'</button>';
+  $('tdp').innerHTML=h;
+}
+function treeDrawer(){
+  let h='';
+  for(let l=0;l<=T.depth;l++){
+    const ids=idsForLevel(l);
+    h+='<div class="gb"><div class="gh"><span>'+(l===0?'0 · Moi':'+'+l+' · '+tName(l))+'</span><span>'+ids.filter(filled).length+'/'+ids.length+'</span></div>'
+      +ids.map(id=>'<label>'+esc(tRole(id))+'</label><input class="li" type="text" data-dr="'+id+'" value="'+esc((T.nodes[id]||{}).name||'')+'" placeholder="Nom complet...">').join('')+'</div>';
+  }
+  h+='<div class="gb"><div class="gh"><span>Frères et sœurs</span></div>';
+  ['root','P','M'].forEach(a=>{
+    h+='<label style="font-weight:800">'+(a==='root'?'De moi':a==='P'?'Du père':'De la mère')+'</label>';
+    for(let i=0;i<nsib(a);i++){const id=a+'~'+i;h+='<input class="li" type="text" style="margin-top:4px" data-dr="'+id+'" value="'+esc((T.nodes[id]||{}).name||'')+'" placeholder="Nom complet...">';}
+    if(nsib(a)<MAXSIB)h+='<button class="lb" style="margin-top:5px;font-size:10px;padding:2px 8px" data-addsib="'+a+'">+ Ajouter</button>';
+  });
+  h+='</div>';
+  $('tdc').innerHTML=h;
+}
+function treeApply(){$('ts').style.transform='translate('+T.pan.x+'px,'+T.pan.y+'px) scale('+T.scale+')';$('tzl').textContent=Math.round(T.scale*100)+'%';}
 function treeFit(){
   const v=$('tv'),vw=v.clientWidth,vh=v.clientHeight;if(!vw||!vh||!treeLay)return;
-  T.scale=Math.max(.2,Math.min(1.1,Math.min((vw-16)/treeLay.W,(vh-16)/treeLay.H)));
+  T.scale=Math.max(.26,Math.min(1.1,Math.min((vw-36)/treeLay.W,(vh-36)/treeLay.H)));
   T.pan.x=(vw-treeLay.W*T.scale)/2;T.pan.y=(vh-treeLay.H*T.scale)/2;treeApply();
-}
-function treeHome(){
-  /* Vue de départ lisible : centrée sur « Moi » */
-  const v=$('tv'),vw=v.clientWidth,vh=v.clientHeight;if(!vw||!vh||!treeLay)return;
-  const r=treeLay.pos.root;T.scale=.75;
-  T.pan.x=vw/2-r.x*T.scale;T.pan.y=(vh-treeLay.H*T.scale)/2;treeApply();
 }
 function treeZoom(f,cx,cy){
   const v=$('tv');cx=cx==null?v.clientWidth/2:cx;cy=cy==null?v.clientHeight/2:cy;
-  const n=Math.max(.2,Math.min(2.2,T.scale*f));
+  const n=Math.max(.25,Math.min(2.1,T.scale*f));
   T.pan.x=cx-(cx-T.pan.x)*(n/T.scale);T.pan.y=cy-(cy-T.pan.y)*(n/T.scale);T.scale=n;treeApply();
 }
-function openTree(){treeNote='';treeConfirm=false;go('tree');treeRender();treeFit();if(T.scale<.6)treeHome();}
-function treeEdit(id){
-  T.edit=id;const d=T.nodes[id]||{};
-  $('tet').textContent=tRole(id);$('tel').textContent=id==='root'?'0':'+'+id.length;
-  $('tname').value=d.name||'';$('tbirth').value=d.birth||'';$('tplace').value=d.place||'';
-  go('treeedit');
+function treeStart(){
+  treeFit();
+  if(T.scale<.5&&treeLay){ /* petit écran : vue lisible centrée sur « Moi » */
+    const v=$('tv'),r=treeLay.pos.root;T.scale=.7;
+    T.pan.x=v.clientWidth/2-r.x*T.scale;T.pan.y=v.clientHeight/2-(r.y-80)*T.scale;treeApply();
+  }
+}
+function openTree(){go('tree');treeRender();treeStart();}
+function modal(id,on){$(id).classList.toggle('on',on);}
+function treeEdit(id,isNew){
+  T.edit=id;T.newSib=!!isNew;const d=T.nodes[id]||{};
+  $('tmb').textContent=isSib(id)?'Fratrie':id==='root'?'Niveau 0':'Niveau +'+tLevel(id);
+  $('tmt').textContent=tRole(id);
+  $('tname').value=d.name||'';$('tbirth').value=d.birth||'';$('tplace').value=d.place||'';$('tdead').checked=!!d.dead;
+  modal('tmod',true);setTimeout(()=>$('tname').focus(),40);
+}
+function treeClose(){
+  if(T.edit&&T.newSib&&isSib(T.edit)&&!filled(T.edit))removeSib(T.edit);
+  T.edit=null;T.newSib=false;modal('tmod',false);treeRender();
+}
+function removeSib(id){
+  const a=sibAnchor(id),i=+id.split('~')[1],n=T.sibs[a]||0;
+  for(let k=i;k<n-1;k++){if(T.nodes[a+'~'+(k+1)])T.nodes[a+'~'+k]=T.nodes[a+'~'+(k+1)];else delete T.nodes[a+'~'+k];}
+  delete T.nodes[a+'~'+(n-1)];T.sibs[a]=Math.max(0,n-1);treeSave();
+}
+function addSib(a){
+  const n=T.sibs[a]||0;if(n>=MAXSIB){toast('Maximum : '+MAXSIB+' par personne');return;}
+  T.sibs[a]=n+1;treeSave();treeRender();treeEdit(a+'~'+n,true);
 }
 function treeSaveEdit(){
   if(!T.edit)return;
   const name=$('tname').value.trim();
-  if(!name)delete T.nodes[T.edit];
-  else T.nodes[T.edit]={name,birth:$('tbirth').value.trim(),place:$('tplace').value.trim()};
-  treeSave();T.edit=null;go('tree');treeRender();
+  if(!name){toast('Nom requis');$('tname').focus();return;}
+  T.nodes[T.edit]={name,birth:$('tbirth').value.trim(),place:$('tplace').value.trim(),dead:$('tdead').checked};
+  treeSave();T.edit=null;T.newSib=false;modal('tmod',false);treeRender();toast('Enregistré !');
+}
+function treeClear(){
+  if(!T.edit)return;
+  if(isSib(T.edit))removeSib(T.edit);else{delete T.nodes[T.edit];treeSave();}
+  T.edit=null;T.newSib=false;modal('tmod',false);treeRender();toast('Case effacée');
+}
+function treeExample(){
+  T.depth=3;T.sibs={root:1,P:1,M:1};
+  const N={root:['Alex Martin','1990','Lomé'],P:['Jean Martin','1962','Kpalimé'],M:['Claire Bernard','1965','Atakpamé'],
+    PP:['Paul Martin','1935','Kpalimé',1],PM:['Anne Leroy','1938','Aného'],MP:['Louis Bernard','1936','Atakpamé',1],MM:['Rose Petit','1940','Tsévié'],
+    PPP:['Marc Martin','1905','Kpalimé',1],PPM:['Léa Roux','1910','Notsé',1],PMP:['Jules Leroy','1908','Aného',1],PMM:['Eva Blanc','1913','Aného',1],
+    MPP:['Henri Bernard','1909','Atakpamé',1],MPM:['Zoé Noir','1912','Badou',1],MMP:['Simon Petit','1911','Tsévié',1],MMM:['Nina Faure','1915','Tsévié',1],
+    'root~0':['Sam Martin','1993','Lomé'],'P~0':['Marie Martin','1959','Kpalimé'],'M~0':['Luc Bernard','1968','Atakpamé']};
+  T.nodes={};for(const k in N)T.nodes[k]={name:N[k][0],birth:N[k][1],place:N[k][2],dead:!!N[k][3]};
+  treeSave();treeRender();treeStart();toast('Exemple (+3) chargé');
 }
 (function(){
   const v=$('tv');let drag=null;
   v.addEventListener('pointerdown',e=>{
     if(e.target.closest('#tz'))return;
-    drag={x:e.clientX,y:e.clientY,px:T.pan.x,py:T.pan.y,id:(e.target.closest('.tn')||{}).dataset?.id||null,moved:false};
+    const n=e.target.closest('.tn');
+    drag={x:e.clientX,y:e.clientY,px:T.pan.x,py:T.pan.y,id:n&&n.dataset.id||null,add:n&&n.dataset.add||null,moved:false};
     try{v.setPointerCapture(e.pointerId);}catch(_){}
   });
   v.addEventListener('pointermove',e=>{
@@ -1560,46 +1754,83 @@ function treeSaveEdit(){
     if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
     if(drag.moved){v.classList.add('grab');T.pan.x=drag.px+dx;T.pan.y=drag.py+dy;treeApply();}
   });
-  const end=()=>{
+  v.addEventListener('pointerup',()=>{
     if(!drag)return;
     const d=drag;drag=null;v.classList.remove('grab');
-    if(!d.moved&&d.id){beep([[880,.05]]);treeEdit(d.id);}
-  };
-  v.addEventListener('pointerup',end);v.addEventListener('pointercancel',()=>{drag=null;v.classList.remove('grab');});
+    if(d.moved)return;
+    if(d.add){beep([[880,.05]]);addSib(d.add);}
+    else if(d.id){beep([[880,.05]]);treeEdit(d.id);}
+  });
+  v.addEventListener('pointercancel',()=>{drag=null;v.classList.remove('grab');});
   v.addEventListener('wheel',e=>{
     e.preventDefault();
     const r=v.getBoundingClientRect(),k=r.width/v.clientWidth||1;
-    treeZoom(e.deltaY<0?1.12:.89,(e.clientX-r.left)/k,(e.clientY-r.top)/k);
+    treeZoom(e.deltaY<0?1.1:.91,(e.clientX-r.left)/k,(e.clientY-r.top)/k);
   },{passive:false});
-  $('tzi').addEventListener('click',()=>treeZoom(1.2));
-  $('tzo').addEventListener('click',()=>treeZoom(.83));
-  $('tzf').addEventListener('click',treeFit);
+  $('tzi').onclick=()=>treeZoom(1.15);$('tzo').onclick=()=>treeZoom(.87);$('tzf').onclick=treeFit;
+  $('blv').onclick=()=>{if(T.depth>=6)return toast('Profondeur max (+6)');T.depth++;treeSave();treeRender();treeFit();toast('Niveau +'+T.depth+' activé');};
+  $('bsb').onclick=()=>{
+    /* ajoute une fratrie à la première personne (moi, père, mère) qui a encore de la place */
+    const a=['root','P','M'].find(x=>nsib(x)<MAXSIB);if(a)addSib(a);else toast('Maximum atteint');
+  };
+  $('bex').onclick=treeExample;
+  $('bdr').onclick=()=>{T.drawer=!T.drawer;$('tdr').classList.toggle('open',T.drawer);};
+  $('bdx').onclick=()=>{T.drawer=false;$('tdr').classList.remove('open');};
+  $('bpn').onclick=treeExport;
+  $('brs').onclick=()=>modal('tcf',true);
+  $('tcn').onclick=()=>modal('tcf',false);
+  $('tok').onclick=()=>{T.nodes={};T.sibs={};T.depth=3;treeSave();modal('tcf',false);treeRender();treeFit();toast('Arbre réinitialisé');};
+  $('tmx').onclick=treeClose;$('tcan').onclick=treeClose;$('tsav').onclick=treeSaveEdit;$('tclr').onclick=treeClear;
+  $('bhm').onclick=()=>go('home');
+  $('tdp').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;T.depth=+b.dataset.d;treeSave();treeRender();treeFit();});
+  $('tdc').addEventListener('input',e=>{
+    const id=e.target.dataset.dr;if(!id)return;
+    const o=T.nodes[id]||{name:'',birth:'',place:'',dead:false};o.name=e.target.value;
+    if(o.name.trim()||o.birth||o.place)T.nodes[id]=o;else delete T.nodes[id];
+    treeSave();treeRender(true);
+  });
+  $('tdc').addEventListener('click',e=>{const b=e.target.closest('[data-addsib]');if(b)addSib(b.dataset.addsib);});
+  $('tnav').addEventListener('click',e=>{
+    const b=e.target.closest('[data-nav]');if(!b)return;
+    const n=b.dataset.nav;
+    if(n==='home')go('home');else if(n==='support')go('support');
+    else if(n==='compose'){fromHome=false;go('compose');}
+    else if(n==='games')openList('games');
+  });
 })();
 function treeExport(){
   const L=treeLayout(T.depth),sc=2,cv=document.createElement('canvas');
-  cv.width=L.W*sc;cv.height=L.H*sc;
+  cv.width=L.W*sc;cv.height=L.H*sc+0;
   const c=cv.getContext('2d');c.scale(sc,sc);
-  c.fillStyle='#c3d19a';c.fillRect(0,0,L.W,L.H);
-  c.strokeStyle='#1d2916';c.lineWidth=3;
-  L.edges.forEach(e=>{const a=L.pos[e.f],b=L.pos[e.t],sx=e.side===-1?a.x-a.w/2:a.x+a.w/2;
-    c.beginPath();
-    if(e.k==='r'){c.moveTo(sx,a.y);c.lineTo(b.x,a.y);c.lineTo(b.x,b.y+b.h/2);}
-    else{const ey=b.y>a.y?b.y-b.h/2:b.y+b.h/2,cy=a.l===1?a.y:(L.pos[e.f+'P'].y+L.pos[e.f+'M'].y)/2;
-      c.moveTo(sx,cy);c.lineTo(b.x,cy);c.lineTo(b.x,ey);}
-    c.stroke();});
-  c.textAlign='center';c.textBaseline='middle';
-  Object.keys(L.pos).forEach(id=>{
-    const p=L.pos[id],d=T.nodes[id],on=!!(d&&d.name&&d.name.trim());
-    c.beginPath();c.roundRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h,id==='root'?p.h/2:8);
-    if(on){c.fillStyle='#1d2916';c.fill();c.fillStyle='#c3d19a';c.font='bold 14px "Courier New",monospace';c.fillText(d.name.slice(0,16),p.x,p.y);}
-    else{c.fillStyle='rgba(195,209,154,.5)';c.fill();c.setLineDash([5,4]);c.stroke();c.setLineDash([]);c.fillStyle='#1d2916';c.font='bold 13px "Courier New",monospace';c.fillText('+ Ajouter',p.x,p.y);}
+  c.fillStyle='#9db576';c.fillRect(0,0,L.W,L.H);
+  c.strokeStyle='#1a2612';c.lineWidth=2;
+  L.edges.forEach(e=>{
+    if(e.ghost)return;
+    const d=treePath(e,L.pos);if(!d)return;
+    c.setLineDash(e.k==='s'||e.k==='v'?[6,4]:[]);c.stroke(new Path2D(d));
   });
-  c.fillStyle='#1d2916';c.font='bold 14px "Courier New",monospace';c.textAlign='left';c.fillText('ekouebla.com',14,20);
+  c.setLineDash([]);c.textAlign='center';c.textBaseline='middle';
+  Object.keys(L.pos).forEach(id=>{
+    const p=L.pos[id];if(p.ghost)return;
+    const d=T.nodes[id],on=filled(id),x=p.x-p.w/2,y=p.y-p.h/2;
+    c.beginPath();c.roundRect(x,y,p.w,p.h,id==='root'?p.h/2:10);
+    if(on){
+      c.fillStyle='#1a2612';c.fill();c.fillStyle='#9db576';
+      c.font='bold 12px "JetBrains Mono","Courier New",monospace';c.fillText(d.name.slice(0,20),p.x,p.y-(d.birth||d.place?4:0));
+      const meta=[d.birth,d.place].filter(Boolean).join(' · ');
+      if(meta){c.font='10px "JetBrains Mono","Courier New",monospace';c.fillText(meta.slice(0,24),p.x,p.y+11);}
+      if(d.dead){const cx=x+p.w-16,cy=y+6;c.fillRect(cx+3,cy,3,11);c.fillRect(cx,cy+3,9,3);}
+    }else{
+      c.fillStyle='rgba(157,181,118,.85)';c.fill();c.setLineDash([4,4]);c.stroke();c.setLineDash([]);
+      c.fillStyle='#1a2612';c.font='bold 11px "JetBrains Mono","Courier New",monospace';c.fillText('+ Ajouter',p.x,p.y);
+    }
+  });
+  c.fillStyle='#1a2612';c.textAlign='left';c.font='bold 13px "JetBrains Mono","Courier New",monospace';c.fillText('ekouebla.com',14,18);
   cv.toBlob(b=>{
-    if(!b){treeNote='Image impossible';renderList();return;}
+    if(!b){toast('Image impossible');return;}
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='arbre-genealogique.png';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    treeNote='Image enregistrée';if(cur==='list')renderList();
+    toast('Image enregistrée');
   });
 }
 treeLoad();
@@ -1612,8 +1843,6 @@ function labels(){
     case 'howto':l='Jouer';r='Retour';break;
     case 'quote':l='Partager';r='Retour';break;
     case 'support':l='Message';r='Retour';break;
-    case 'tree':l='Options';r='Retour';break;
-    case 'treeedit':l='Valider';r='Retour';break;
     case 'list':l='Choisir';r='Retour';break;
     case 'compose':l='Suite';r=msg.value.length?'Effacer':'Retour';break;
     case 'contact':l='Suite';r='Retour';break;
@@ -1631,11 +1860,11 @@ function go(name){
   cur=name;
   if(name!=='game')stopGame();
   document.body.classList.toggle('ingame',name==='game');
+  lcd.classList.toggle('treeui',name==='tree');
   scr.forEach(s=>s.classList.toggle('on',s.dataset.s===name));
   labels();
   if(name==='compose')setTimeout(()=>msg.focus(),30);
   else if(name==='contact')setTimeout(()=>mail.focus(),30);
-  else if(name==='treeedit')setTimeout(()=>$('tname').focus(),30);
   else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   if(name==='sent')homeTimer=setTimeout(()=>go('home'),4000);
   fit();
@@ -1648,8 +1877,6 @@ function left(){
     case 'howto':launchGame();break;
     case 'quote':shareNote='';openList('share');break;
     case 'support':fromHome=false;go('compose');break;
-    case 'tree':treeNote='';treeConfirm=false;openList('treeopt');break;
-    case 'treeedit':treeSaveEdit();break;
     case 'list':activate();break;
     case 'compose':if(msg.value.trim())go('contact');break;
     case 'contact':if(checkContact())openList('attach');break;
@@ -1665,8 +1892,11 @@ function right(){
     case 'howto':quitGame();break;
     case 'quote':openList('main',true);break;
     case 'support':openList('main',true);break;
-    case 'tree':openList('main',true);break;
-    case 'treeedit':T.edit=null;go('tree');break;
+    case 'tree':
+      if($('tcf').classList.contains('on'))modal('tcf',false);
+      else if($('tmod').classList.contains('on'))treeClose();
+      else openList('main',true);
+      break;
     case 'list':listBack();break;
     case 'compose':
       if(msg.value.length){msg.value=dropLast(msg.value);counter();msg.focus();}
@@ -1770,10 +2000,13 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='Enter'){
     if(e.target===msg&&!(e.ctrlKey||e.metaKey))return;
+    if(cur==='tree'&&e.target.tagName==='BUTTON')return;
     e.preventDefault();
     if(e.target===mail){tel.focus();return;}
     if(e.target.id==='tname'){$('tbirth').focus();return;}
     if(e.target.id==='tbirth'){$('tplace').focus();return;}
+    if(e.target.id==='tplace'){treeSaveEdit();return;}
+    if(cur==='tree')return;
     left();
   }else if(e.key==='Escape'&&!(e.target===msg&&msg.value)){
     e.preventDefault();right();
