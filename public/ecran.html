@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Message</title>
+<title>ekouebla.com</title>
 <meta name="description" content="Écris un message.">
 <meta name="robots" content="noindex">
 <style>
@@ -99,6 +99,27 @@
   .soft span.pulse{animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.5}}
 
+
+  #brand{font-size:18px;letter-spacing:.5px}
+  .don{border:3px dashed var(--ink);padding:8px 12px;margin-top:12px;opacity:.55}
+  .don b{display:inline-block;background:var(--ink);color:var(--lcd-hi);text-shadow:none;padding:2px 14px;margin-bottom:4px;font-size:20px}
+  .scr[data-s=tree] .mid{padding:0}
+  #tv{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
+  #tv.grab{cursor:grabbing}
+  #ts{position:absolute;left:0;top:0;transform-origin:0 0}
+  #tsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .tn{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+      overflow:hidden;cursor:pointer;padding:2px 6px;border:3px solid var(--ink);border-radius:8px;line-height:1.1}
+  .tn.root{border-radius:30px}
+  .tn.on{background:var(--ink);color:var(--lcd-hi);text-shadow:none}
+  .tn.off{border-style:dashed;background:rgba(195,209,154,.5)}
+  .tn i{font-style:normal;font-size:12px;opacity:.85}
+  .tn span{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #tz{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}
+  #tz b{display:flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 6px;background:var(--ink);color:var(--lcd-hi);text-shadow:none;cursor:pointer;font-size:18px;user-select:none}
+  #tbar{height:10px;border:2px solid var(--ink);margin:6px 18px 0;padding:1px}
+  #tbar i{display:block;height:100%;background:var(--ink);width:0}
+
   .hp{position:absolute;left:-9999px;opacity:0}
 
   /* aide des jeux */
@@ -141,6 +162,7 @@
     <section class="scr on" data-s="home">
       <div class="sb">
         <span class="sig"><i></i><i></i><i></i><i></i></span>
+        <span id="brand">ekouebla.com</span>
         <span class="bat"><b></b><b></b><b></b></span>
       </div>
       <div class="mid center">
@@ -180,6 +202,42 @@
         <input id="tel" class="field" type="tel" autocomplete="tel" inputmode="tel" aria-label="Numéro de téléphone">
         <input class="hp" id="bot" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="cerr" id="cerr"></div>
+      </div>
+    </section>
+
+
+    <!-- SOUTENIR -->
+    <section class="scr" data-s="support">
+      <div class="sb"><span>Soutenir</span><span></span></div>
+      <div class="mid">
+        <div class="small">ekouebla.com vit grâce à celles et ceux qui le soutiennent. Chaque geste aide à garder cet espace libre, simple et sans publicité.</div>
+        <div class="don"><b>Faire un don</b><br><span class="small">Agrégateur de paiement à venir</span></div>
+        <div class="small" style="margin-top:10px">En attendant : laisse un message.</div>
+      </div>
+    </section>
+
+    <!-- ARBRE GÉNÉALOGIQUE -->
+    <section class="scr" data-s="tree">
+      <div class="sb"><span>Arbre</span><span id="tst">0%</span></div>
+      <div class="mid" style="display:flex;flex-direction:column">
+        <div id="tbar"><i id="tbi"></i></div>
+        <div id="tv">
+          <div id="ts"><svg id="tsvg"></svg><div id="tn"></div></div>
+          <div id="tz"><b id="tzo">-</b><b id="tzi">+</b><b id="tzf">[ ]</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARBRE : ÉDITION D'UNE CASE -->
+    <section class="scr" data-s="treeedit">
+      <div class="sb"><span id="tet">Personne</span><span id="tel">+1</span></div>
+      <div class="mid">
+        <div class="small">Nom</div>
+        <input id="tname" class="field" type="text" maxlength="40" autocomplete="off" aria-label="Nom">
+        <div class="small" style="margin-top:10px">Année (facultatif)</div>
+        <input id="tbirth" class="field" type="text" maxlength="10" inputmode="numeric" autocomplete="off" aria-label="Année">
+        <div class="small" style="margin-top:10px">Lieu (facultatif)</div>
+        <input id="tplace" class="field" type="text" maxlength="30" autocomplete="off" aria-label="Lieu">
       </div>
     </section>
 
@@ -811,10 +869,23 @@ msg.addEventListener('input',e=>{if(!e.isComposing)sanitizeEmoji();counter();});
 /* Pour ajouter un menu : ajouter une entrée dans items() du menu voulu. */
 const MENUS={
   main:{title:'Menu',back:null,items:()=>[
+    {t:'Soutenir',go:()=>go('support')},
     {t:'Écrire message',go:()=>{fromHome=false;go('compose');}},
     {t:'Jeux',go:()=>openList('games')},
-    {t:'Citations et Pensées du jour',go:()=>openQuote()}
+    {t:'Arbre généalogique',go:()=>openTree()}
   ]},
+  treeopt:{title:'Arbre',back:()=>go('tree'),
+    info:()=>treeNote||('Profondeur +'+T.depth),
+    items:()=>[
+      {t:'Ajuster la vue',go:()=>{go('tree');treeFit();}},
+      {t:'Ajouter un niveau',go:()=>{if(T.depth>=6)treeNote='Maximum : +6';else{T.depth++;treeSave();treeNote='Niveau +'+T.depth;}renderList();}},
+      {t:'Retirer un niveau',go:()=>{if(T.depth<=1)treeNote='Minimum : +1';else{T.depth--;treeSave();treeNote='Niveau +'+T.depth;}renderList();}},
+      {t:'Exporter en image',go:()=>treeExport()},
+      {t:treeConfirm?'Confirmer : tout effacer':'Réinitialiser',go:()=>{
+        if(!treeConfirm){treeConfirm=true;treeNote='Appuie encore pour confirmer';renderList();}
+        else{treeConfirm=false;T.nodes={};T.depth=3;treeSave();treeNote='Arbre réinitialisé';renderList();}
+      }}
+    ]},
   games:{title:'Jeux',back:'main',items:()=>[
     {t:'Pekoui',go:()=>startGame('tetris')},
     {t:'Edan',go:()=>openList('maze')},
@@ -1373,6 +1444,162 @@ async function shareQuote(fmt,mode){
   if(cur==='list'&&L.id==='share')renderList();
 }
 
+
+/* ===================== ARBRE GÉNÉALOGIQUE ===================== */
+/* Données enregistrées uniquement dans le navigateur du visiteur (localStorage). */
+const T={depth:3,nodes:{},pan:{x:0,y:0},scale:.7,edit:null,moved:false};
+const TKEY='ekouebla_arbre_lcd_v3';
+let treeNote='',treeConfirm=false,treeLay=null;
+const TW=124,TH=48,RW=140,RH=56,COL=150,LEAF=60;
+function treeLoad(){try{const r=localStorage.getItem(TKEY);if(r){const o=JSON.parse(r);T.nodes=o.nodes||{};T.depth=Math.max(1,Math.min(6,+o.depth||3));}}catch(e){}}
+function treeSave(){try{localStorage.setItem(TKEY,JSON.stringify({nodes:T.nodes,depth:T.depth}));}catch(e){}}
+function tLevel(id){return id==='root'?0:id.length;}
+function tRole(id){
+  if(id==='root')return 'Moi (départ)';
+  if(id==='P')return 'Père';
+  if(id==='M')return 'Mère';
+  const side=id[0]==='P'?'paternel':'maternel',last=id[id.length-1];
+  if(id.length===2)return last==='P'?'Grand-père '+side:'Grand-mère '+(side==='paternel'?'paternelle':'maternelle');
+  return 'Ascendant +'+id.length+' ('+side+')';
+}
+function tShort(id){return id==='root'?'MOI':id==='P'?'PÈRE':id==='M'?'MÈRE':'+'+id.length;}
+function treeLayout(md){
+  const pos={},edges=[];
+  const leaves=Math.pow(2,Math.max(0,md-1));
+  const sideH=Math.max(280,(leaves-1)*LEAF+TH+60);
+  const W=Math.max(700,(md*2+1)*COL+100),H=sideH+130;
+  const cx=W/2,ry=Math.min(H-RH/2-24,H/2+70);
+  pos.root={x:cx,y:ry,w:RW,h:RH,l:0};
+  function br(id,l,side,y0,y1){
+    const y=(y0+y1)/2,x=cx+side*(l*COL-(l===1?80:45));
+    pos[id]={x,y,w:TW,h:TH,l};
+    if(l<md){const m=(y0+y1)/2;br(id+'P',l+1,side,y0,m);br(id+'M',l+1,side,m,y1);
+      edges.push({f:id,t:id+'P',side,k:'b'},{f:id,t:id+'M',side,k:'b'});}
+  }
+  br('P',1,-1,34,H-34);br('M',1,1,34,H-34);
+  pos.P.x=cx-90;pos.P.y=ry-90;pos.M.x=cx+90;pos.M.y=ry-90;
+  edges.push({f:'root',t:'P',side:-1,k:'r'},{f:'root',t:'M',side:1,k:'r'});
+  return {pos,edges,W,H};
+}
+function treePath(e,pos){
+  const a=pos[e.f],b=pos[e.t];if(!a||!b)return '';
+  const sx=e.side===-1?a.x-a.w/2:a.x+a.w/2;
+  if(e.k==='r')return 'M'+sx+' '+a.y+' L'+b.x+' '+a.y+' L'+b.x+' '+(b.y+b.h/2+2);
+  const ey=b.y>a.y?b.y-b.h/2-2:b.y+b.h/2+2;
+  const cy=a.l===1?a.y:(pos[e.f+'P'].y+pos[e.f+'M'].y)/2;
+  return 'M'+sx+' '+cy+' L'+b.x+' '+cy+' L'+b.x+' '+ey;
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function treeRender(){
+  const L=treeLay=treeLayout(T.depth);
+  const st=$('ts'),sv=$('tsvg');
+  st.style.width=L.W+'px';st.style.height=L.H+'px';
+  sv.setAttribute('width',L.W);sv.setAttribute('height',L.H);
+  sv.innerHTML=L.edges.map(e=>'<path d="'+treePath(e,L.pos)+'" fill="none" stroke="#1d2916" stroke-width="3"/>').join('');
+  $('tn').innerHTML=Object.keys(L.pos).map(id=>{
+    const p=L.pos[id],d=T.nodes[id],on=!!(d&&d.name&&d.name.trim());
+    const meta=on?[d.birth,d.place].filter(Boolean).join(' · '):'';
+    return '<div class="tn '+(id==='root'?'root ':'')+(on?'on':'off')+'" data-id="'+id+'" style="left:'+(p.x-p.w/2)+'px;top:'+(p.y-p.h/2)+'px;width:'+p.w+'px;height:'+p.h+'px">'
+      +'<i>'+tShort(id)+'</i>'+(on?'<span><b>'+esc(d.name)+'</b></span>'+(meta?'<i>'+esc(meta)+'</i>':''):'<span>+ Ajouter</span>')+'</div>';
+  }).join('');
+  treeStats();treeApply();
+}
+function treeStats(){
+  const total=Math.pow(2,T.depth+1)-1;
+  let n=0;for(const id in T.nodes){const d=T.nodes[id];if(d&&d.name&&d.name.trim()&&tLevel(id)<=T.depth)n++;}
+  const pct=Math.min(100,Math.round(n/total*100));
+  $('tst').textContent=n+' pers. · '+pct+'%';
+  $('tbi').style.width=pct+'%';
+}
+function treeApply(){$('ts').style.transform='translate('+T.pan.x+'px,'+T.pan.y+'px) scale('+T.scale+')';}
+function treeFit(){
+  const v=$('tv'),vw=v.clientWidth,vh=v.clientHeight;if(!vw||!vh||!treeLay)return;
+  T.scale=Math.max(.2,Math.min(1.1,Math.min((vw-16)/treeLay.W,(vh-16)/treeLay.H)));
+  T.pan.x=(vw-treeLay.W*T.scale)/2;T.pan.y=(vh-treeLay.H*T.scale)/2;treeApply();
+}
+function treeHome(){
+  /* Vue de départ lisible : centrée sur « Moi », échelle 0.85 */
+  const v=$('tv'),vw=v.clientWidth,vh=v.clientHeight;if(!vw||!vh||!treeLay)return;
+  const r=treeLay.pos.root;T.scale=.85;
+  T.pan.x=vw/2-r.x*T.scale;T.pan.y=vh-(r.y+r.h/2+30)*T.scale;treeApply();
+}
+function treeZoom(f,cx,cy){
+  const v=$('tv');cx=cx==null?v.clientWidth/2:cx;cy=cy==null?v.clientHeight/2:cy;
+  const n=Math.max(.2,Math.min(2.2,T.scale*f));
+  T.pan.x=cx-(cx-T.pan.x)*(n/T.scale);T.pan.y=cy-(cy-T.pan.y)*(n/T.scale);T.scale=n;treeApply();
+}
+function openTree(){treeNote='';treeConfirm=false;go('tree');treeRender();treeHome();}
+function treeEdit(id){
+  T.edit=id;const d=T.nodes[id]||{};
+  $('tet').textContent=tRole(id);$('tel').textContent=id==='root'?'0':'+'+id.length;
+  $('tname').value=d.name||'';$('tbirth').value=d.birth||'';$('tplace').value=d.place||'';
+  go('treeedit');
+}
+function treeSaveEdit(){
+  if(!T.edit)return;
+  const name=$('tname').value.trim();
+  if(!name)delete T.nodes[T.edit];
+  else T.nodes[T.edit]={name,birth:$('tbirth').value.trim(),place:$('tplace').value.trim()};
+  treeSave();T.edit=null;go('tree');treeRender();
+}
+(function(){
+  const v=$('tv');let drag=null;
+  v.addEventListener('pointerdown',e=>{
+    if(e.target.closest('#tz'))return;
+    drag={x:e.clientX,y:e.clientY,px:T.pan.x,py:T.pan.y,id:(e.target.closest('.tn')||{}).dataset?.id||null,moved:false};
+    try{v.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  v.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const k=lcd.getBoundingClientRect().width/lcd.offsetWidth||1;
+    const dx=(e.clientX-drag.x)/k,dy=(e.clientY-drag.y)/k;
+    if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;
+    if(drag.moved){v.classList.add('grab');T.pan.x=drag.px+dx;T.pan.y=drag.py+dy;treeApply();}
+  });
+  const end=()=>{
+    if(!drag)return;
+    const d=drag;drag=null;v.classList.remove('grab');
+    if(!d.moved&&d.id){beep([[880,.05]]);treeEdit(d.id);}
+  };
+  v.addEventListener('pointerup',end);v.addEventListener('pointercancel',()=>{drag=null;v.classList.remove('grab');});
+  v.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const r=v.getBoundingClientRect(),k=r.width/v.clientWidth||1;
+    treeZoom(e.deltaY<0?1.12:.89,(e.clientX-r.left)/k,(e.clientY-r.top)/k);
+  },{passive:false});
+  $('tzi').addEventListener('click',()=>treeZoom(1.2));
+  $('tzo').addEventListener('click',()=>treeZoom(.83));
+  $('tzf').addEventListener('click',treeFit);
+})();
+function treeExport(){
+  const L=treeLayout(T.depth),sc=2,cv=document.createElement('canvas');
+  cv.width=L.W*sc;cv.height=L.H*sc;
+  const c=cv.getContext('2d');c.scale(sc,sc);
+  c.fillStyle='#c3d19a';c.fillRect(0,0,L.W,L.H);
+  c.strokeStyle='#1d2916';c.lineWidth=3;
+  L.edges.forEach(e=>{const a=L.pos[e.f],b=L.pos[e.t],sx=e.side===-1?a.x-a.w/2:a.x+a.w/2;
+    c.beginPath();
+    if(e.k==='r'){c.moveTo(sx,a.y);c.lineTo(b.x,a.y);c.lineTo(b.x,b.y+b.h/2);}
+    else{const ey=b.y>a.y?b.y-b.h/2:b.y+b.h/2,cy=a.l===1?a.y:(L.pos[e.f+'P'].y+L.pos[e.f+'M'].y)/2;
+      c.moveTo(sx,cy);c.lineTo(b.x,cy);c.lineTo(b.x,ey);}
+    c.stroke();});
+  c.textAlign='center';c.textBaseline='middle';
+  Object.keys(L.pos).forEach(id=>{
+    const p=L.pos[id],d=T.nodes[id],on=!!(d&&d.name&&d.name.trim());
+    c.beginPath();c.roundRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h,id==='root'?p.h/2:8);
+    if(on){c.fillStyle='#1d2916';c.fill();c.fillStyle='#c3d19a';c.font='bold 14px "Courier New",monospace';c.fillText(d.name.slice(0,16),p.x,p.y);}
+    else{c.fillStyle='rgba(195,209,154,.5)';c.fill();c.setLineDash([5,4]);c.stroke();c.setLineDash([]);c.fillStyle='#1d2916';c.font='bold 13px "Courier New",monospace';c.fillText('+ Ajouter',p.x,p.y);}
+  });
+  c.fillStyle='#1d2916';c.font='bold 14px "Courier New",monospace';c.textAlign='left';c.fillText('ekouebla.com',14,20);
+  cv.toBlob(b=>{
+    if(!b){treeNote='Image impossible';renderList();return;}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='arbre-genealogique.png';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    treeNote='Image enregistrée';if(cur==='list')renderList();
+  });
+}
+treeLoad();
+
 /* ===================== NAVIGATION & TOUCHES ===================== */
 function labels(){
   let l='',r='';
@@ -1380,6 +1607,9 @@ function labels(){
     case 'home':l='Message';r='Menu';break;
     case 'howto':l='Jouer';r='Retour';break;
     case 'quote':l='Partager';r='Retour';break;
+    case 'support':l='Message';r='Retour';break;
+    case 'tree':l='Options';r='Retour';break;
+    case 'treeedit':l='Valider';r='Retour';break;
     case 'list':l='Choisir';r='Retour';break;
     case 'compose':l='Suite';r=msg.value.length?'Effacer':'Retour';break;
     case 'contact':l='Suite';r='Retour';break;
@@ -1401,6 +1631,7 @@ function go(name){
   labels();
   if(name==='compose')setTimeout(()=>msg.focus(),30);
   else if(name==='contact')setTimeout(()=>mail.focus(),30);
+  else if(name==='treeedit')setTimeout(()=>$('tname').focus(),30);
   else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   if(name==='sent')homeTimer=setTimeout(()=>go('home'),4000);
 }
@@ -1411,6 +1642,9 @@ function left(){
     case 'home':fromHome=true;go('compose');break;
     case 'howto':launchGame();break;
     case 'quote':shareNote='';openList('share');break;
+    case 'support':fromHome=false;go('compose');break;
+    case 'tree':treeNote='';treeConfirm=false;openList('treeopt');break;
+    case 'treeedit':treeSaveEdit();break;
     case 'list':activate();break;
     case 'compose':if(msg.value.trim())go('contact');break;
     case 'contact':if(checkContact())openList('attach');break;
@@ -1425,6 +1659,9 @@ function right(){
     case 'home':openList('main');break;
     case 'howto':quitGame();break;
     case 'quote':openList('main',true);break;
+    case 'support':openList('main',true);break;
+    case 'tree':openList('main',true);break;
+    case 'treeedit':T.edit=null;go('tree');break;
     case 'list':listBack();break;
     case 'compose':
       if(msg.value.length){msg.value=dropLast(msg.value);counter();msg.focus();}
@@ -1508,7 +1745,7 @@ const KEYMAP={ArrowUp:'up',w:'up','2':'up',ArrowDown:'down',s:'down','8':'down',
               ArrowRight:'right',d:'right','6':'right',' ':'fire','5':'fire',z:'fire',x:'fire'};
 const mapKey=e=>KEYMAP[e.key.length===1?e.key.toLowerCase():e.key];
 document.addEventListener('keydown',e=>{
-  const inField=e.target===msg||e.target===mail||e.target===tel;
+  const inField=e.target===msg||e.target===mail||e.target===tel||(e.target.tagName==='INPUT'&&e.target.closest('.scr'));
   if(cur==='game'){
     const k=mapKey(e);
     if(k){
@@ -1530,6 +1767,8 @@ document.addEventListener('keydown',e=>{
     if(e.target===msg&&!(e.ctrlKey||e.metaKey))return;
     e.preventDefault();
     if(e.target===mail){tel.focus();return;}
+    if(e.target.id==='tname'){$('tbirth').focus();return;}
+    if(e.target.id==='tbirth'){$('tplace').focus();return;}
     left();
   }else if(e.key==='Escape'&&!(e.target===msg&&msg.value)){
     e.preventDefault();right();
@@ -1576,7 +1815,7 @@ async function send(){
 /* ===================== MISE À L'ÉCHELLE ===================== */
 function fit(){
   const a=document.activeElement;
-  if(a&&(a===msg||a===mail||a===tel))return;
+  if(a&&(a===msg||a===mail||a===tel||a.tagName==='INPUT'))return;
   const reserve=matchMedia('(pointer:coarse)').matches?150:0;
   const s=Math.min(1.35,(innerHeight-24-reserve)/lcd.offsetHeight,(innerWidth-24)/lcd.offsetWidth);
   lcd.style.transform='scale('+s+')';
