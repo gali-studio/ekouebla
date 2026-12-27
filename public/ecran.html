@@ -296,10 +296,8 @@
       </header>
       <nav class="tnav" id="tnav">
         <button class="lb" data-nav="home"><svg width="14" height="10" viewBox="0 0 11 8" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h11v8H0zM1 1v6h9V1zM1 1h2v1H1zM8 1h2v1H8zM3 2h1v1H3zM7 2h1v1H7zM4 3h3v1H4z"/></svg>Veille</button>
-        <button class="lb" data-nav="support">1. Soutenir</button>
-        <button class="lb" data-nav="compose">2. Écrire message</button>
-        <button class="lb" data-nav="games">3. Jeux</button>
-        <button class="lb act" data-nav="tree">4. Arbre généalogique</button>
+        <button class="lb" data-nav="compose">1. Écrire message</button>
+        <button class="lb" data-nav="games">2. Jeux</button>
       </nav>
       <div class="tbx">
         <div class="tr">
@@ -974,10 +972,8 @@ msg.addEventListener('input',e=>{if(!e.isComposing)sanitizeEmoji();counter();});
 /* Pour ajouter un menu : ajouter une entrée dans items() du menu voulu. */
 const MENUS={
   main:{title:'Menu',back:null,items:()=>[
-    {t:'Soutenir',go:()=>go('support')},
     {t:'Écrire message',go:()=>{fromHome=false;go('compose');}},
-    {t:'Jeux',go:()=>openList('games')},
-    {t:'Arbre généalogique',go:()=>openTree()}
+    {t:'Jeux',go:()=>openList('games')}
   ]},
   games:{title:'Jeux',back:'main',items:()=>[
     {t:'Pekoui',go:()=>startGame('tetris')},
