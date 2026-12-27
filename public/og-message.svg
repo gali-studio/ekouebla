@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#829963" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="630" fill="#9db576"/><rect width="1200" height="630" fill="url(#grid)"/>
+<rect x="34" y="34" width="1132" height="562" fill="none" stroke="#1d2916" stroke-width="4"/>
+<text x="76" y="92" fill="#1d2916" font-family="monospace" font-size="28" font-weight="700">ekouebla.com</text>
+<text x="76" y="143" fill="#1d2916" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2">ÉCRIRE UN MESSAGE</text>
+<path d="M76 164H1124" stroke="#1d2916" stroke-width="3"/>
+<text x="76" y="286" fill="#1d2916" font-family="monospace" font-size="54" font-weight="700">Une pensée.</text>
+<text x="76" y="352" fill="#1d2916" font-family="monospace" font-size="54" font-weight="700">Un message.</text>
+<text x="78" y="420" fill="#1d2916" font-family="monospace" font-size="22">Écris quelques mots et transmets-les simplement.</text>
+<rect x="790" y="205" width="290" height="275" fill="#c3d19a" stroke="#1d2916" stroke-width="8"/>
+<rect x="808" y="223" width="254" height="239" fill="none" stroke="#1d2916" stroke-width="3"/>
+<rect x="845" y="290" width="180" height="115" fill="none" stroke="#1d2916" stroke-width="8"/><path d="M849 298L935 367L1021 298M849 399L910 348M1021 399L960 348" fill="none" stroke="#1d2916" stroke-width="6"/>
+<text x="78" y="545" fill="#1d2916" font-family="monospace" font-size="15" font-weight="700" letter-spacing="1">ÉCRIRE  ·  DÉCOUVRIR  ·  PARTAGER</text>
+</svg>
