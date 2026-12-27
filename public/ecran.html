@@ -2065,7 +2065,11 @@ function fit(){
   }
 }
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));
-fit();go('home');
+fit();
+const requestedScreen=new URLSearchParams(window.location.search).get('screen');
+if(requestedScreen==='compose'){fromHome=false;go('compose');}
+else if(requestedScreen==='games'){openList('games');}
+else{go('home');}
 </script>
 </body>
 </html>
