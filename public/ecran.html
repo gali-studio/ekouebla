@@ -973,6 +973,7 @@ msg.addEventListener('input',e=>{if(!e.isComposing)sanitizeEmoji();counter();});
 const MENUS={
   main:{title:'Menu',back:null,items:()=>[
     {t:'Écrire message',go:()=>{fromHome=false;go('compose');}},
+    {t:'Pensée du jour',go:()=>openQuote()},
     {t:'Jeux',go:()=>openList('games')}
   ]},
   games:{title:'Jeux',back:'main',items:()=>[
